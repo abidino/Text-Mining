@@ -1,0 +1,405 @@
+Input:  /Users/RDCAOZDURMAZ/Desktop/dersler/text-mining/project/data/processed/chunks_with_topics.json
+Output: /Users/RDCAOZDURMAZ/Desktop/dersler/text-mining/project/data/processed/qa_corpus.jsonl (JSONL — one QA pair per line)
+
+Testing Ollama connection (qwen3:8b)...
+✓ Ollama is responsive
+
+Generating QA pairs from 1184 chunks (streaming mode)...
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [  10/1184] ✓ | Success: 70.0% | Written: 7
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [  20/1184] ✓ | Success: 70.0% | Written: 14
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [  30/1184] ✗ | Success: 66.7% | Written: 20
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [  40/1184] ✓ | Success: 65.0% | Written: 26
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [  50/1184] ✓ | Success: 66.0% | Written: 33
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [  60/1184] ✓ | Success: 68.3% | Written: 41
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [  70/1184] ✓ | Success: 70.0% | Written: 49
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [  80/1184] ✗ | Success: 71.2% | Written: 57
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [  90/1184] ✓ | Success: 70.0% | Written: 63
+  [ 100/1184] ✓ | Success: 73.0% | Written: 73
+  [ 110/1184] ✓ | Success: 75.5% | Written: 83
+  [ 120/1184] ✓ | Success: 77.5% | Written: 93
+  [ 130/1184] ✓ | Success: 78.5% | Written: 102
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 140/1184] ✓ | Success: 78.6% | Written: 110
+  [ 150/1184] ✓ | Success: 80.0% | Written: 120
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 160/1184] ✓ | Success: 78.8% | Written: 126
+  [ 170/1184] ✓ | Success: 80.0% | Written: 136
+  [ 180/1184] ✓ | Success: 81.1% | Written: 146
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 190/1184] ✓ | Success: 81.6% | Written: 155
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 200/1184] ✗ | Success: 82.0% | Written: 164
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 210/1184] ✓ | Success: 81.9% | Written: 172
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 220/1184] ✗ | Success: 81.4% | Written: 179
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 230/1184] ✓ | Success: 81.7% | Written: 188
+  [ 240/1184] ✓ | Success: 82.5% | Written: 198
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 250/1184] ✓ | Success: 82.4% | Written: 206
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 260/1184] ✓ | Success: 82.3% | Written: 214
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 270/1184] ✓ | Success: 82.2% | Written: 222
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 280/1184] ✓ | Success: 82.5% | Written: 231
+  [ 290/1184] ✓ | Success: 83.1% | Written: 241
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 300/1184] ✓ | Success: 82.3% | Written: 247
+  [ 310/1184] ✓ | Success: 82.9% | Written: 257
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 320/1184] ✗ | Success: 82.8% | Written: 265
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 330/1184] ✓ | Success: 82.1% | Written: 271
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 340/1184] ✓ | Success: 81.5% | Written: 277
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 350/1184] ✗ | Success: 81.1% | Written: 284
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 360/1184] ✓ | Success: 80.6% | Written: 290
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 370/1184] ✓ | Success: 80.0% | Written: 296
+  [ 380/1184] ✓ | Success: 80.5% | Written: 306
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 390/1184] ✓ | Success: 80.8% | Written: 315
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 400/1184] ✓ | Success: 80.8% | Written: 323
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 410/1184] ✓ | Success: 81.0% | Written: 332
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 420/1184] ✓ | Success: 80.7% | Written: 339
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 430/1184] ✓ | Success: 80.7% | Written: 347
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 440/1184] ✗ | Success: 80.5% | Written: 354
+  [ 450/1184] ✓ | Success: 80.9% | Written: 364
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 460/1184] ✓ | Success: 81.1% | Written: 373
+  [ 470/1184] ✓ | Success: 81.5% | Written: 383
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 480/1184] ✓ | Success: 81.2% | Written: 390
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 490/1184] ✓ | Success: 81.4% | Written: 399
+  [ 500/1184] ✓ | Success: 81.8% | Written: 409
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 510/1184] ✓ | Success: 81.6% | Written: 416
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 520/1184] ✓ | Success: 81.5% | Written: 424
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 530/1184] ✓ | Success: 81.7% | Written: 433
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 540/1184] ✓ | Success: 81.9% | Written: 442
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 550/1184] ✓ | Success: 82.0% | Written: 451
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 560/1184] ✓ | Success: 82.1% | Written: 460
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 570/1184] ✓ | Success: 81.8% | Written: 466
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 580/1184] ✓ | Success: 81.7% | Written: 474
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 590/1184] ✓ | Success: 81.9% | Written: 483
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 600/1184] ✓ | Success: 82.0% | Written: 492
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 610/1184] ✗ | Success: 81.8% | Written: 499
+  [ 620/1184] ✓ | Success: 82.1% | Written: 509
+  [ 630/1184] ✓ | Success: 82.4% | Written: 519
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 640/1184] ✓ | Success: 82.5% | Written: 528
+  [ 650/1184] ✓ | Success: 82.8% | Written: 538
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 660/1184] ✓ | Success: 82.9% | Written: 547
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 670/1184] ✓ | Success: 83.0% | Written: 556
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 680/1184] ✓ | Success: 82.9% | Written: 564
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 690/1184] ✓ | Success: 83.0% | Written: 573
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 700/1184] ✓ | Success: 82.9% | Written: 580
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 710/1184] ✓ | Success: 82.8% | Written: 588
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 720/1184] ✗ | Success: 82.6% | Written: 595
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 730/1184] ✓ | Success: 82.7% | Written: 604
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 740/1184] ✓ | Success: 82.8% | Written: 613
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 750/1184] ✓ | Success: 82.8% | Written: 621
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 760/1184] ✓ | Success: 82.5% | Written: 627
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 770/1184] ✗ | Success: 82.3% | Written: 634
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 780/1184] ✗ | Success: 81.7% | Written: 637
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError("HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [Errno 61] Connection refused"))
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError("HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [Errno 61] Connection refused"))
+  [ 790/1184] ✗ | Success: 81.3% | Written: 642
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError("HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [Errno 61] Connection refused"))
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError("HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [Errno 61] Connection refused"))
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError("HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [Errno 61] Connection refused"))
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError("HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [Errno 61] Connection refused"))
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError("HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [Errno 61] Connection refused"))
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 800/1184] ✓ | Success: 80.6% | Written: 645
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 810/1184] ✓ | Success: 80.0% | Written: 648
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 820/1184] ✗ | Success: 79.9% | Written: 655
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 830/1184] ✓ | Success: 79.9% | Written: 663
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 840/1184] ✓ | Success: 80.0% | Written: 672
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 850/1184] ✓ | Success: 80.0% | Written: 680
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 860/1184] ✓ | Success: 80.0% | Written: 688
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 870/1184] ✓ | Success: 80.1% | Written: 697
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 880/1184] ✗ | Success: 80.1% | Written: 705
+  [ 890/1184] ✓ | Success: 80.3% | Written: 715
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 900/1184] ✗ | Success: 80.2% | Written: 722
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 910/1184] ✓ | Success: 80.0% | Written: 728
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 920/1184] ✓ | Success: 80.1% | Written: 737
+  [ 930/1184] ✓ | Success: 80.3% | Written: 747
+  [ 940/1184] ✓ | Success: 80.5% | Written: 757
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 950/1184] ✓ | Success: 80.4% | Written: 764
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 960/1184] ✓ | Success: 80.5% | Written: 773
+  [ 970/1184] ✓ | Success: 80.7% | Written: 783
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [ 980/1184] ✗ | Success: 80.5% | Written: 789
+  [ 990/1184] ✓ | Success: 80.7% | Written: 799
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [1000/1184] ✓ | Success: 80.5% | Written: 805
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [1010/1184] ✓ | Success: 80.4% | Written: 812
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [1020/1184] ✓ | Success: 80.4% | Written: 820
+  [1030/1184] ✓ | Success: 80.6% | Written: 830
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [1040/1184] ✓ | Success: 80.5% | Written: 837
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [1050/1184] ✗ | Success: 80.4% | Written: 844
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [1060/1184] ✗ | Success: 79.7% | Written: 845
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [1070/1184] ✗ | Success: 79.3% | Written: 849
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [1080/1184] ✗ | Success: 78.7% | Written: 850
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [1090/1184] ✓ | Success: 78.1% | Written: 851
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [1100/1184] ✗ | Success: 77.5% | Written: 853
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [1110/1184] ✗ | Success: 77.0% | Written: 855
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [1120/1184] ✗ | Success: 76.5% | Written: 857
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [1130/1184] ✗ | Success: 76.1% | Written: 860
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [1140/1184] ✗ | Success: 75.7% | Written: 863
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+  [1150/1184] ✓ | Success: 75.5% | Written: 868
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
+    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30)
