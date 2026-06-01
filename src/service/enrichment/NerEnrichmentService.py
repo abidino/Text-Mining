@@ -19,11 +19,11 @@ class NerEnrichmentService:
         enrichedChunks: list[dict] = []
 
         for index, chunk in enumerate(chunks):
-            if chunk["token_count"] > self.config.maxTokenCount:
+            if chunk["tokenCount"] > self.config.maxTokenCount:
                 continue
 
             entities = self.extractEntities(chunk["text"])
-            tokenCount = max(chunk["token_count"], 1)
+            tokenCount = max(chunk["tokenCount"], 1)
             entityDensity = len(entities) / (tokenCount / 100)
             typeCounts = Counter(entity["label"] for entity in entities)
 

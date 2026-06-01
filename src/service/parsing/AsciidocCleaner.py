@@ -31,6 +31,10 @@ INLINE_MARKUP_REPLACEMENTS = [
     (r'<<([^,>]+)[^>]*>>', r'\1'),
     (r'link:[^\[]*\[([^\]]*)\]', r'\1'),
     (r'https?://\S+\[([^\]]*)\]', r'\1'),
+    # javadoc with Asciidoc variables like {url-lombok-javadoc} → remove entirely
+    (r'javadoc:\{[^}]+\}[^\s\[]*\[[^\]]*\]', r''),
+    # javadoc references → extract the identifier part
+    (r'javadoc:([^\s\[]+)\[[^\]]*\]', r'\1'),
 ]
 
 CODE_BLOCK_PATTERN = re.compile(

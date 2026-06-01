@@ -56,9 +56,9 @@ class VectorStoreRepositoryImpl(VectorStoreRepository):
                 documents=[chunk["text"] for chunk in batch],
                 metadatas=[
                     {
-                        "source_file": chunk["source_file"],
-                        "source_project": chunk["source_project"],
-                        "heading_depth": chunk.get("heading_depth", 0),
+                        "source_file": chunk["sourceFile"],
+                        "source_project": chunk["sourceProject"],
+                        "heading_depth": chunk.get("headingDepth", 0),
                     }
                     for chunk in batch
                 ],

@@ -39,9 +39,9 @@ class QualityScorer:
         # Binary filters
         afterBinaryFilter = []
         for chunk in chunks:
-            if chunk["token_count"] < self.minTokenCount:
+            if chunk["tokenCount"] < self.minTokenCount:
                 removedReasons["too_short"] = removedReasons["too_short"] + 1
-            elif chunk["token_count"] > self.maxTokenCount:
+            elif chunk["tokenCount"] > self.maxTokenCount:
                 removedReasons["too_large"] = removedReasons["too_large"] + 1
             else:
                 afterBinaryFilter.append(chunk)

@@ -88,9 +88,9 @@ class QaGenerationService:
             return None
 
         qaPair["chunk_id"] = chunk["id"]
-        qaPair["source_file"] = chunk["source_file"]
-        qaPair["source_project"] = chunk["source_project"]
-        qaPair["topic_id"] = chunk.get("topic_id", -1)
+        qaPair["source_file"] = chunk["sourceFile"]
+        qaPair["source_project"] = chunk["sourceProject"]
+        qaPair["topic_id"] = chunk.get("topicId", -1)
         qaPair["topic_keywords"] = chunk.get("topic_keywords", [])
         return qaPair
 

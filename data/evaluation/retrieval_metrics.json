@@ -1,16 +1,16 @@
 {
   "e1_raw_chunks": {
-    "hit@1": 0.98,
+    "hit@1": 0.94,
     "hit@3": 1.0,
     "hit@5": 1.0,
-    "mrr": 0.9867,
+    "mrr": 0.97,
     "total_queries": 50
   },
   "e2_text_mining_only": {
     "hit@1": 0.98,
     "hit@3": 1.0,
     "hit@5": 1.0,
-    "mrr": 0.9867,
+    "mrr": 0.99,
     "total_queries": 50
   },
   "e3_raw_qa_gpt4": {
@@ -28,17 +28,17 @@
     "total_queries": 50
   },
   "e5_raw_qa_llama": {
-    "hit@1": 0.84,
+    "hit@1": 0.98,
     "hit@3": 0.98,
     "hit@5": 1.0,
-    "mrr": 0.9017,
+    "mrr": 0.985,
     "total_queries": 50
   },
   "e6_filtered_qa_llama": {
-    "hit@1": 0.84,
-    "hit@3": 1.0,
+    "hit@1": 0.94,
+    "hit@3": 0.98,
     "hit@5": 1.0,
-    "mrr": 0.9167,
+    "mrr": 0.9607,
     "total_queries": 50
   }
 }

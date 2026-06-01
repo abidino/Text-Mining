@@ -105,35 +105,48 @@ class DemoApplication:
             return result
         return "[ERROR: LLM call failed]"
 
-    def askBoth(self, question: str, modelName: str) -> dict:
-        """Query both baseline and pipeline with selected model, return side-by-side results."""
+    def askBoth(self, question: str, modelName: str, conditionA: str = "e1_raw_chunks", conditionB: str = "e4_filtered_qa_gpt4") -> dict:
+        """Query two selected conditions with selected model, return side-by-side results."""
         startTime = time.time()
 
-        # Baseline (E1 — raw chunks)
-        baselineRetrieval = self.retrieveContext("e1_raw_chunks", question)
-        baselineAnswer = self.generateAnswer(question, baselineRetrieval["context"], modelName)
+        conditionLabels = {
+            "e1_raw_chunks": "E1 — Ham Baseline",
+            "e2_text_mining_only": "E2 — Sadece Text Mining",
+            "e3_raw_qa_gpt4": "E3 — Ham + GPT-4.1 QA",
+            "e4_filtered_qa_gpt4": "E4 — Full Pipeline (GPT-4.1)",
+            "e5_raw_qa_llama": "E5 — Ham + llama3.2 QA",
+            "e6_filtered_qa_llama": "E6 — Text Mining + llama3.2 QA",
+        }
 
-        # Pipeline (E4 — QA pairs)
-        pipelineRetrieval = self.retrieveContext("e4_qa_pipeline", question)
-        pipelineAnswer = self.generateAnswer(question, pipelineRetrieval["context"], modelName)
+        retrievalA = self.retrieveContext(conditionA, question)
+        answerA = self.generateAnswer(question, retrievalA["context"], modelName)
+
+        retrievalB = self.retrieveContext(conditionB, question)
+        answerB = self.generateAnswer(question, retrievalB["context"], modelName)
 
         elapsedTime = time.time() - startTime
 
         return {
             "question": question,
-            "baseline": {
-                "answer": baselineAnswer,
-                "sources": baselineRetrieval["sources"],
+            "conditionA": {
+                "id": conditionA,
+                "label": conditionLabels.get(conditionA, conditionA),
+                "answer": answerA,
+                "sources": retrievalA["sources"],
             },
-            "pipeline": {
-                "answer": pipelineAnswer,
-                "sources": pipelineRetrieval["sources"],
+            "conditionB": {
+                "id": conditionB,
+                "label": conditionLabels.get(conditionB, conditionB),
+                "answer": answerB,
+                "sources": retrievalB["sources"],
             },
             "metadata": {
                 "model": modelName,
                 "provider": self.config.evalProvider,
                 "elapsedSeconds": round(elapsedTime, 2),
                 "availableModels": self.availableModels,
+                "availableConditions": list(conditionLabels.keys()),
+                "conditionLabels": conditionLabels,
             },
         }
 
@@ -150,7 +163,17 @@ class DemoRequestHandler(BaseHTTPRequestHandler):
         if parsedPath.path == "/" or parsedPath.path == "/index.html":
             self.serveHtml()
         elif parsedPath.path == "/api/models":
-            self.sendJson({"models": app.availableModels})
+            self.sendJson({
+                "models": app.availableModels,
+                "conditions": [
+                    {"id": "e1_raw_chunks", "label": "E1 — Ham Baseline"},
+                    {"id": "e2_text_mining_only", "label": "E2 — Sadece Text Mining"},
+                    {"id": "e3_raw_qa_gpt4", "label": "E3 — Ham + GPT-4.1 QA"},
+                    {"id": "e4_filtered_qa_gpt4", "label": "E4 — Full Pipeline"},
+                    {"id": "e5_raw_qa_llama", "label": "E5 — Ham + llama3.2 QA"},
+                    {"id": "e6_filtered_qa_llama", "label": "E6 — TM + llama3.2 QA"},
+                ],
+            })
         else:
             self.send_error(404, "Not Found")
 
@@ -178,8 +201,11 @@ class DemoRequestHandler(BaseHTTPRequestHandler):
             if modelName not in app.availableModels:
                 modelName = app.availableModels[0]
 
-            print(f"[DemoServer] Question: {question} | Model: {modelName}")
-            result = app.askBoth(question, modelName)
+            conditionA = requestData.get("conditionA", "e1_raw_chunks").strip()
+            conditionB = requestData.get("conditionB", "e4_filtered_qa_gpt4").strip()
+
+            print(f"[DemoServer] Question: {question} | Model: {modelName} | {conditionA} vs {conditionB}")
+            result = app.askBoth(question, modelName, conditionA, conditionB)
             print(f"[DemoServer] Answered in {result['metadata']['elapsedSeconds']}s")
             self.sendJson(result)
 
@@ -391,8 +417,8 @@ DEMO_HTML = """<!DOCTYPE html>
     </style>
 </head>
 <body>
-    <h1>🔍 RAG Demo — Baseline vs Pipeline</h1>
-    <p class="subtitle">Spring Framework hakkında bir soru sorun, hem raw-chunk baseline hem de QA pipeline cevabını yan yana görün.</p>
+    <h1>🔍 RAG Demo — Kondisyon Karşılaştırma</h1>
+    <p class="subtitle">Spring Framework sorusu sorun, seçtiğiniz iki kondisyonun cevabını yan yana karşılaştırın.</p>
 
     <div class="search-container">
         <input type="text" class="search-input" id="questionInput"
@@ -402,6 +428,16 @@ DEMO_HTML = """<!DOCTYPE html>
             <option value="">Yükleniyor...</option>
         </select>
         <button class="search-button" id="askButton" onclick="askQuestion()">Sor</button>
+    </div>
+
+    <div class="search-container" style="margin-top: -1rem;">
+        <select class="model-select" id="conditionA" style="flex:1;">
+            <option value="e1_raw_chunks">E1 — Ham Baseline</option>
+        </select>
+        <span style="font-weight: bold; color: #e65100; font-size: 1.2rem;">vs</span>
+        <select class="model-select" id="conditionB" style="flex:1;">
+            <option value="e4_filtered_qa_gpt4">E4 — Full Pipeline</option>
+        </select>
     </div>
 
     <div class="error-message" id="errorMessage"></div>
@@ -420,6 +456,8 @@ DEMO_HTML = """<!DOCTYPE html>
     <script>
         const questionInput = document.getElementById('questionInput');
         const modelSelect = document.getElementById('modelSelect');
+        const conditionASelect = document.getElementById('conditionA');
+        const conditionBSelect = document.getElementById('conditionB');
         const askButton = document.getElementById('askButton');
         const loading = document.getElementById('loading');
         const loadingText = document.getElementById('loadingText');
@@ -427,7 +465,7 @@ DEMO_HTML = """<!DOCTYPE html>
         const errorMessage = document.getElementById('errorMessage');
         const emptyState = document.getElementById('emptyState');
 
-        // Load available models on startup
+        // Load available models and conditions on startup
         async function loadModels() {
             try {
                 const response = await fetch('/api/models');
@@ -439,6 +477,25 @@ DEMO_HTML = """<!DOCTYPE html>
                     option.textContent = model;
                     modelSelect.appendChild(option);
                 });
+                // Load conditions
+                if (data.conditions) {
+                    conditionASelect.innerHTML = '';
+                    conditionBSelect.innerHTML = '';
+                    data.conditions.forEach(cond => {
+                        const optA = document.createElement('option');
+                        optA.value = cond.id;
+                        optA.textContent = cond.label;
+                        conditionASelect.appendChild(optA);
+
+                        const optB = document.createElement('option');
+                        optB.value = cond.id;
+                        optB.textContent = cond.label;
+                        conditionBSelect.appendChild(optB);
+                    });
+                    // Default selections
+                    conditionASelect.value = 'e1_raw_chunks';
+                    conditionBSelect.value = 'e4_filtered_qa_gpt4';
+                }
             } catch (e) {
                 modelSelect.innerHTML = '<option value="gemma3:270m">gemma3:270m</option>';
             }
@@ -452,11 +509,13 @@ DEMO_HTML = """<!DOCTYPE html>
         async function askQuestion() {
             const question = questionInput.value.trim();
             const model = modelSelect.value;
+            const condA = conditionASelect.value;
+            const condB = conditionBSelect.value;
             if (!question) return;
 
             askButton.disabled = true;
             loading.classList.add('active');
-            loadingText.textContent = `${model} ile cevap üretiliyor... (iki koleksiyon sorgulanıyor)`;
+            loadingText.textContent = `${model} ile cevap üretiliyor... (${condA} vs ${condB})`;
             errorMessage.style.display = 'none';
             emptyState.style.display = 'none';
 
@@ -464,7 +523,7 @@ DEMO_HTML = """<!DOCTYPE html>
                 const response = await fetch('/api/ask', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ question: question, model: model }),
+                    body: JSON.stringify({ question, model, conditionA: condA, conditionB: condB }),
                 });
 
                 const data = await response.json();
@@ -482,8 +541,8 @@ DEMO_HTML = """<!DOCTYPE html>
         function renderResults(data) {
             const html = `
                 <div class="results-grid">
-                    ${renderCard('baseline', 'E1 — Baseline (Raw Chunks)', data.baseline)}
-                    ${renderCard('pipeline', 'E4 — Pipeline (QA Pairs)', data.pipeline)}
+                    ${renderCard('baseline', data.conditionA.label, data.conditionA)}
+                    ${renderCard('pipeline', data.conditionB.label, data.conditionB)}
                 </div>
                 <div class="metadata-bar">
                     <span>🤖 Model: <strong>${data.metadata.model}</strong></span>

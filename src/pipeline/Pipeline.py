@@ -102,8 +102,8 @@ class Pipeline:
         self.fileRepository.writeJson([results], comparisonPath)
 
         for index, chunk in enumerate(chunks):
-            chunk["topic_id"] = int(bertopicTopics[index])
-            chunk["topic_keywords"] = bertopicWords.get(bertopicTopics[index], [])[:5]
+            chunk["topicId"] = int(bertopicTopics[index])
+            chunk["topicKeywords"] = bertopicWords.get(bertopicTopics[index], [])[:5]
 
         outputPath = self.config.dataProcessedDirectory / "chunks_with_topics.json"
         self.fileRepository.writeJson(chunks, outputPath)

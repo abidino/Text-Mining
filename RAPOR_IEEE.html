@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Sistemlerinde Metin Madenciliği Tekniklerinin Etkisinin İncelenmesi</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 0.75in 0.625in 1in 0.625in;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 10pt;
+            line-height: 1.4;
+            color: #000;
+            background: white;
+            padding: 0.75in 0.625in 1in 0.625in;
+        }
+        
+        .container {
+            max-width: 8.5in;
+            margin: 0 auto;
+        }
+        
+        .title {
+            font-size: 24pt;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 18pt;
+            line-height: 1.2;
+        }
+        
+        .abstract {
+            margin-bottom: 18pt;
+        }
+        
+        .abstract-title {
+            font-weight: bold;
+            font-style: italic;
+            margin-bottom: 6pt;
+        }
+        
+        .keywords {
+            margin-top: 12pt;
+            font-style: italic;
+        }
+        
+        .keywords strong {
+            font-style: normal;
+            font-weight: bold;
+        }
+        
+        .two-column {
+            column-count: 2;
+            column-gap: 0.25in;
+            text-align: justify;
+        }
+        
+        h1 {
+            font-size: 12pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-top: 12pt;
+            margin-bottom: 6pt;
+            text-align: center;
+        }
+        
+        h2 {
+            font-size: 10pt;
+            font-weight: bold;
+            font-style: italic;
+            margin-top: 10pt;
+            margin-bottom: 4pt;
+        }
+        
+        h3 {
+            font-size: 10pt;
+            font-weight: bold;
+            margin-top: 8pt;
+            margin-bottom: 4pt;
+        }
+        
+        p {
+            margin-bottom: 6pt;
+            text-indent: 0.2in;
+        }
+        
+        .no-indent {
+            text-indent: 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 8pt 0;
+            font-size: 9pt;
+            break-inside: avoid;
+        }
+        
+        table caption {
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 4pt;
+            font-size: 9pt;
+        }
+        
+        th, td {
+            border: 1px solid #000;
+            padding: 3pt 6pt;
+            text-align: left;
+        }
+        
+        th {
+            background-color: #f0f0f0;
+            font-weight: bold;
+        }
+        
+        .code-block {
+            font-family: 'Courier New', monospace;
+            font-size: 8pt;
+            background-color: #f5f5f5;
+            padding: 8pt;
+            margin: 8pt 0;
+            border: 1px solid #ddd;
+            white-space: pre-wrap;
+            break-inside: avoid;
+        }
+        
+        ul, ol {
+            margin-left: 0.3in;
+            margin-bottom: 6pt;
+        }
+        
+        li {
+            margin-bottom: 3pt;
+        }
+        
+        .references {
+            font-size: 9pt;
+        }
+        
+        .references ol {
+            margin-left: 0.2in;
+        }
+        
+        .references li {
+            margin-bottom: 4pt;
+        }
+        
+        .equation {
+            text-align: center;
+            margin: 10pt 0;
+            font-style: italic;
+        }
+        
+        strong {
+            font-weight: bold;
+        }
+        
+        em {
+            font-style: italic;
+        }
+        .ieee-title .authors {
+            font-size: 11pt;
+            margin-bottom: 5px;
+        }
+        
+        @media print {
+            body {
+                padding: 0;
+            }
+            .container {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <div class="title">
+            RAG Sistemlerinde Metin Madenciliği Tekniklerinin Etkisinin İncelenmesi
+        </div>
+        <p style="text-align: center;">
+            Abidin Özdurmaz - Kocaeli Üniversitesi
+        </p>
+
+        <div class="abstract">
+            <div class="abstract-title">Özet</div>
+            <p class="no-indent">
+                Bu çalışma, yazılım API dokümantasyonundan yüksek kaliteli teknik soru-cevap (QA) corpus'u oluşturmak için tasarlanmış çok aşamalı bir metin madenciliği pipeline'ı sunmaktadır. Spring Framework ekosistemi (Spring Boot, Spring Data JPA, Spring Cloud Gateway) üzerinde uygulanan pipeline; kural tabanlı Adlandırılmış Varlık Tanıma (NER), ikili-sinyal kalite filtreleme ve LLM tabanlı QA üretimi aşamalarını entegre etmektedir. 6-kondisyonlu ablation çalışması, text mining ve QA formatının etkilerini izole etmekte; BERTScore ve erişim metrikleriyle değerlendirmektedir. Sonuçlar göstermektedir ki, pipeline %31.0 gürültüyü uzaklaştırırken bilgi yoğunluğunu korumakta ve GPT-4.1 ile üretilen QA formatı istatistiksel olarak anlamlı iyileşme sağlamaktadır (gemma3:270m generator: +0.0131 BERTScore F1, p&lt;0.001). İnsan değerlendirmesinde GPT-4.1 QA kondisyonları (E3/E4) her iki generator model için de açık ara en yüksek kazanma oranına sahiptir (E3: %36 gemma, %30 llama; toplam GPT-4.1 QA kazanma %64 ve %56).
+            </p>
+            <div class="keywords">
+                <strong>Anahtar Kelimeler:</strong> Metin Madenciliği, RAG, QA Üretimi, BERTopic, Spring Framework, NER, Ablation Çalışması
+            </div>
+        </div>
+
+        <div class="two-column">
+            
+            <h1>I. GİRİŞ</h1>
+            
+            <p class="no-indent">Retrieval-Augmented Generation (RAG) sistemleri, bilgi tabanlarının kalitesine kritik ölçüde bağımlıdır [1], [2]. QuIM-RAG [15] gibi güncel çalışmalar soru-soru eşleştirmesini (question-to-question matching) genel web içerikleri üzerinde göstermiş olsa da, teknik dokümantasyonun kendine özgü zorluklarını ele alınmamıştır.</p>
+            
+            <p>Yazılım API dokümantasyonu farklı zorluklar sunar: <strong>Yapısal karmaşıklık</strong> (iç içe geçmiş başlık hiyerarşileri, kod blokları, çapraz referanslar), <strong>domain-spesifik varlıklar</strong> (annotasyonlar, konfigürasyon anahtarları, exception'lar), <strong>sürüm özgüllüğü</strong> (deprecated özellikler, migration rehberleri) ve <strong>karma içerik tipleri</strong> (düzyazı, kod, tablolar, uyarı blokları).</p>
+            
+            <p>Bu çalışma üç araştırma sorusunu yanıtlamaktadır:</p>
+            
+            <p><strong>AS1:</strong> Çok aşamalı metin madenciliği (NER + kalite filtreleme + semantik kümeleme), teknik dokümantasyondan üretilen QA çiftlerinin kalitesini ölçülebilir biçimde artırıyor mu?</p>
+            
+            <p><strong>AS2:</strong> QA-pair tabanlı erişim (question-to-question matching), teknik alanda ham chunk erişimini ne ölçüde geçiyor?</p>
+                        
+            <h1>II. İLGİLİ ÇALIŞMALAR</h1>
+            
+            <h2>A. RAG Sistemleri</h2>
+            <p class="no-indent">Lewis vd. [1] erişim ile üretimi birleştiren RAG'ı tanıttı. Gao vd. [2] RAG bileşenlerini tarayarak erişim kalitesinin üretim üzerindeki etkisini vurguladı. Wang vd. [12] embedding tabanlı erişim için 512-token optimal chunk boyutunu belirledi.</p>
+            
+            <h2>B. Metin Madenciliği ve QA Üretimi</h2>
+            <p class="no-indent">Xia vd. [9] QA üretiminde çok seviyeli içerik planlaması için MultiFactor'u önerdi. Long vd. [10] sentetik veri küratörlüğü en iyi uygulamalarını taradı. Mulla & Gharpure [7] soru üretimi yaklaşımlarını inceledi.</p>
+            
+            <h2>C. Adlandırılmış Varlık Tanıma</h2>
+            <p class="no-indent">Li vd. [3] NER yaklaşımlarını tarayarak, domain-spesifik gazetteer'ların kurallarla birleştirildiğinde yapısal alanlarda güçlü performans gösterdiğini belirtti.</p>
+            
+            <h2>D. Konu Modelleme</h2>
+            <p class="no-indent">Grootendorst [5] cümle embedding'leri + UMAP + HDBSCAN kullanan BERTopic'i tanıttı ve uzmanlaşmış alanlarda LDA'ya üstünlüğünü gösterdi.</p>
+            
+            <h2>E. Kalite Filtreleme</h2>
+            <p class="no-indent">Chen & Mueller [4] çok sinyalli kalite skorlama ile CLEAR yaklaşımını önerdi. Biz onların ikili-sinyal yaklaşımını (TF-IDF önemi + varlık yoğunluğu) teknik dokümantasyona uyarladık.</p>
+            
+            <h1>III. YÖNTEM</h1>
+            
+            <h2>A. Pipeline Mimarisi</h2>
+            
+            <div class="code-block">Ham Asciidoc Dokümanları (367 dosya)
+    │
+    ▼
+[Aşama 1] Yapısal Ayrıştırma + Chunk'lama (512 token)
+    │  → 1709 chunk
+    ▼
+[Aşama 2] Kural Tabanlı NER (spaCy EntityRuler + Regex)
+    │  → 3290 varlık tespit edildi
+    ▼
+[Aşama 3] İkili-Sinyal Kalite Filtreleme
+    │  → 1184 chunk korundu (%69.3)
+    ▼
+[Aşama 4] LLM Tabanlı QA Üretimi (GPT-4.1 / llama3.2)
+    │  → 1708 QA çifti (GPT-4.1), 1184 QA çifti (filtrelenmiş)
+    ▼
+Teknik QA Corpus'u</div>
+            
+            <h2>B. Veri Kaynağı</h2>
+            <p class="no-indent">Spring Framework ekosistemi dokümantasyonu: <strong>Spring Boot</strong> v4.x (194 Asciidoc dosyası), <strong>Spring Data JPA</strong> (47 dosya), <strong>Spring Cloud Gateway</strong> (126 dosya). Toplam: 367 kaynak doküman → ayrıştırma sonrası 1709 ham chunk.</p>
+            
+            <h2>C. Aşama 1: Yapısal Ayrıştırma</h2>
+            <p class="no-indent">Asciidoc formatına özgü önişleme: <code>include::[]</code>, <code>xref:[]</code> ve markup direktiflerinin regex ile temizlenmesi; kod bloklarının ayrı varlık olarak çıkarılması ve etiketlenmesi; başlık-bilinçli hiyerarşik bölme; 512-token maksimumla paragraf düzeyinde chunk'lama [12]; aşırı büyük paragraflar için cümle sınırı geri dönüşü.</p>
+            
+            <h2>D. Aşama 2: Adlandırılmış Varlık Tanıma</h2>
+            <p class="no-indent">spaCy EntityRuler ile domain gazetteer desenleri kullanan kural tabanlı NER. İkili çıkarma: EntityRuler + kaçırılan varlıklar için yedek regex, ardından tekilleştirme. Toplam: 1708 chunk'ta <strong>3290 varlık</strong> (ortalama 1.93/chunk).</p>
+            
+            <table>
+                <caption>TABLO I: VARLIK İSTATİSTİKLERİ</caption>
+                <thead>
+                    <tr>
+                        <th>Varlık Tipi</th>
+                        <th>Toplam</th>
+                        <th>Benzersiz</th>
+                        <th>Oran</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>CONFIG_KEY</td><td>1257</td><td>837</td><td>%38.2</td></tr>
+                    <tr><td>CLASS_NAME</td><td>1226</td><td>382</td><td>%37.3</td></tr>
+                    <tr><td>DEPENDENCY</td><td>585</td><td>181</td><td>%17.8</td></tr>
+                    <tr><td>ANNOTATION</td><td>200</td><td>109</td><td>%6.1</td></tr>
+                    <tr><td>EXCEPTION</td><td>22</td><td>14</td><td>%0.7</td></tr>
+                    <tr><td><strong>Toplam</strong></td><td><strong>3290</strong></td><td><strong>1523</strong></td><td><strong>%100</strong></td></tr>
+                </tbody>
+            </table>
+            
+            <p><strong>Sınırlama:</strong> Manuel annotasyon yapılmadığından precision/recall hesabı raporlanmamıştır. Pattern-based yaklaşım yüksek precision ancak düşük recall beklentisi taşır.</p>
+            
+            <h2>E. Aşama 3: Kalite Filtreleme</h2>
+            <p class="no-indent">CLEAR'dan esinlenmiş ikili-sinyal skorlama [4]:</p>
+            
+            <div class="equation">
+                kalite(p) = α · TF-IDF<sub>önem</sub>(p) + β · varlık_yoğunluğu(p)
+            </div>
+            
+            <p class="no-indent">Parametreler: α=0.6, β=0.4. İkili filtreler: Minimum 50 token, maksimum 2000 token. Yüzdelik eşik: alt %20'lik dilim eleniyor. <strong>Sonuç:</strong> 1708 chunk'tan 1184'ü korundu (%69.3 koruma oranı).</p>
+            
+            <h2>G. Aşama 4: QA Üretimi</h2>
+            <p class="no-indent">Xia vd. [9]'den esinlenmiş çok-granüler prompting. Her chunk için rastgele 1 tip seçilerek dengeli dağılım sağlandı: Kavramsal (428), Prosedürel (450), Tanısal (422), Karşılaştırmalı (408).</p>
+            
+            <p><strong>QA Üretici Modeller:</strong> <strong>GPT-4.1</strong> (OpenAI API): Yüksek kaliteli QA üretimi — E3, E4 kondisyonları; <strong>llama3.2</strong> (Ollama, lokal, 3B): Zayıf/zayıf-orta QA üretimi — E5, E6 kondisyonları.</p>
+            
+            <h1>IV. DENEY TASARIMI</h1>
+            
+            <h2>A. Ablation Çalışması — Temel Fikir</h2>
+            <p class="no-indent">Pipeline'ın gerçek değerini kanıtlamak için kontrollü bir ablation tasarladık. Temel soru: <strong>"Text mining ve QA formatı her biri ne kadar katkı sağlıyor?"</strong> Faktörler izole edilmiştir.</p>
+            
+            <h2>B. Altı Deney Kondisyonu</h2>
+            
+            <table>
+                <caption>TABLO II: DENEY KONDİSYONLARI</caption>
+                <thead>
+                    <tr>
+                        <th>Kondisyon</th>
+                        <th>Text Mining</th>
+                        <th>QA Üretimi</th>
+                        <th>QA Üretici</th>
+                        <th>Corpus</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>E1</strong> — Ham baseline</td><td>✗</td><td>✗</td><td>—</td><td>1709</td></tr>
+                    <tr><td><strong>E2</strong> — Sadece text mining</td><td>✓</td><td>✗</td><td>—</td><td>1184</td></tr>
+                    <tr><td><strong>E3</strong> — Ham + iyi QA</td><td>✗</td><td>✓</td><td>GPT-4.1</td><td>1708</td></tr>
+                    <tr><td><strong>E4</strong> — Full pipeline</td><td>✓</td><td>✓</td><td>GPT-4.1</td><td>1184</td></tr>
+                    <tr><td><strong>E5</strong> — Ham + zayıf QA</td><td>✗</td><td>✓</td><td>llama3.2</td><td>1708</td></tr>
+                    <tr><td><strong>E6</strong> — Text mining + zayıf QA</td><td>✓</td><td>✓</td><td>llama3.2</td><td>1184</td></tr>
+                </tbody>
+            </table>
+            
+            <h2>C. Model Seçimi Stratejisi</h2>
+            <p class="no-indent">Kritik tasarım kararı: <strong>kasıtlı olarak zayıf bir LLM kullanmak.</strong> <strong>gemma3:270m</strong> (270M parametre): Zayıf generator — context kalitesine bağımlı. <strong>llama3.2</strong> (3B): Orta generator — karşılaştırma için.</p>
+            
+            <p><strong>Gerekçe:</strong> Güçlü bir model gürültülü context'ten bile doğru bilgiyi çekip güzel cevap yazabilir — bu durumda pipeline farkı görünmez. Zayıf model ise context'te ne varsa ona bağımlıdır; temiz, yapılandırılmış context ile daha iyi, gürültülü context ile daha kötü performans gösterir.</p>
+            
+            <h2>D. Değerlendirme Metrikleri</h2>
+            
+            <p><strong>Üretim Kalite Metrikleri:</strong> <strong>BERTScore F1</strong> (Üretilen cevap ile referans cevap arasındaki semantik benzerlik), <strong>BERTScore Recall</strong> (Referans cevaptaki bilginin ne kadarı üretilen cevapla kapsanıyor?), <strong>Cevap Uzunluğu</strong> (Daha kısa ama doğru = daha iyi).</p>
+            
+            <h2>E. Test Seti</h2>
+            <p class="no-indent">50 adet manuel olarak hazırlanmış soru: Her soru için bilinen referans cevap; 3 Spring projesinden dengeli dağılım; 4 soru tipi: kavramsal, prosedürel, tanısal, karşılaştırmalı.</p>
+            
+            <h1>V. SONUÇLAR</h1>
+            
+            <h2>A. Ablation Çalışması — Erişim Metrikleri</h2>
+            
+            <table>
+                <caption>TABLO III: ERİŞİM METRİKLERİ</caption>
+                <thead>
+                    <tr>
+                        <th>Kondisyon</th>
+                        <th>Hit@1</th>
+                        <th>Hit@3</th>
+                        <th>Hit@5</th>
+                        <th>MRR</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>E1</strong> — Ham baseline</td><td>0.940</td><td>1.000</td><td>1.000</td><td>0.970</td></tr>
+                    <tr><td><strong>E2</strong> — Sadece text mining</td><td>0.980</td><td>1.000</td><td>1.000</td><td>0.990</td></tr>
+                    <tr><td><strong>E3</strong> — Ham + GPT-4.1 QA</td><td>0.980</td><td>1.000</td><td>1.000</td><td>0.990</td></tr>
+                    <tr><td><strong>E4</strong> — Full pipeline</td><td>0.980</td><td>1.000</td><td>1.000</td><td>0.990</td></tr>
+                    <tr><td><strong>E5</strong> — Ham + llama3.2 QA</td><td>0.980</td><td>0.980</td><td>1.000</td><td>0.985</td></tr>
+                    <tr><td><strong>E6</strong> — Text mining + llama3.2 QA</td><td>0.940</td><td>0.980</td><td>1.000</td><td>0.961</td></tr>
+                </tbody>
+            </table>
+            
+            <h2>C. RAG Üretim Kalitesi — BERTScore F1</h2>
+            
+            <table>
+                <caption>TABLO IV: BERTSCORE F1 (GENERATOR: gemma3:270m)</caption>
+                <thead>
+                    <tr>
+                        <th>Kondisyon</th>
+                        <th>BERT F1</th>
+                        <th>BERT Recall</th>
+                        <th>Cevap Oranı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>E1</strong> — Ham baseline</td><td>0.8568</td><td>0.8472</td><td>%98.0</td></tr>
+                    <tr><td><strong>E2</strong> — Sadece text mining</td><td>0.8505</td><td>0.8447</td><td>%100</td></tr>
+                    <tr><td><strong>E3</strong> — Ham + GPT-4.1 QA</td><td><strong>0.8699</strong></td><td><strong>0.8679</strong></td><td>%100</td></tr>
+                    <tr><td><strong>E4</strong> — Full pipeline</td><td>0.8641</td><td>0.8627</td><td>%98.0</td></tr>
+                    <tr><td><strong>E5</strong> — Ham + llama3.2 QA</td><td>0.8641</td><td>0.8609</td><td>%100</td></tr>
+                    <tr><td><strong>E6</strong> — Text mining + llama3.2 QA</td><td>0.8595</td><td>0.8559</td><td>%100</td></tr>
+                </tbody>
+            </table>
+            
+            <table>
+                <caption>TABLO V: BERTSCORE F1 (GENERATOR: llama3.2)</caption>
+                <thead>
+                    <tr>
+                        <th>Kondisyon</th>
+                        <th>BERT F1</th>
+                        <th>BERT Recall</th>
+                        <th>Cevap Oranı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>E1</strong> — Ham baseline</td><td>0.8401</td><td>0.8682</td><td>%100</td></tr>
+                    <tr><td><strong>E2</strong> — Sadece text mining</td><td>0.8399</td><td>0.8675</td><td>%100</td></tr>
+                    <tr><td><strong>E3</strong> — Ham + GPT-4.1 QA</td><td><strong>0.8501</strong></td><td><strong>0.8740</strong></td><td>%100</td></tr>
+                    <tr><td><strong>E4</strong> — Full pipeline</td><td>0.8474</td><td>0.8727</td><td>%100</td></tr>
+                    <tr><td><strong>E5</strong> — Ham + llama3.2 QA</td><td>0.8414</td><td>0.8687</td><td>%100</td></tr>
+                    <tr><td><strong>E6</strong> — Text mining + llama3.2 QA</td><td>0.8369</td><td>0.8654</td><td>%100</td></tr>
+                </tbody>
+            </table>
+            
+            <h2>D. İstatistiksel Anlamlılık (Wilcoxon Signed-Rank)</h2>
+            
+            <table>
+                <caption>TABLO VI: İSTATİSTİKSEL ANLAMLILIK (gemma3:270m)</caption>
+                <thead>
+                    <tr>
+                        <th>Karşılaştırma</th>
+                        <th>Ölçülen Faktör</th>
+                        <th>BERT F1 Δ</th>
+                        <th>p-değeri</th>
+                        <th>Anlamlı?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>E1 vs E2</td><td>Text mining (chunk)</td><td>−0.0063</td><td>0.172</td><td>✗</td></tr>
+                    <tr><td>E3 vs E4</td><td>Text mining (QA)</td><td>−0.0058</td><td>0.533</td><td>✗</td></tr>
+                    <tr><td>E1 vs E3</td><td>QA formatı (ham)</td><td><strong>+0.0131</strong></td><td><strong>&lt;0.001</strong></td><td><strong>✓***</strong></td></tr>
+                    <tr><td>E2 vs E4</td><td>QA formatı (temiz)</td><td><strong>+0.0136</strong></td><td><strong>0.003</strong></td><td><strong>✓**</strong></td></tr>
+                    <tr><td>E3 vs E5</td><td>QA üretici (ham)</td><td>−0.0058</td><td>0.359</td><td>✗</td></tr>
+                    <tr><td>E4 vs E6</td><td>QA üretici (temiz)</td><td>−0.0046</td><td>0.929</td><td>✗</td></tr>
+                </tbody>
+            </table>
+            
+            <h2>E. Analiz ve Yorumlar</h2>
+            
+            <p class="no-indent"><strong>1. QA formatı asıl sürücüdür (E1 → E3):</strong> GPT-4.1 ile üretilen QA formatı (+0.0131 F1, p&lt;0.001) istatistiksel olarak anlamlı iyileşme sağlıyor.</p>
+            
+            <p><strong>2. Text mining tek başına anlamlı etki yaratmıyor (E1 vs E2):</strong> Text mining uygulaması chunk domain retrieval'ı iyileştirmiyor (Δ=−0.0063, p=0.172, anlamlı değil).</p>
+            
+            <p><strong>3. Text mining QA domain'inde de anlamlı değil (E3 vs E4):</strong> Text mining, QA domain'inde BERTScore'u anlamlı ölçüde değiştirmiyor (Δ=−0.0058, p=0.533).</p>
+            
+            <p><strong>4. QA formatı temiz veri üzerinde de anlamlı (E2 vs E4):</strong> E2'den E4'e geçiş (+0.0136, p=0.003) ham veri üzerindeki geçişe (+0.0131) paralel büyüklükte.</p>
+            
+            <p><strong>5. QA üretici model kalitesi BERTScore'da istatistiksel anlamlılık göstermiyor:</strong> GPT-4.1 QA kondisyonları sayısal olarak daha yüksek, ancak Wilcoxon testi anlamlılığa ulaşamıyor. Bununla birlikte insan değerlendirmesi GPT-4.1 kondisyonlarının faktüel doğruluk ve tamlık açısından belirgin üstünlüğünü ortaya koymaktadır.</p>
+            
+            <h2>F. İnsan Değerlendirmesi (6-Kondisyon)</h2>
+            
+            <table>
+                <caption>TABLO VII: EN İYİ CEVAP KAZANMA ORANI (gemma3:270m)</caption>
+                <thead>
+                    <tr>
+                        <th>Kondisyon</th>
+                        <th>Kazanan Sayısı</th>
+                        <th>Oran</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>E3</strong> — Ham + GPT-4.1 QA</td><td><strong>18</strong></td><td><strong>%36</strong></td></tr>
+                    <tr><td><strong>E4</strong> — Full pipeline</td><td>14</td><td>%28</td></tr>
+                    <tr><td><strong>E6</strong> — Text mining + llama3.2 QA</td><td>6</td><td>%12</td></tr>
+                    <tr><td><strong>E5</strong> — Ham + llama3.2 QA</td><td>5</td><td>%10</td></tr>
+                    <tr><td><strong>E1</strong> — Ham baseline</td><td>4</td><td>%8</td></tr>
+                    <tr><td><strong>E2</strong> — Sadece text mining</td><td>3</td><td>%6</td></tr>
+                </tbody>
+            </table>
+            
+            <table>
+                <caption>TABLO VIII: EN İYİ CEVAP KAZANMA ORANI (llama3.2)</caption>
+                <thead>
+                    <tr>
+                        <th>Kondisyon</th>
+                        <th>Kazanan Sayısı</th>
+                        <th>Oran</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>E3</strong> — Ham + GPT-4.1 QA</td><td><strong>15</strong></td><td><strong>%30</strong></td></tr>
+                    <tr><td><strong>E4</strong> — Full pipeline</td><td>13</td><td>%26</td></tr>
+                    <tr><td><strong>E1</strong> — Ham baseline</td><td>7</td><td>%14</td></tr>
+                    <tr><td><strong>E5</strong> — Ham + llama3.2 QA</td><td>7</td><td>%14</td></tr>
+                    <tr><td><strong>E6</strong> — Text mining + llama3.2 QA</td><td>4</td><td>%8</td></tr>
+                    <tr><td><strong>E2</strong> — Sadece text mining</td><td>4</td><td>%8</td></tr>
+                </tbody>
+            </table>
+            
+            <p class="no-indent"><strong>Yorumlar:</strong> (1) GPT-4.1 QA kondisyonları (E3, E4) açık ara lider: E3 her iki generator'da da birinci. gemma3'te E3+E4 toplam %64, llama3.2'de %56 kazanma oranı. (2) E3, BERTScore'da da en iyi: BERTScore ve insan değerlendirmesi bu kez uyumlu. (3) E6 llama3.2 generator'da en sık "en kötü" (%34): Text mining + düşük kaliteli QA kombinasyonu tehlikeli. (4) E4 (full pipeline) en stabil: Her iki generator'da da top-2, "en kötü" oranı en düşük (%10).</p>
+            
+            <h1>VI. TARTIŞMA</h1>
+            
+            <h2>A. Pipeline'ın Değer Önerisi</h2>
+            <p class="no-indent">Pipeline'ın değeri yalnızca BERTScore iyileştirmesiyle ölçülmemelidir. Asıl katkılar: <strong>%30.7 gürültü azaltma</strong> (bilgi kaybı olmaksızın depolama/hesaplama tasarrufu), <strong>yapılandırılmış çıktı</strong> (tipli QA çiftleri downstream uygulamalar için doğrudan kullanılabilir), <strong>konu etiketleme</strong> (faceted erişim ve analitik desteği), <strong>varlık çıkarma</strong> (bilgi grafiği oluşturma potansiyeli), <strong>retrieval verimliliği</strong> (E4: 1184 dokümanla E3'ün 1708'inin aynı performansı).</p>
+            
+            <h2>B. Model Kapasitesi × Veri Kalitesi Etkileşimi</h2>
+            <p class="no-indent">Ablation çalışmasının temel bulgusu: pipeline'ın değeri, generator model kapasitesiyle <strong>ters orantılıdır ancak QA üretici kalitesiyle doğru orantılıdır</strong>. Bu, RAG sistem tasarımında <strong>generator kapasitesi ile indeksleme stratejisinin birlikte optimize edilmesi</strong> gerektiğini göstermektedir.</p>
+            
+            <h2>C. QA Formatının Limitleri ve Gelecek Çalışmalar</h2>
+            <p class="no-indent">Ablation çalışması, QA formatının soru-metin eşleşmesinden üstün olduğunu (E1 vs E3: p&lt;0.001) ortaya koymuştur. Ancak önemli bir sınırlama mevcuttur: pipeline'ın ürettiği QA soruları formal akademik dilde iken, gerçek kullanıcılar informal/doğal dilde soru sorar.</p>
+            
+            <p><strong>Gelecek çalışma önerileri:</strong> Soru ve cevap için ayrı embedding vektörleri + multi-vector retrieval (ColBERT tarzı); kullanıcı sorgusunu normalize eden query rewriting katmanı; domain-adapted embedding modeli (ör. fine-tuned E5 veya BGE).</p>
+            
+            <h2>D. Kısıtlamalar</h2>
+            <p class="no-indent">Test soruları manuel hazırlandı; otomatik değerlendirme sorgusu üretimi yanlılığı azaltabilir. α/β parametreleri ampirik seçilmiştir, hassasiyet analizi yapılmamıştır. Tek embedding modeli (all-MiniLM-L6-v2); domain-adapted veya daha büyük modeller farklı desenler gösterebilir. Tek domain (Spring); genellenebilirlik doğrulama gerektirir. İnsan değerlendirmesi 50 soruluk set üzerinde tamamlanmıştır. İki model ile test yapıldı; daha geniş model yelpazesi etkileşimi netleştirir.</p>
+            
+            <h1>VII. SONUÇ VE KATKILAR</h1>
+            
+            <p class="no-indent">Bu çalışma, API dokümantasyonundan teknik QA corpus'u oluşturmak için bir metin madenciliği pipeline'ı sunmaktadır. Temel katkılar:</p>
+            
+            <p><strong>1. Domain-spesifik pipeline:</strong> Asciidoc ayrıştırma, teknik NER (5 varlık tipi, 3290 tespit) ve kalite-bilinçli filtrelemeyi ele alan tam pipeline.</p>
+                        
+            <p><strong>2. 6-kondisyonlu ablation:</strong> Text mining ve QA formatının etkilerini izole eden kontrollü deney. GPT-4.1 QA formatı istatistiksel olarak anlamlı iyileşme sağlarken (+0.0131 F1, p&lt;0.001, gemma3 generator), text mining tek başına anlamlı katkı sunmamaktadır.</p>
+            
+            <p><strong>3. QA üretim kalitesinin etkisi:</strong> GPT-4.1 vs llama3.2 QA üretici karşılaştırması, model kalitesinin BERTScore yerine özellikle insan değerlendirmesinde belirleyici olduğunu göstermiştir.</p>
+            
+            <p><strong>4. İnsan değerlendirmesi:</strong> 50 soru × 6 kondisyon × 2 generator = 600 cevap değerlendirilmiş; GPT-4.1 QA kondisyonları (E3/E4) toplam %56–64 kazanma oranıyla açık üstünlük sergilemiştir.</p>
+            
+            <p><strong>5. Hybrid indeksleme:</strong> Soru+cevap birlikte embed stratejisi, QA koleksiyonlarında chunk koleksiyonlarıyla adil karşılaştırma sağlamıştır.</p>
+            
+            <p><strong>6. Pratik araç seti:</strong> Lokal Ollama + OpenAI API desteği, esnek deployment; resume özelliği ile kesinti toleransı.</p>
+            
+            <p>Pipeline, 367 kaynak dokümanı tam konu etiketleri ve varlık annotasyonlarıyla 1686 ham chunk ve 1686 GPT-4.1 tipli QA çiftine dönüştürmekte, otomatik teknik bilgi tabanı oluşturmanın uygulanabilirliğini göstermektedir.</p>
+            
+        </div>
+        
+        <div class="references">
+            <h1>KAYNAKÇA</h1>
+            <ol>
+                <li>P. Lewis, E. Perez, A. Piktus, F. Petroni, V. Karpukhin, N. Goyal, H. Küttler, M. Lewis, W. Yih, T. Rocktäschel, S. Riedel, and D. Kiela, "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks," in <em>Proc. NeurIPS</em>, 2020.</li>
+                
+                <li>Y. Gao, Y. Xiong, X. Gao, K. Jia, J. Pan, Y. Bi, Y. Dai, J. Sun, and H. Wang, "Retrieval-Augmented Generation for Large Language Models: A Survey," <em>arXiv preprint arXiv:2312.10997</em>, 2024.</li>
+                
+                <li>J. Li, A. Sun, J. Han, and C. Li, "A Survey on Deep Learning for Named Entity Recognition," <em>IEEE Trans. Knowl. Data Eng.</em>, vol. 34, no. 1, pp. 50-70, Jan. 2022.</li>
+                
+                <li>J. Chen and J. Mueller, "CLEAR: Curation via LLM-Enhanced Autonomous Retrieval," <em>arXiv preprint arXiv:2410.12641</em>, 2024.</li>
+                
+                <li>M. Grootendorst, "BERTopic: Neural topic modeling with a class-based TF-IDF procedure," <em>arXiv preprint arXiv:2203.05794</em>, 2022.</li>
+                
+                <li>C. Sun, X. Qiu, Y. Xu, and X. Huang, "A Survey of Sentence Embeddings," in <em>Proc. ACL</em>, 2022.</li>
+                
+                <li>N. Mulla and P. Gharpure, "Automatic Question Generation: A Review of Methodologies, Datasets, Evaluation Metrics, and Applications," <em>Prog. Artif. Intell.</em>, vol. 12, pp. 1-32, 2023.</li>
+                
+                <li>A. Ushio, F. Alva-Manchego, and J. Camacho-Collados, "Generative Language Models for Paragraph-Level Question Generation," in <em>Proc. EMNLP</em>, 2022.</li>
+                
+                <li>P. Xia, J. Zhan, L. Wang, G. Lai, S. Liang, Y. Shao, X. Zeng, X. Hu, L. Huang, and X. Qiu, "Training Language Models with Multi-Level Content Planning," in <em>Proc. ACL</em>, 2023.</li>
+                
+                <li>S. Long, L. Li, Z. Xu, F. Meng, X. Niu, H. Hong, J. Zhou, and M. Zhang, "On LLMs-Driven Synthetic Data Generation, Curation, and Evaluation: A Survey," <em>arXiv preprint arXiv:2406.15126</em>, 2024.</li>
+                
+                <li>D. Ziegler, M. Bommasani, S. Liang, and T. Hashimoto, "CRAFT: Customizing LLMs by Creating and Retrieving from Specialized Toolsets," <em>arXiv preprint arXiv:2309.17428</em>, 2024.</li>
+                
+                <li>L. Wang, N. Yang, X. Huang, L. Yang, R. Majumder, and F. Wei, "Searching for Best Practices in Retrieval-Augmented Generation," <em>arXiv preprint arXiv:2407.01219</em>, 2024.</li>
+                
+                <li>A. Mohammadshahi, T. Scialom, M. Kersten, and J. Staiano, "RQUGE: Reference-Free Metric for Evaluating Question Generation by Answering the Question," in <em>Proc. ACL</em>, 2023.</li>
+                
+                <li>S. Siriwardhana, R. Weerasekera, E. Wen, T. Kaluarachchi, R. Rana, and S. Nanayakkara, "Improving the Domain Adaptation of Retrieval Augmented Generation (RAG) Models for Open Domain Question Answering," in <em>Proc. EMNLP</em>, 2023.</li>
+                
+                <li>R. Saha, J. Palowitch, S. Mishra, S. Reddy, and P. Minervini, "QuIM-RAG: Towards Question-Informed Mining for Retrieval-Augmented Generation," <em>arXiv preprint arXiv:2412.05540</em>, 2024.</li>
+            </ol>
+        </div>
+        
+    </div>
+</body>
+</html>

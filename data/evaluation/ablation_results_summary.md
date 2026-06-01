@@ -1,39 +1,39 @@
 # Ablation Study Sonuçları
 
-Tarih: 2026-06-01 10:36
+Tarih: 2026-06-01 15:17
 
 ## Retrieval Metrikleri (Tüm Kondisyonlar)
 
 | Kondisyon | Açıklama | Hit@1 | Hit@3 | Hit@5 | MRR |
 |-----------|----------|-------|-------|-------|-----|
-| e1_raw_chunks | E1 — Ham chunk metni (baseline) | 0.980 | 1.000 | 1.000 | 0.987 |
-| e2_text_mining_only | E2 — Sadece text mining (chunk domain) | 0.980 | 1.000 | 1.000 | 0.987 |
+| e1_raw_chunks | E1 — Ham chunk metni (baseline) | 0.940 | 1.000 | 1.000 | 0.970 |
+| e2_text_mining_only | E2 — Sadece text mining (chunk domain) | 0.980 | 1.000 | 1.000 | 0.990 |
 | e3_raw_qa_gpt4 | E3 — Ham + QA (GPT-4.1) | 0.980 | 1.000 | 1.000 | 0.990 |
 | e4_filtered_qa_gpt4 | E4 — Text Mining + QA (GPT-4.1) | 0.980 | 1.000 | 1.000 | 0.990 |
-| e5_raw_qa_llama | E5 — Ham + QA (llama3.2) | 0.840 | 0.980 | 1.000 | 0.902 |
-| e6_filtered_qa_llama | E6 — Text Mining + QA (llama3.2) | 0.840 | 1.000 | 1.000 | 0.917 |
+| e5_raw_qa_llama | E5 — Ham + QA (llama3.2) | 0.980 | 0.980 | 1.000 | 0.985 |
+| e6_filtered_qa_llama | E6 — Text Mining + QA (llama3.2) | 0.940 | 0.980 | 1.000 | 0.961 |
 
 ## RAG Metrikleri (Generator: gemma3:270m)
 
 | Kondisyon | BERTScore F1 | BERTScore Recall | Cevap Oranı | Ort. Cevap Uzunluğu |
 |-----------|-------------|-----------------|-------------|---------------------|
-| e1_raw_chunks | 0.8559 | 0.8473 | 100.0% | 23 |
-| e2_text_mining_only | 0.8474 | 0.8442 | 100.0% | 41 |
-| e3_raw_qa_gpt4 | 0.8664 | 0.8654 | 100.0% | 37 |
-| e4_filtered_qa_gpt4 | 0.8670 | 0.8643 | 98.0% | 34 |
-| e5_raw_qa_llama | 0.8606 | 0.8583 | 100.0% | 36 |
-| e6_filtered_qa_llama | 0.8601 | 0.8593 | 100.0% | 39 |
+| e1_raw_chunks | 0.8568 | 0.8472 | 98.0% | 21 |
+| e2_text_mining_only | 0.8505 | 0.8447 | 100.0% | 88 |
+| e3_raw_qa_gpt4 | 0.8699 | 0.8679 | 100.0% | 35 |
+| e4_filtered_qa_gpt4 | 0.8641 | 0.8627 | 98.0% | 36 |
+| e5_raw_qa_llama | 0.8641 | 0.8609 | 100.0% | 32 |
+| e6_filtered_qa_llama | 0.8595 | 0.8559 | 100.0% | 36 |
 
 ## RAG Metrikleri (Generator: llama3.2)
 
 | Kondisyon | BERTScore F1 | BERTScore Recall | Cevap Oranı | Ort. Cevap Uzunluğu |
 |-----------|-------------|-----------------|-------------|---------------------|
-| e1_raw_chunks | 0.8400 | 0.8656 | 100.0% | 120 |
-| e2_text_mining_only | 0.8404 | 0.8676 | 100.0% | 124 |
-| e3_raw_qa_gpt4 | 0.8517 | 0.8748 | 100.0% | 105 |
-| e4_filtered_qa_gpt4 | 0.8490 | 0.8708 | 100.0% | 103 |
-| e5_raw_qa_llama | 0.8416 | 0.8686 | 100.0% | 118 |
-| e6_filtered_qa_llama | 0.8383 | 0.8656 | 100.0% | 120 |
+| e1_raw_chunks | 0.8401 | 0.8682 | 100.0% | 126 |
+| e2_text_mining_only | 0.8399 | 0.8675 | 100.0% | 125 |
+| e3_raw_qa_gpt4 | 0.8501 | 0.8740 | 100.0% | 118 |
+| e4_filtered_qa_gpt4 | 0.8474 | 0.8727 | 100.0% | 124 |
+| e5_raw_qa_llama | 0.8414 | 0.8687 | 100.0% | 128 |
+| e6_filtered_qa_llama | 0.8369 | 0.8654 | 100.0% | 131 |
 
 ## İstatistiksel Anlamlılık (Wilcoxon Signed-Rank)
 
@@ -42,49 +42,49 @@ Tarih: 2026-06-01 10:36
 
 | Karşılaştırma | Ölçülen Şey | BERT F1 A | BERT F1 B | Δ | p-değeri | Anlamlı? |
 |---------------|-------------|-----------|-----------|---|---------|----------|
-| e1_raw_chunks vs e2_text_mining_only | Text mining (chunk domain) | 0.8559 | 0.8474 | -0.0085 | 0.1205 | ✗ |
-| e3_raw_qa_gpt4 vs e4_filtered_qa_gpt4 | Text mining (QA domain) | 0.8664 | 0.8670 | +0.0006 | 0.1057 | ✗ |
-| e1_raw_chunks vs e3_raw_qa_gpt4 | QA format (ham veri) | 0.8559 | 0.8664 | +0.0105 | 0.0000 | ✓ |
-| e2_text_mining_only vs e4_filtered_qa_gpt4 | QA format (temiz veri) | 0.8474 | 0.8670 | +0.0196 | 0.0116 | ✓ |
-| e3_raw_qa_gpt4 vs e5_raw_qa_weak | QA üretici kalitesi (ham) | - | - | - | - | SKIPPED |
-| e4_filtered_qa_gpt4 vs e6_filtered_qa_weak | QA üretici kalitesi (temiz) | - | - | - | - | SKIPPED |
-| e5_raw_qa_weak vs e6_filtered_qa_weak | Text mining (zayıf QA domain) | - | - | - | - | SKIPPED |
+| e1_raw_chunks vs e2_text_mining_only | Text mining (chunk domain) | 0.8568 | 0.8505 | -0.0063 | 0.1715 | ✗ |
+| e3_raw_qa_gpt4 vs e4_filtered_qa_gpt4 | Text mining (QA domain) | 0.8699 | 0.8641 | -0.0058 | 0.5332 | ✗ |
+| e1_raw_chunks vs e3_raw_qa_gpt4 | QA format (ham veri) | 0.8568 | 0.8699 | +0.0131 | 0.0000 | ✓ |
+| e2_text_mining_only vs e4_filtered_qa_gpt4 | QA format (temiz veri) | 0.8505 | 0.8641 | +0.0136 | 0.0033 | ✓ |
+| e3_raw_qa_gpt4 vs e5_raw_qa_llama | QA üretici kalitesi (ham) | 0.8699 | 0.8641 | -0.0058 | 0.3589 | ✗ |
+| e4_filtered_qa_gpt4 vs e6_filtered_qa_llama | QA üretici kalitesi (temiz) | 0.8641 | 0.8595 | -0.0046 | 0.9286 | ✗ |
+| e5_raw_qa_llama vs e6_filtered_qa_llama | Text mining (zayıf QA domain) | 0.8641 | 0.8595 | -0.0046 | 0.2731 | ✗ |
 
 ### Generator: llama3.2
 
 | Karşılaştırma | Ölçülen Şey | BERT F1 A | BERT F1 B | Δ | p-değeri | Anlamlı? |
 |---------------|-------------|-----------|-----------|---|---------|----------|
-| e1_raw_chunks vs e2_text_mining_only | Text mining (chunk domain) | 0.8400 | 0.8404 | +0.0004 | 0.3224 | ✗ |
-| e3_raw_qa_gpt4 vs e4_filtered_qa_gpt4 | Text mining (QA domain) | 0.8517 | 0.8490 | -0.0027 | 0.9423 | ✗ |
-| e1_raw_chunks vs e3_raw_qa_gpt4 | QA format (ham veri) | 0.8400 | 0.8517 | +0.0117 | 0.2257 | ✗ |
-| e2_text_mining_only vs e4_filtered_qa_gpt4 | QA format (temiz veri) | 0.8404 | 0.8490 | +0.0086 | 0.0473 | ✓ |
-| e3_raw_qa_gpt4 vs e5_raw_qa_weak | QA üretici kalitesi (ham) | - | - | - | - | SKIPPED |
-| e4_filtered_qa_gpt4 vs e6_filtered_qa_weak | QA üretici kalitesi (temiz) | - | - | - | - | SKIPPED |
-| e5_raw_qa_weak vs e6_filtered_qa_weak | Text mining (zayıf QA domain) | - | - | - | - | SKIPPED |
+| e1_raw_chunks vs e2_text_mining_only | Text mining (chunk domain) | 0.8401 | 0.8399 | -0.0002 | 0.7574 | ✗ |
+| e3_raw_qa_gpt4 vs e4_filtered_qa_gpt4 | Text mining (QA domain) | 0.8501 | 0.8474 | -0.0027 | 0.4900 | ✗ |
+| e1_raw_chunks vs e3_raw_qa_gpt4 | QA format (ham veri) | 0.8401 | 0.8501 | +0.0100 | 0.7427 | ✗ |
+| e2_text_mining_only vs e4_filtered_qa_gpt4 | QA format (temiz veri) | 0.8399 | 0.8474 | +0.0075 | 0.7101 | ✗ |
+| e3_raw_qa_gpt4 vs e5_raw_qa_llama | QA üretici kalitesi (ham) | 0.8501 | 0.8414 | -0.0087 | 0.5877 | ✗ |
+| e4_filtered_qa_gpt4 vs e6_filtered_qa_llama | QA üretici kalitesi (temiz) | 0.8474 | 0.8369 | -0.0105 | 0.2402 | ✗ |
+| e5_raw_qa_llama vs e6_filtered_qa_llama | Text mining (zayıf QA domain) | 0.8414 | 0.8369 | -0.0045 | 0.4900 | ✗ |
 
 ## İnsan Değerlendirmesi
 
-### Generator: gemma3:270m — En İyi Cevap Kazanma
+### Generator: gemma3:270m — En İyi Cevap
 
-| Kondisyon | Kazanan Sayısı | Oran |
-|-----------|---------------|------|
-| e4_filtered_qa_gpt4 | 12 | %24 |
-| e3_raw_qa_gpt4 | 11 | %22 |
-| e6_filtered_qa_llama | 11 | %22 |
-| e2_text_mining_only | 9 | %18 |
-| e5_raw_qa_llama | 4 | %8 |
-| e1_raw_chunks | 3 | %6 |
+| Kondisyon | Kazanan | Oran | En Kötü | Oran |
+|-----------|---------|------|---------|------|
+| E1 — Ham baseline | 4 | %8 | 9 | %18 |
+| E2 — Sadece text mining | 3 | %6 | 11 | %22 |
+| **E3 — Ham + GPT-4.1 QA** | **18** | **%36** | 8 | %16 |
+| E4 — Full pipeline (GPT-4.1) | 14 | %28 | 5 | %10 |
+| E5 — Ham + llama3.2 QA | 5 | %10 | 7 | %14 |
+| E6 — TM + llama3.2 QA | 6 | %12 | 10 | %20 |
 
-### Generator: llama3.2 — En İyi Cevap Kazanma
+### Generator: llama3.2 — En İyi Cevap
 
-| Kondisyon | Kazanan Sayısı | Oran |
-|-----------|---------------|------|
-| e3_raw_qa_gpt4 | 14 | %28 |
-| e4_filtered_qa_gpt4 | 13 | %26 |
-| e1_raw_chunks | 8 | %16 |
-| e6_filtered_qa_llama | 6 | %12 |
-| e5_raw_qa_llama | 5 | %10 |
-| e2_text_mining_only | 4 | %8 |
+| Kondisyon | Kazanan | Oran | En Kötü | Oran |
+|-----------|---------|------|---------|------|
+| E1 — Ham baseline | 7 | %14 | 9 | %18 |
+| E2 — Sadece text mining | 4 | %8 | 8 | %16 |
+| **E3 — Ham + GPT-4.1 QA** | **15** | **%30** | 6 | %12 |
+| E4 — Full pipeline (GPT-4.1) | 13 | %26 | 5 | %10 |
+| E5 — Ham + llama3.2 QA | 7 | %14 | 5 | %10 |
+| E6 — TM + llama3.2 QA | 4 | %8 | **17** | **%34** |
 
 ---
 
