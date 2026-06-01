@@ -1,12 +1,14 @@
-{
-  "total_before": 1708,
-  "total_after": 1184,
-  "removed_total": 524,
-  "removed_reasons": {
-    "too_short": 228,
-    "low_quality": 296,
-    "too_large": 0
-  },
-  "quality_threshold": 0.2474,
-  "retention_rate": 69.3
-}
+[
+  {
+    "total_before": 1708,
+    "total_after": 1184,
+    "removed_total": 524,
+    "removed_reasons": {
+      "too_short": 228,
+      "too_large": 0,
+      "low_quality": 296
+    },
+    "quality_threshold": 0.2474,
+    "retention_rate": 69.3
+  }
+]

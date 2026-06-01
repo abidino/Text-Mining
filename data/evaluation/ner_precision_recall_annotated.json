@@ -1,0 +1,240 @@
+[
+  {
+    "chunk_id": "spring-boot__quartz__s16_c0",
+    "text": "To retrieve the details about a particular trigger, make a GET request to /actuator/quartz/triggers/\\{groupName}/\\{triggerName}, as shown in the following curl-based example:\n\nThe preceding example retrieves the details of trigger identified by the samples group and example name.",
+    "predicted_entities": [],
+    "manual_correct_entities": [],
+    "manual_notes": ""
+  },
+  {
+    "chunk_id": "spring-boot__data-access__s2_c1",
+    "text": "As with xref:how-to:data-access.adoc#howto.data-access.configure-custom-datasource[configuring a single custom javadoc:javax.sql.DataSource[]], the type of one or both of the javadoc:javax.sql.DataSource[] beans can be customized using the type(Class) method on javadoc:org.springframework.boot.jdbc.DataSourceBuilder[].\nSee xref:reference:data/sql.adoc#data.sql.datasource.connection-pool[] for details of the supported types.",
+    "predicted_entities": [
+      {
+        "text": "DataSource",
+        "label": "CLASS_NAME",
+        "start": 129,
+        "end": 139
+      },
+      {
+        "text": "DataSource",
+        "label": "CLASS_NAME",
+        "start": 193,
+        "end": 203
+      },
+      {
+        "text": "DataSourceBuilder",
+        "label": "CLASS_NAME",
+        "start": 300,
+        "end": 317
+      }
+    ],
+    "manual_correct_entities": [
+      {
+        "text": "DataSource",
+        "label": "CLASS_NAME"
+      },
+      {
+        "text": "DataSource",
+        "label": "CLASS_NAME"
+      },
+      {
+        "text": "DataSourceBuilder",
+        "label": "CLASS_NAME"
+      }
+    ],
+    "manual_notes": ""
+  },
+  {
+    "chunk_id": "spring-boot__antlib__s1_c0",
+    "text": "Once the spring-boot-antlib namespace has been declared, the following additional tasks are available:\n\n xref:antlib.adoc#build-tool-plugins.antlib.tasks.exejar[]\n xref:antlib.adoc#build-tool-plugins.antlib.findmainclass[]",
+    "predicted_entities": [
+      {
+        "text": "spring-boot-antlib",
+        "label": "DEPENDENCY",
+        "start": 9,
+        "end": 27
+      }
+    ],
+    "manual_correct_entities": [
+      {
+        "text": "spring-boot-antlib",
+        "label": "DEPENDENCY"
+      }
+    ],
+    "manual_notes": ""
+  },
+  {
+    "chunk_id": "spring-cloud-gateway__rewritepath__s0_c0",
+    "text": "The RewritePath filter takes a path regexp parameter and a replacement parameter.\nThis uses Java regular expressions for a flexible way to rewrite the request path.\nThe following listing configures a RewritePath filter:\n\nFor a request path of /red/blue, this sets the path to /blue before making the downstream request. Note that in application.yml the $ should be replaced with $\\ because of the YAML specification.\n\nWARNING: If using the lb() filter, it needs to be after the rewritePath() filter, otherwise the resulting url could be incorrect. The lb: scheme handler in configuration, automatically puts the filter in the highest precedence order.",
+    "predicted_entities": [],
+    "manual_correct_entities": [],
+    "manual_notes": ""
+  },
+  {
+    "chunk_id": "spring-boot__caching__s9_c0",
+    "text": "Cache2k is an in-memory cache.\nIf the Cache2k spring integration is present, a SpringCache2kCacheManager is auto-configured.\n\nCaches can be created on startup by setting the configprop:spring.cache.cache-names[] property.\nCache defaults can be customized using a javadoc:org.springframework.boot.cache.autoconfigure.Cache2kBuilderCustomizer[] bean.\nThe following example shows a customizer that configures the capacity of the cache to 200 entries, with an expiration of 5 minutes:\n\ninclude-code::MyCache2kDefaultsConfiguration[]",
+    "predicted_entities": [
+      {
+        "text": "spring.cache.cache-names",
+        "label": "CONFIG_KEY",
+        "start": 185,
+        "end": 209
+      }
+    ],
+    "manual_correct_entities": [
+      {
+        "text": "spring.cache.cache-names",
+        "label": "CONFIG_KEY"
+      },
+      {
+        "text": "SpringCache2kCacheManager",
+        "label": "CLASS_NAME"
+      },
+      {
+        "text": "Cache2kBuilderCustomizer",
+        "label": "CLASS_NAME"
+      }
+    ],
+    "manual_notes": ""
+  },
+  {
+    "chunk_id": "spring-boot__rest-client__s13_c0",
+    "text": "If the auto-detected HTTP client does not meet your needs, you can use the configprop:spring.http.clients.imperative.factory[] property to pick a specific factory.\nFor example, if you have Apache HttpClient on your classpath, but you prefer Jetty's javadoc:org.eclipse.jetty.client.HttpClient[] you can add the following:\n\n[configprops,yaml]\n\nTIP: You can also use xref:io/rest-client.adoc#io.rest-client.global-configuration[global configuration properties] which apply to all HTTP clients.\n\nFor more complex customizations, you can use javadoc:org.springframework.boot.http.client.autoconfigure.ClientHttpRequestFactoryBuilderCustomizer[] or declare your own javadoc:org.springframework.boot.http.client.ClientHttpRequestFactoryBuilder[] bean which will cause auto-configuration to back off.\nThis can be useful when you need to customize some of the internals of the underlying HTTP library.\n\nFor example, the following will use a JDK client configured with a specific javadoc:java.net.ProxySelector[]:\n\ninclude-code::MyClientHttpConfiguration[]",
+    "predicted_entities": [
+      {
+        "text": "spring.http.clients.imperative.factory",
+        "label": "CONFIG_KEY",
+        "start": 86,
+        "end": 124
+      },
+      {
+        "text": "ClientHttpRequestFactoryBuilder",
+        "label": "CLASS_NAME",
+        "start": 706,
+        "end": 737
+      },
+      {
+        "text": "MyClientHttpConfiguration",
+        "label": "CLASS_NAME",
+        "start": 1020,
+        "end": 1045
+      }
+    ],
+    "manual_correct_entities": [
+      {
+        "text": "spring.http.clients.imperative.factory",
+        "label": "CONFIG_KEY"
+      },
+      {
+        "text": "HttpClient",
+        "label": "CLASS_NAME"
+      },
+      {
+        "text": "ClientHttpRequestFactoryBuilderCustomizer",
+        "label": "CLASS_NAME"
+      },
+      {
+        "text": "ClientHttpRequestFactoryBuilder",
+        "label": "CLASS_NAME"
+      },
+      {
+        "text": "ProxySelector",
+        "label": "CLASS_NAME"
+      },
+      {
+        "text": "MyClientHttpConfiguration",
+        "label": "CLASS_NAME"
+      }
+    ],
+    "manual_notes": ""
+  },
+  {
+    "chunk_id": "spring-boot__reactive__s4_c0",
+    "text": "Spring WebFlux uses the javadoc:org.springframework.http.codec.HttpMessageReader[] and javadoc:org.springframework.http.codec.HttpMessageWriter[] interfaces to convert HTTP requests and responses.\nThey are configured with javadoc:org.springframework.http.codec.CodecConfigurer[] to have sensible defaults by looking at the libraries available in your classpath.\n\nSpring Boot provides dedicated configuration properties for codecs, +spring.http.codecs.+.\nIt also applies further customization by using javadoc:org.springframework.boot.http.codec.CodecCustomizer[] instances.\nFor example, +spring.jackson.+ configuration keys are applied to the Jackson codec.\n\nIf you need to add or customize codecs, you can create a custom javadoc:org.springframework.boot.http.codec.CodecCustomizer[] component, as shown in the following example:\n\ninclude-code::MyCodecsConfiguration[]\n\nYou can also leverage xref:features/json.adoc#features.json.jackson.custom-serializers-and-deserializers[Boot's custom JSON serializers and deserializers].",
+    "predicted_entities": [
+      {
+        "text": "spring.http.codecs.",
+        "label": "CONFIG_KEY",
+        "start": 432,
+        "end": 451
+      },
+      {
+        "text": "spring.jackson.",
+        "label": "CONFIG_KEY",
+        "start": 588,
+        "end": 603
+      },
+      {
+        "text": "MyCodecsConfiguration",
+        "label": "CLASS_NAME",
+        "start": 846,
+        "end": 867
+      }
+    ],
+    "manual_correct_entities": [
+      {
+        "text": "HttpMessageReader",
+        "label": "CLASS_NAME"
+      },
+      {
+        "text": "HttpMessageWriter",
+        "label": "CLASS_NAME"
+      },
+      {
+        "text": "CodecConfigurer",
+        "label": "CLASS_NAME"
+      },
+      {
+        "text": "spring.http.codecs.",
+        "label": "CONFIG_KEY"
+      },
+      {
+        "text": "CodecCustomizer",
+        "label": "CLASS_NAME"
+      },
+      {
+        "text": "spring.jackson.",
+        "label": "CONFIG_KEY"
+      },
+      {
+        "text": "MyCodecsConfiguration",
+        "label": "CLASS_NAME"
+      }
+    ],
+    "manual_notes": ""
+  },
+  {
+    "chunk_id": "spring-boot__testing-native-applications__s0_c0",
+    "text": "When writing native image applications, we recommend that you continue to use the JVM whenever possible to develop the majority of your unit and integration tests.\nThis will help keep developer build times down and allow you to use existing IDE integrations.\nWith broad test coverage on the JVM, you can then focus native image testing on the areas that are likely to be different.\n\nFor native image testing, you're generally looking to ensure that the following aspects work:\n\n The Spring AOT engine is able to process your application, and it will run in an AOT-processed mode.\n GraalVM has enough hints to ensure that a valid native image can be produced.",
+    "predicted_entities": [],
+    "manual_correct_entities": [],
+    "manual_notes": ""
+  },
+  {
+    "chunk_id": "spring-cloud-gateway__httpheadersfilters__s0_c0",
+    "text": "HttpHeadersFilters are applied to the requests before sending them downstream, such as in the NettyRoutingFilter.",
+    "predicted_entities": [
+      {
+        "text": "NettyRoutingFilter",
+        "label": "CLASS_NAME",
+        "start": 94,
+        "end": 112
+      }
+    ],
+    "manual_correct_entities": [
+      {
+        "text": "NettyRoutingFilter",
+        "label": "CLASS_NAME"
+      }
+    ],
+    "manual_notes": ""
+  },
+  {
+    "chunk_id": "spring-boot__nosql__s0_c0",
+    "text": "Spring Boot offers a number of starters that support NoSQL technologies.\nThis section answers questions that arise from using NoSQL with Spring Boot.",
+    "predicted_entities": [],
+    "manual_correct_entities": [],
+    "manual_notes": ""
+  }
+]

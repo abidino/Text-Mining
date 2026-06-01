@@ -1,6 +1,0 @@
-Loading chunks with topics...
-Loaded 1184 chunks
-
-Testing Ollama connection (qwen2.5:14b)...
-    [ERROR] Ollama call failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=10)
-ERROR: Cannot connect to Ollama. Make sure Ollama is running: ollama serve

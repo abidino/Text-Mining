@@ -1,0 +1,1964 @@
+{
+  "generator_model": "gemma3:270m",
+  "timestamp": "2026-06-01T10:06:26.840931",
+  "metrics_summary": {
+    "e1_raw_chunks": {
+      "bert_score": {
+        "precision": 0.8653,
+        "recall": 0.8473,
+        "f1": 0.8559,
+        "n_scored": 50
+      },
+      "answer_rate": 1.0,
+      "avg_answer_length": 22.8
+    },
+    "e2_text_mining_only": {
+      "bert_score": {
+        "precision": 0.8514,
+        "recall": 0.8442,
+        "f1": 0.8474,
+        "n_scored": 50
+      },
+      "answer_rate": 1.0,
+      "avg_answer_length": 40.6
+    },
+    "e3_raw_qa_gpt4": {
+      "bert_score": {
+        "precision": 0.8677,
+        "recall": 0.8654,
+        "f1": 0.8664,
+        "n_scored": 50
+      },
+      "answer_rate": 1.0,
+      "avg_answer_length": 37.3
+    },
+    "e4_filtered_qa_gpt4": {
+      "bert_score": {
+        "precision": 0.87,
+        "recall": 0.8643,
+        "f1": 0.867,
+        "n_scored": 49
+      },
+      "answer_rate": 0.98,
+      "avg_answer_length": 33.9
+    },
+    "e5_raw_qa_llama": {
+      "bert_score": {
+        "precision": 0.8632,
+        "recall": 0.8583,
+        "f1": 0.8606,
+        "n_scored": 50
+      },
+      "answer_rate": 1.0,
+      "avg_answer_length": 35.9
+    },
+    "e6_filtered_qa_llama": {
+      "bert_score": {
+        "precision": 0.8611,
+        "recall": 0.8593,
+        "f1": 0.8601,
+        "n_scored": 50
+      },
+      "answer_rate": 1.0,
+      "avg_answer_length": 38.9
+    }
+  },
+  "detailed_results": {
+    "e1_raw_chunks": {
+      "collection": "e1_raw_chunks",
+      "metrics": {
+        "bert_score": {
+          "precision": 0.8653,
+          "recall": 0.8473,
+          "f1": 0.8559,
+          "n_scored": 50
+        },
+        "answer_rate": 1.0,
+        "avg_answer_length": 22.8
+      },
+      "num_queries": 50,
+      "results": [
+        {
+          "question": "What is the purpose of @SpringBootApplication annotation?",
+          "generated_answer": "The purpose of the `@SpringBootApplication` annotation is to tell Spring Boot to \"guess\" how you want to configure Spring, based on the jar dependencies that you have added.",
+          "reference_answer": "@SpringBootApplication is a convenience annotation that combines @Configuration, @EnableAutoConfiguration, and @ComponentScan. It enables auto-configuration and component scanning from the package where it is declared.",
+          "context_length": 2370
+        },
+        {
+          "question": "How do you configure a custom DataSource in Spring Boot?",
+          "generated_answer": "```java\nimport org.springframework.boot.jdbc.DataSourceBuilder;\nimport org.springframework.boot.jdbc.driver.java.DataSource;\nimport org.springframework.boot.jdbc.driver.io.OracleDriver;\nimport org.springframework.boot.jdbc.driver.io.tomcatDriver;\n```",
+          "reference_answer": "You can configure a custom DataSource by defining spring.datasource properties in application.properties or by creating a @Bean method that returns a DataSource instance with custom connection pool settings.",
+          "context_length": 2459
+        },
+        {
+          "question": "What is Spring Boot Actuator and what endpoints does it provide?",
+          "generated_answer": "The Spring Boot Actuator provides an endpoint that exposes all javadoc:org.springframework.boot.context.properties.ConfigurationProperties[format=annotation] beans.",
+          "reference_answer": "Spring Boot Actuator provides production-ready features like health checks, metrics, and monitoring. It exposes endpoints such as /health, /info, /metrics, /env, and /beans.",
+          "context_length": 2550
+        },
+        {
+          "question": "How does Spring Boot auto-configuration work?",
+          "generated_answer": "The javadoc:org.springframework.boot.autoconfigure.EnableAutoConfiguration[format=annotation] annotation determines the default auto-configuration package.",
+          "reference_answer": "Auto-configuration automatically configures Spring beans based on classpath dependencies and existing bean definitions. It uses @Conditional annotations to apply configuration only when specific conditions are met.",
+          "context_length": 1005
+        },
+        {
+          "question": "What is the difference between @Component and @Service annotations?",
+          "generated_answer": "The difference between `@Component` and `@Service` annotations is that `@Component` is a type of **component** and `@Service` is a type of **service**.",
+          "reference_answer": "@Component is a generic stereotype for any Spring-managed component. @Service is a specialization indicating business logic layer, providing clearer semantics but functionally equivalent.",
+          "context_length": 4178
+        },
+        {
+          "question": "How do you externalize configuration in Spring Boot?",
+          "generated_answer": "The answer is that you can externalize configuration in Spring Boot by using the javadoc:org.springframework.beans.factory.annotation.Value[format=annotation] annotation, accessed through Spring's javadoc:org.springframework.core.env.Environment[] abstraction, or be xref:features/external-config.adoc#features.external-config.typesafe-configuration-properties[bound to structured objects] through javadoc:org.springframework.boot.context.properties.ConfigurationProperties[format=annotation].",
+          "reference_answer": "Spring Boot supports externalized configuration through application.properties/yaml files, environment variables, command-line arguments, and @ConfigurationProperties binding to structured objects.",
+          "context_length": 1431
+        },
+        {
+          "question": "What is the purpose of spring-boot-starter dependencies?",
+          "generated_answer": "The purpose of spring-boot-starter dependencies is to provide the necessary dependencies to work with the library.",
+          "reference_answer": "Starters are dependency descriptors that aggregate common dependencies for specific functionality. For example, spring-boot-starter-web includes Spring MVC, embedded Tomcat, and JSON support.",
+          "context_length": 3044
+        },
+        {
+          "question": "How do you create a custom health indicator in Spring Boot?",
+          "generated_answer": "```java\nimport com.google.Spring.Boot.HealthIndicator;\nimport com.google.Spring.Boot.HealthIndicator;\nimport com.google.Spring.Boot.HealthIndicator;\nimport com.google.Spring.Boot.HealthIndicator;\nimport com.google.Spring.Boot.HealthIndicator;\n```",
+          "reference_answer": "Implement the HealthIndicator interface and override the health() method. Return Health.up() or Health.down() with details. Register it as a @Component.",
+          "context_length": 4412
+        },
+        {
+          "question": "What is Spring Boot DevTools and what features does it provide?",
+          "generated_answer": "Spring Boot DevTools is an additional set of tools that can make the application development experience a little more pleasant.",
+          "reference_answer": "DevTools provides development-time features including automatic restart on code changes, LiveReload support, relaxed property binding, and disabled caching for template engines.",
+          "context_length": 2141
+        },
+        {
+          "question": "How do you handle exceptions globally in Spring Boot REST APIs?",
+          "generated_answer": "The answer is:",
+          "reference_answer": "Use @ControllerAdvice with @ExceptionHandler methods to handle exceptions globally. You can return ResponseEntity with appropriate HTTP status codes and error details.",
+          "context_length": 4355
+        },
+        {
+          "question": "What is the purpose of @Conditional annotations in Spring?",
+          "generated_answer": "@Conditional annotations are meta-annotated with javadoc:org.springframework.context.annotation.Configuration[format=annotation].",
+          "reference_answer": "@Conditional annotations control whether a bean or configuration is applied based on conditions like class presence (@ConditionalOnClass), property values (@ConditionalOnProperty), or missing beans (@ConditionalOnMissingBean).",
+          "context_length": 4515
+        },
+        {
+          "question": "How do you configure logging in Spring Boot?",
+          "generated_answer": "The answer is:",
+          "reference_answer": "Spring Boot uses Logback by default. Configure via logging.level properties, logback-spring.xml for advanced settings, or switch to Log4j2 by excluding spring-boot-starter-logging and adding spring-boot-starter-log4j2.",
+          "context_length": 4011
+        },
+        {
+          "question": "What is Spring Boot's embedded server support?",
+          "generated_answer": "Spring Boot includes support for the following embedded reactive web servers: Reactor Netty, Tomcat, and Jetty.",
+          "reference_answer": "Spring Boot embeds servlet containers (Tomcat, Jetty, Undertow) directly in the application JAR, eliminating the need for external server deployment. Configure via server.* properties.",
+          "context_length": 768
+        },
+        {
+          "question": "How do you write integration tests in Spring Boot?",
+          "generated_answer": "To write integration tests in Spring Boot, you need to define the integration tests that are related to the integration properties of the classes you are testing.",
+          "reference_answer": "Use @SpringBootTest to load the full application context. Combine with @AutoConfigureMockMvc for web layer testing, or use TestRestTemplate for full HTTP tests with random port.",
+          "context_length": 560
+        },
+        {
+          "question": "What is the purpose of @Profile annotation?",
+          "generated_answer": "The purpose of `@Profile annotation` is to define active profiles on top of activated profiles.",
+          "reference_answer": "@Profile associates beans with specific environment profiles (dev, test, prod). Beans are only created when their profile is active, enabled via spring.profiles.active property.",
+          "context_length": 2284
+        },
+        {
+          "question": "How does Spring Boot handle application properties precedence?",
+          "generated_answer": "The answer is that Spring Boot handles application properties precedence by default.",
+          "reference_answer": "Properties follow a defined precedence order: command-line arguments > OS env variables > application-{profile}.properties > application.properties, with higher precedence overriding lower.",
+          "context_length": 2631
+        },
+        {
+          "question": "What is GraalVM native image support in Spring Boot?",
+          "generated_answer": "GraalVM native image support in Spring Boot is provided by the GraalVM community.",
+          "reference_answer": "Spring Boot supports AOT compilation to GraalVM native images for faster startup and lower memory. It requires build-time processing and has limitations with reflection and dynamic proxies.",
+          "context_length": 3364
+        },
+        {
+          "question": "How do you create a JPA repository in Spring Data?",
+          "generated_answer": "The answer is:",
+          "reference_answer": "Extend JpaRepository<Entity, ID> interface. Spring Data automatically provides CRUD operations, paging, and sorting. Custom queries can be defined using method naming conventions or @Query annotation.",
+          "context_length": 2026
+        },
+        {
+          "question": "What are derived query methods in Spring Data JPA?",
+          "generated_answer": "The derived query methods in Spring Data JPA are the query property expressions that can be used to define query properties.",
+          "reference_answer": "Derived queries are automatically generated from method names. Spring parses keywords like findBy, countBy, and property expressions (e.g., findByNameAndAge) to create JPQL queries.",
+          "context_length": 2411
+        },
+        {
+          "question": "How does @Transactional work in Spring Data JPA?",
+          "generated_answer": "@Transactional at the repository interface you define, as shown in the following example:",
+          "reference_answer": "@Transactional manages database transactions declaratively. It creates a proxy that begins a transaction before method execution and commits on success or rolls back on RuntimeException.",
+          "context_length": 3286
+        },
+        {
+          "question": "What is the N+1 query problem and how to solve it in JPA?",
+          "generated_answer": "The N+1 query problem is the problem of efficiently managing the query that returns a DTO projection type. In JPA, when you query a DTO projection type, you need to rewrite the query to use the DTO projection type to reduce the amount of data that needs to be stored. This is done by using a constructor expression for your query, which allows you to add text to the query and make it easier to read.",
+          "reference_answer": "N+1 occurs when loading a collection triggers N additional queries. Solutions include @EntityGraph for fetch joins, JOIN FETCH in JPQL, or batch fetching via hibernate.default_batch_fetch_size.",
+          "context_length": 2026
+        },
+        {
+          "question": "How do you use projections in Spring Data JPA?",
+          "generated_answer": "Use projections with JPA in several ways.",
+          "reference_answer": "Projections allow fetching partial entity data. Use interface-based projections (getter methods only), class-based DTOs, or dynamic projections with generics to reduce data transfer.",
+          "context_length": 1007
+        },
+        {
+          "question": "What is the difference between FetchType.LAZY and EAGER?",
+          "generated_answer": "The difference between FetchType.LAZY and EAGER is defined by the JPA implementation. FetchType.LAZY is a simple type that only retrieves the matched domain object and its relevance score. EAGER is a more complex type that retrieves both the matched domain object and its relevance score.",
+          "reference_answer": "LAZY delays loading related entities until accessed, saving memory but risking LazyInitializationException outside transactions. EAGER loads relations immediately with the parent query.",
+          "context_length": 3338
+        },
+        {
+          "question": "How do you implement pagination in Spring Data JPA?",
+          "generated_answer": "To apply JPA query hints to the queries declared in your repository interface, you can use the @QueryHints annotation. It takes an array of JPA @QueryHint annotations plus a boolean flag to potentially disable the hints applied to the additional count query triggered when applying pagination, as shown in the following example:\nThe preceding declaration would apply the configured @QueryHint for that actually query but omit applying it to the count query triggered to calculate the total number of pages.\n---\nUsing the @NativeQuery annotation allows running native queries, as shown in the following example:\nNOTE: The @NativeQuery annotation is mostly a composed annotation for @Query(nativeQuery=true) but it also provides additional attributes such as sqlResultSetMapping to leverage JPA's @SqlResultSetMapping(…).\nNOTE: Spring Data can rewrite simple queries for pagination and sorting.\nMore complex queries require either JSqlParser to be on the class path or a countQuery declared in your code.\nSee the example below for more details.",
+          "reference_answer": "Use Pageable parameter in repository methods. Return Page<T> for count queries or Slice<T> for next-page detection. Create PageRequest with page number, size, and optional Sort.",
+          "context_length": 1794
+        },
+        {
+          "question": "What is Spring Data JPA Auditing?",
+          "generated_answer": "Spring Data JPA Auditing is a method that allows you to trigger the capturing of auditing information within your persistence contexts inside your orm.xml file.",
+          "reference_answer": "Auditing automatically tracks entity creation/modification timestamps and users. Enable with @EnableJpaAuditing and use @CreatedDate, @LastModifiedDate, @CreatedBy annotations.",
+          "context_length": 1914
+        },
+        {
+          "question": "How do you write custom repository implementations?",
+          "generated_answer": "Create the main application to run, as the following example shows:",
+          "reference_answer": "Create a custom interface, implement it in a class with Impl suffix, and extend both JpaRepository and the custom interface. Spring Data composes the implementations automatically.",
+          "context_length": 1253
+        },
+        {
+          "question": "What is the Specification pattern in Spring Data JPA?",
+          "generated_answer": "The Specification pattern in Spring Data JPA is a flexible, query-type-agnostic interface introduced with Spring Data JPA 4.0.",
+          "reference_answer": "Specifications provide type-safe dynamic query building using JPA Criteria API. Extend JpaSpecificationExecutor and compose predicates with Specification.where().and().or() methods.",
+          "context_length": 1761
+        },
+        {
+          "question": "How do you handle optimistic locking in JPA?",
+          "generated_answer": "By redeclaring the @Lock annotation on query methods, you can define locking for CRUD methods by redeclaring them in your repository interface and adding the `@Lock annotation, as shown in the following example:",
+          "reference_answer": "Use @Version annotation on an integer or timestamp field. JPA checks the version on update; if another transaction modified it, OptimisticLockException is thrown.",
+          "context_length": 923
+        },
+        {
+          "question": "What is @Query annotation and when should you use it?",
+          "generated_answer": "The provided context describes Spring Data JPA's support for defining query semantics and parameters, which is a crucial aspect of using `@Query` annotations. It also mentions the potential for restricting expressions in manually defined queries and the concept of Value Expressions, which is a way to define query semantics without relying on method names.",
+          "reference_answer": "@Query defines custom JPQL or native SQL queries on repository methods. Use it when derived query method names become too complex or when you need specific join/aggregation logic.",
+          "context_length": 3148
+        },
+        {
+          "question": "How does Spring Cloud Gateway route requests?",
+          "generated_answer": "The Spring Cloud Gateway route requests are normal WebMvc.fn RouterFunction instances with a special HandlerFunction to forward the requests over HTTP defined in org.springframework.cloud.gateway.server.mvc.handler.HandlerFunctions. Please see the WebMvc.fn documentation for regular use of the functional API.",
+          "reference_answer": "Spring Cloud Gateway uses route definitions with predicates (path, header, method) to match requests and filters to modify them. Routes can be configured in YAML or programmatically via RouteLocator.",
+          "context_length": 2095
+        },
+        {
+          "question": "What are Gateway filters and how do they work?",
+          "generated_answer": "Gateway filters are scoped to a particular route.",
+          "reference_answer": "Filters modify requests/responses in the routing pipeline. Pre-filters run before proxying (add headers, rate limit), post-filters run after (modify response, add headers). Both global and route-specific filters exist.",
+          "context_length": 762
+        },
+        {
+          "question": "How do you implement rate limiting in Spring Cloud Gateway?",
+          "generated_answer": "The rate limiting implementation in Spring Cloud Gateway uses the `KeyResolver` bean to define a rate limiter. The `KeyResolver` bean provides a mechanism to dynamically determine the rate limit based on the request's status code. By setting the `deny-empty-key` property, the rate limiter will be set to `false` when the request is denied. This behavior is configurable by setting the `spring.cloud.gateway.filter.request-rate-limiter.deny-empty-key` property.",
+          "reference_answer": "Use RequestRateLimiter filter with Redis. Configure replenishRate and burstCapacity. Implement KeyResolver to determine rate limit keys (by user, IP, or API key).",
+          "context_length": 4475
+        },
+        {
+          "question": "What is circuit breaker integration in Spring Cloud Gateway?",
+          "generated_answer": "circuit breaker integration in Spring Cloud Gateway.",
+          "reference_answer": "Gateway integrates with Resilience4j circuit breaker via SpringCloudCircuitBreakerFilterFactory. Configure fallback URIs, failure thresholds, and timeout settings per route.",
+          "context_length": 3943
+        },
+        {
+          "question": "How do you configure load balancing in Spring Cloud Gateway?",
+          "generated_answer": "Set spring.cloud.gateway.discovery.locator.enabled=true and make sure a DiscoveryClient implementation (such as Netflix Eureka, Consul, Zookeeper or Kubernetes) is on the classpath and enabled.",
+          "reference_answer": "Use lb:// URI scheme in route configuration to enable client-side load balancing. Gateway integrates with service discovery (Eureka, Consul) to resolve service instances.",
+          "context_length": 1172
+        },
+        {
+          "question": "What are route predicates in Spring Cloud Gateway?",
+          "generated_answer": "Route predicates in Spring Cloud Gateway are used to match routes as part of the Spring WebFlux HandlerMapping infrastructure.",
+          "reference_answer": "Predicates determine if a route matches a request. Built-in predicates include Path, Host, Method, Header, Query, Cookie, After/Before/Between for time-based routing.",
+          "context_length": 1178
+        },
+        {
+          "question": "How do you implement custom filters in Spring Cloud Gateway?",
+          "generated_answer": "To implement custom filters in Spring Cloud Gateway, you can use the `getOrder()` method.",
+          "reference_answer": "Implement GatewayFilterFactory for route filters or GlobalFilter for all routes. Override apply() method to access ServerWebExchange and modify request/response in the reactive chain.",
+          "context_length": 1174
+        },
+        {
+          "question": "What is the difference between global and route-specific filters?",
+          "generated_answer": "Route filters allow the modification of the incoming HTTP request or outgoing HTTP response in some manner.",
+          "reference_answer": "Global filters apply to all routes automatically (e.g., logging, metrics). Route-specific filters are configured per route definition and only apply to matching requests.",
+          "context_length": 1213
+        },
+        {
+          "question": "How does Spring Cloud Gateway handle CORS?",
+          "generated_answer": "Spring Cloud Gateway handles CORS by adding a property to the `webflux.globalcors` configuration.",
+          "reference_answer": "Configure CORS via spring.cloud.gateway.globalcors properties or per-route CorsConfiguration. Set allowed origins, methods, headers, and credentials support.",
+          "context_length": 899
+        },
+        {
+          "question": "What is service discovery integration in Spring Cloud Gateway?",
+          "generated_answer": "The service discovery integration in Spring Cloud Gateway is provided by Spring Cloud Gateway.",
+          "reference_answer": "Gateway integrates with service registries (Eureka, Consul) for dynamic routing. Enable with spring.cloud.gateway.discovery.locator.enabled=true to auto-create routes from registered services.",
+          "context_length": 2965
+        },
+        {
+          "question": "How do you secure routes in Spring Cloud Gateway?",
+          "generated_answer": "The provided context doesn't contain sufficient information to answer the question about secure routes in Spring Cloud Gateway.",
+          "reference_answer": "Integrate Spring Security with Gateway using SecurityWebFilterChain. Configure OAuth2 resource server, token relay for downstream services, and path-based authorization rules.",
+          "context_length": 2225
+        },
+        {
+          "question": "Why does LazyInitializationException occur in Spring Data JPA?",
+          "generated_answer": "The exception occurs because the application context bootstrap phase is being triggered by the lazy initialization method, which is enabled by default. The application context cannot initialize the JPA repository beans until the application context bootstrap phase is completed.",
+          "reference_answer": "LazyInitializationException occurs when accessing a lazily-loaded association outside an active Hibernate session/transaction. Solutions include using @Transactional, fetch joins, or DTO projections.",
+          "context_length": 3998
+        },
+        {
+          "question": "When should you use @Query over derived query methods?",
+          "generated_answer": "When you should use `@Query` over derived query methods.",
+          "reference_answer": "Use @Query when method names become unwieldy (multiple conditions), when you need joins, aggregations, subqueries, or native SQL, or when you want explicit control over the generated query.",
+          "context_length": 1535
+        },
+        {
+          "question": "Why might Spring Boot auto-configuration not apply?",
+          "generated_answer": "The reason why Spring Boot might not auto-configure its auto-configuration packages is because the auto-configuration package is defined as a field of the test class to gather the base, common configuration.",
+          "reference_answer": "Auto-configuration may not apply if required classes are not on classpath, if you define your own bean of the same type, if conditions in @ConditionalOn* annotations are not met, or if explicitly excluded.",
+          "context_length": 3362
+        },
+        {
+          "question": "What is the difference between application.properties and application.yml?",
+          "generated_answer": "application.properties is a YAML file that specifies the configuration data for the application.yml file, which is automatically loaded by Spring Boot.",
+          "reference_answer": "Both serve the same purpose for configuration. YAML supports hierarchical structure naturally, lists, and multi-document files. Properties use flat key=value format. They cannot be combined in the same file.",
+          "context_length": 1588
+        },
+        {
+          "question": "How do you implement request/response logging in Gateway?",
+          "generated_answer": "The response contains details of the requested logger.",
+          "reference_answer": "Create a GlobalFilter that logs request details (path, headers) in pre-filter phase and response status in post-filter phase. Use ServerWebExchange to access request and response objects.",
+          "context_length": 1633
+        },
+        {
+          "question": "What is Spring Data JPA's EntityManager and when to use it?",
+          "generated_answer": "Spring Data JPA's EntityManager is a class that allows you to manage entities, including databases, using Hibernate as your persistence provider. It provides a way to interact with databases without writing complex code.",
+          "reference_answer": "EntityManager is JPA's core interface for persistence operations. Use it directly in custom repository implementations when Spring Data abstractions are insufficient, such as for dynamic criteria queries or bulk operations.",
+          "context_length": 1475
+        },
+        {
+          "question": "How does Spring Boot handle database migration?",
+          "generated_answer": "Spring Boot handles database migration by using Flyway and Liquibase.",
+          "reference_answer": "Spring Boot auto-detects Flyway or Liquibase on classpath and runs migrations on startup. Flyway uses versioned SQL scripts in db/migration folder. Liquibase uses XML/YAML changelogs.",
+          "context_length": 3828
+        },
+        {
+          "question": "What is the retry mechanism in Spring Cloud Gateway?",
+          "generated_answer": "The retry mechanism in Spring Cloud Gateway is implemented by configuring the `Retry` filter to retry all filters that come after it.",
+          "reference_answer": "The Retry filter retries failed requests based on configurable conditions: number of retries, HTTP status codes, HTTP methods, and backoff settings. Configure per-route with RetryGatewayFilterFactory.",
+          "context_length": 4576
+        },
+        {
+          "question": "How do you implement caching in Spring Boot?",
+          "generated_answer": "The answer is:",
+          "reference_answer": "Enable with @EnableCaching and annotate methods with @Cacheable, @CacheEvict, @CachePut. Spring Boot auto-configures cache providers (Redis, Caffeine, EhCache) based on classpath.",
+          "context_length": 3172
+        },
+        {
+          "question": "What is the difference between Spring Cloud Gateway and Zuul?",
+          "generated_answer": "Spring Cloud Gateway Server MVC uses the Spring WebMvc.fn API (javadoc) as the basis for the API Gateway functionality.",
+          "reference_answer": "Spring Cloud Gateway is built on reactive stack (WebFlux, Netty) supporting non-blocking I/O. Zuul 1.x uses blocking servlet model. Gateway offers better performance for high-concurrency scenarios and is the recommended choice.",
+          "context_length": 633
+        }
+      ]
+    },
+    "e2_text_mining_only": {
+      "collection": "e2_text_mining_only",
+      "metrics": {
+        "bert_score": {
+          "precision": 0.8514,
+          "recall": 0.8442,
+          "f1": 0.8474,
+          "n_scored": 50
+        },
+        "answer_rate": 1.0,
+        "avg_answer_length": 40.6
+      },
+      "num_queries": 50,
+      "results": [
+        {
+          "question": "What is the purpose of @SpringBootApplication annotation?",
+          "generated_answer": "The purpose of the `@SpringBootApplication` annotation is to provide a way to tell Spring Boot to guess how to configure Spring, based on the JAR dependencies you have added.",
+          "reference_answer": "@SpringBootApplication is a convenience annotation that combines @Configuration, @EnableAutoConfiguration, and @ComponentScan. It enables auto-configuration and component scanning from the package where it is declared.",
+          "context_length": 2370
+        },
+        {
+          "question": "How do you configure a custom DataSource in Spring Boot?",
+          "generated_answer": "The answer is: Spring Boot can deduce the JDBC driver class for most databases from the URL.",
+          "reference_answer": "You can configure a custom DataSource by defining spring.datasource properties in application.properties or by creating a @Bean method that returns a DataSource instance with custom connection pool settings.",
+          "context_length": 4196
+        },
+        {
+          "question": "What is Spring Boot Actuator and what endpoints does it provide?",
+          "generated_answer": "Spring Boot Actuator provides an endpoint that exposes all Javadoc:org.springframework.boot.context.properties.ConfigurationProperties[format=annotation] beans.",
+          "reference_answer": "Spring Boot Actuator provides production-ready features like health checks, metrics, and monitoring. It exposes endpoints such as /health, /info, /metrics, /env, and /beans.",
+          "context_length": 2835
+        },
+        {
+          "question": "How does Spring Boot auto-configuration work?",
+          "generated_answer": "The autoconfigure module contains everything that is necessary to get started with the library.",
+          "reference_answer": "Auto-configuration automatically configures Spring beans based on classpath dependencies and existing bean definitions. It uses @Conditional annotations to apply configuration only when specific conditions are met.",
+          "context_length": 2014
+        },
+        {
+          "question": "What is the difference between @Component and @Service annotations?",
+          "generated_answer": "The difference between `@Component` and `@Service` annotations is that `@Component` is a **component-based pattern**, while `@Service` is a **service-based pattern**.",
+          "reference_answer": "@Component is a generic stereotype for any Spring-managed component. @Service is a specialization indicating business logic layer, providing clearer semantics but functionally equivalent.",
+          "context_length": 4178
+        },
+        {
+          "question": "How do you externalize configuration in Spring Boot?",
+          "generated_answer": "The answer is:\n```java\n@Configuration\n@Bean\n@Bean\n@Bean\n@Bean\n@Bean\n```",
+          "reference_answer": "Spring Boot supports externalized configuration through application.properties/yaml files, environment variables, command-line arguments, and @ConfigurationProperties binding to structured objects.",
+          "context_length": 2608
+        },
+        {
+          "question": "What is the purpose of spring-boot-starter dependencies?",
+          "generated_answer": "Spring-boot-starter dependencies are a set of convenient dependency descriptors that you can include in your application. They provide a one-stop shop for all the Spring and related technologies that you need without having to hunt through sample code and copy-paste loads of dependency descriptors.",
+          "reference_answer": "Starters are dependency descriptors that aggregate common dependencies for specific functionality. For example, spring-boot-starter-web includes Spring MVC, embedded Tomcat, and JSON support.",
+          "context_length": 3886
+        },
+        {
+          "question": "How do you create a custom health indicator in Spring Boot?",
+          "generated_answer": "```java\nimport org.springframework.boot.health.contributor.HealthIndicator;\nimport org.springframework.boot.health.contributor.Health;\nimport org.springframework.boot.health.contributor.Status;\nimport org.springframework.boot.health.contributor.StatusAggregator;\nimport org.springframework.boot.health.contributor.CompositeHealthContributor;\n\nclass MyHealthIndicator extends HealthIndicator {\n    // Define the health indicator\n    public MyHealthIndicator(String name) {\n        super(name);\n    }\n\n    // Return the health indicator\n    public MyHealthIndicator(String name) {\n        this.name = name;\n    }\n}\n```",
+          "reference_answer": "Implement the HealthIndicator interface and override the health() method. Return Health.up() or Health.down() with details. Register it as a @Component.",
+          "context_length": 4412
+        },
+        {
+          "question": "What is Spring Boot DevTools and what features does it provide?",
+          "generated_answer": "Spring Boot DevTools is a module included in any project to provide additional development-time features.",
+          "reference_answer": "DevTools provides development-time features including automatic restart on code changes, LiveReload support, relaxed property binding, and disabled caching for template engines.",
+          "context_length": 4657
+        },
+        {
+          "question": "How do you handle exceptions globally in Spring Boot REST APIs?",
+          "generated_answer": "```java\njavadoc:org.springframework.boot.diagnostics.FailureAnalyzer[] is a great way to intercept an exception on startup and turn it into a human-readable message, wrapped in a javadoc:org.springframework.boot.diagnostics.FailureAnalysis[].\n```",
+          "reference_answer": "Use @ControllerAdvice with @ExceptionHandler methods to handle exceptions globally. You can return ResponseEntity with appropriate HTTP status codes and error details.",
+          "context_length": 4355
+        },
+        {
+          "question": "What is the purpose of @Conditional annotations in Spring?",
+          "generated_answer": "@Conditional annotations are used to constrain when the auto-configuration should apply.",
+          "reference_answer": "@Conditional annotations control whether a bean or configuration is applied based on conditions like class presence (@ConditionalOnClass), property values (@ConditionalOnProperty), or missing beans (@ConditionalOnMissingBean).",
+          "context_length": 3236
+        },
+        {
+          "question": "How do you configure logging in Spring Boot?",
+          "generated_answer": "```java\nimport org.springframework.boot.logging.LoggingSystem;\nimport org.springframework.boot.logging.LoggingSystem;\nimport org.springframework.boot.logging.LoggingSystem;\nimport org.springframework.context.ApplicationContext;\n\npublic class LogbackConfig {\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.level = \"INFO\";\n        config.logging.level = \"DEBUG\";\n        config.logging.level = \"WARNING\";\n        config.logging.level = \"ERROR\";\n        config.logging.level = \"INFO\";\n        config.logging.level = \"DEBUG\";\n        config.logging.level = \"WARNING\";\n        config.logging.level = \"ERROR\";\n    }\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.config = config;\n    }\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.config = config;\n    }\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.config = config;\n    }\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.config = config;\n    }\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.config = config;\n    }\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.config = config;\n    }\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.config = config;\n    }\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.config = config;\n    }\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.config = config;\n    }\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.config = config;\n    }\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.config = config;\n    }\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.config = config;\n    }\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.config = config;\n    }\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.config = config;\n    }\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.config = config;\n    }\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.config = config;\n    }\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.config = config;\n    }\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.config = config;\n    }\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.config = config;\n    }\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.config = config;\n    }\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.config = config;\n    }\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.config = config;\n    }\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.config = config;\n    }\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.config = config;\n    }\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.config = config;\n    }\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.config = config;\n    }\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.config = config;\n    }\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.config = config;\n    }\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.config = config;\n    }\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.config = config;\n    }\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.config = config;\n    }\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.config = config;\n    }\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.config = config;\n    }\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.config = config;\n    }\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.config = config;\n    }\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.config = config;\n    }\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.config = config;\n    }\n\n    public static void setupLoggingConfig(LogbackConfig config) {\n        config.logging.config = config;\n    }\n}\n```\n\n**Explanation:**\n\n*   **`import org.springframework.boot.logging.LoggingSystem;`**:  This line imports the necessary functionality for logging.\n*   **`setupLoggingConfig(LogbackConfig config)`**: This method is called when the configuration is set up, like in the example provided.\n*   **`setupLoggingConfig(LogbackConfig config)`**: This method is called when the configuration is set up, like in the example provided.\n*   **`setupLoggingConfig(LogbackConfig config)`**: This method is called when the configuration is set up, like in the example provided.\n*   **`setupLoggingConfig(LogbackConfig config)`**: This method is called when the configuration is set up, like in the example provided.\n*   **`setupLoggingConfig(LogbackConfig config)`**: This method is called when the configuration is set up, like in the example provided.\n*   **`setupLoggingConfig(LogbackConfig config)`**: This method is called when the configuration is set up, like in the example provided.\n*   **`setupLoggingConfig(LogbackConfig config)`**: This method is called when the configuration is set up, like in the example provided.\n*   **`setupLoggingConfig(LogbackConfig config)`**: This method is called when the configuration is set up, like in the example provided.\n*   **`setupLoggingConfig(LogbackConfig config)`**: This method is called when the configuration is set up, like in the example provided.\n*   **`setupLoggingConfig(LogbackConfig config)`**: This method is called when the configuration is set up, like in the example provided.\n*   **`setupLoggingConfig(LogbackConfig config)`**: This method is called when the configuration is set up, like in the example provided.\n*   **`setupLoggingConfig(LogbackConfig config)`**: This method is called when the configuration is set up, like in the example provided.\n\nThe code uses the Spring Boot's `logging` library to manage logging. It's important to note that Spring Boot's logging configuration is often implemented in a way that is not directly accessible from the Javadoc style. For more precise control and customization, you should use the native configuration format supported by the Javadoc:org.springframework.boot.logging.LoggingSystem.\n\nThe `logging.level` attribute is set to \"INFO\" in the example. You can change this to \"DEBUG\" or \"WARNING\" to control the logging level. The `logging.config` attribute is used to define the logging configuration.",
+          "reference_answer": "Spring Boot uses Logback by default. Configure via logging.level properties, logback-spring.xml for advanced settings, or switch to Log4j2 by excluding spring-boot-starter-logging and adding spring-boot-starter-log4j2.",
+          "context_length": 4011
+        },
+        {
+          "question": "What is Spring Boot's embedded server support?",
+          "generated_answer": "The answer is Spring Boot's embedded server support.",
+          "reference_answer": "Spring Boot embeds servlet containers (Tomcat, Jetty, Undertow) directly in the application JAR, eliminating the need for external server deployment. Configure via server.* properties.",
+          "context_length": 2315
+        },
+        {
+          "question": "How do you write integration tests in Spring Boot?",
+          "generated_answer": "The answer is: `include-code::MyUsersDocumentationTests[]`",
+          "reference_answer": "Use @SpringBootTest to load the full application context. Combine with @AutoConfigureMockMvc for web layer testing, or use TestRestTemplate for full HTTP tests with random port.",
+          "context_length": 2486
+        },
+        {
+          "question": "What is the purpose of @Profile annotation?",
+          "generated_answer": "The purpose of the `@Profile` annotation is to specify a profile that is enabled only when a profile is active.",
+          "reference_answer": "@Profile associates beans with specific environment profiles (dev, test, prod). Beans are only created when their profile is active, enabled via spring.profiles.active property.",
+          "context_length": 2489
+        },
+        {
+          "question": "How does Spring Boot handle application properties precedence?",
+          "generated_answer": "Spring Boot binds external properties from application.properties (or YAML files and other places) into an application at runtime. There is not (and technically cannot be) an exhaustive list of all supported properties in a single location, because contributions can come from additional jar files on your classpath.",
+          "reference_answer": "Properties follow a defined precedence order: command-line arguments > OS env variables > application-{profile}.properties > application.properties, with higher precedence overriding lower.",
+          "context_length": 4344
+        },
+        {
+          "question": "What is GraalVM native image support in Spring Boot?",
+          "generated_answer": "GraalVM native image support is a limitation imposed by the GraalVM itself, not by the libraries used in the project.",
+          "reference_answer": "Spring Boot supports AOT compilation to GraalVM native images for faster startup and lower memory. It requires build-time processing and has limitations with reflection and dynamic proxies.",
+          "context_length": 4213
+        },
+        {
+          "question": "How do you create a JPA repository in Spring Data?",
+          "generated_answer": "In the preceding example, the container has to be capable of creating JPA EntityManagers itself. All the configuration does is re-export the JPA EntityManager as a CDI bean.",
+          "reference_answer": "Extend JpaRepository<Entity, ID> interface. Spring Data automatically provides CRUD operations, paging, and sorting. Custom queries can be defined using method naming conventions or @Query annotation.",
+          "context_length": 2310
+        },
+        {
+          "question": "What are derived query methods in Spring Data JPA?",
+          "generated_answer": "The derived query methods in Spring Data JPA are queries that directly access the data stored in the database. They are used to perform operations on the database, such as retrieving data, inserting data, or updating data.",
+          "reference_answer": "Derived queries are automatically generated from method names. Spring parses keywords like findBy, countBy, and property expressions (e.g., findByNameAndAge) to create JPQL queries.",
+          "context_length": 3534
+        },
+        {
+          "question": "How does @Transactional work in Spring Data JPA?",
+          "generated_answer": "@Transactional at the repository interface you define, as shown in the following example:",
+          "reference_answer": "@Transactional manages database transactions declaratively. It creates a proxy that begins a transaction before method execution and commits on success or rolls back on RuntimeException.",
+          "context_length": 4299
+        },
+        {
+          "question": "What is the N+1 query problem and how to solve it in JPA?",
+          "generated_answer": "The provided context describes the JPA query creation mechanism, which is based on JPQL. It explains that the query creation mechanism works by translating JPQL queries into the corresponding query methods, and then the query methods are then rewritten to handle the query's properties and structure. The context also mentions that Spring Data JPA allows for the use of JPQL queries by introducing constructor expressions for the query's properties.",
+          "reference_answer": "N+1 occurs when loading a collection triggers N additional queries. Solutions include @EntityGraph for fetch joins, JOIN FETCH in JPQL, or batch fetching via hibernate.default_batch_fetch_size.",
+          "context_length": 2629
+        },
+        {
+          "question": "How do you use projections in Spring Data JPA?",
+          "generated_answer": "```java\nimport org.hibernate.query.ResultListTransformer;\nimport org.hibernate.query.ResultSetMapping;\nimport org.hibernate.query.NativeQuery;\n```",
+          "reference_answer": "Projections allow fetching partial entity data. Use interface-based projections (getter methods only), class-based DTOs, or dynamic projections with generics to reduce data transfer.",
+          "context_length": 1911
+        },
+        {
+          "question": "What is the difference between FetchType.LAZY and EAGER?",
+          "generated_answer": "The difference between FetchType.LAZY and EAGER is:\n*   FetchType.LAZY: Returns a default, non-specific, and potentially inaccurate result.\n*   EAGER: Returns a more specific, accurate, and reliable result.",
+          "reference_answer": "LAZY delays loading related entities until accessed, saving memory but risking LazyInitializationException outside transactions. EAGER loads relations immediately with the parent query.",
+          "context_length": 3338
+        },
+        {
+          "question": "How do you implement pagination in Spring Data JPA?",
+          "generated_answer": "The answer is: Using the @NativeQuery annotation to run native queries, allowing for native queries to be run on native queries.",
+          "reference_answer": "Use Pageable parameter in repository methods. Return Page<T> for count queries or Slice<T> for next-page detection. Create PageRequest with page number, size, and optional Sort.",
+          "context_length": 2850
+        },
+        {
+          "question": "What is Spring Data JPA Auditing?",
+          "generated_answer": "Spring Data JPA Auditing is a mechanism for capturing auditing information within your persistence contexts inside your orm.xml file. It allows you to enable auditing functionality on a per-entity basis by using the `@EntityListeners` annotation.",
+          "reference_answer": "Auditing automatically tracks entity creation/modification timestamps and users. Enable with @EnableJpaAuditing and use @CreatedDate, @LastModifiedDate, @CreatedBy annotations.",
+          "context_length": 2085
+        },
+        {
+          "question": "How do you write custom repository implementations?",
+          "generated_answer": "```java\nimport org.springframework.data.context.Repository;\nimport org.springframework.data.context.AbstractRepository;\nimport org.springframework.data.context.SpringDataRepository;\nimport org.springframework.data.context.SpringDataRepository.Repositories;\nimport org.springframework.data.context.SpringDataRepository.CoreConcepts;\n```",
+          "reference_answer": "Create a custom interface, implement it in a class with Impl suffix, and extend both JpaRepository and the custom interface. Spring Data composes the implementations automatically.",
+          "context_length": 1484
+        },
+        {
+          "question": "What is the Specification pattern in Spring Data JPA?",
+          "generated_answer": "The Specification pattern in Spring Data JPA is a flexible, query-type-agnostic interface introduced with Spring Data JPA 4.0.",
+          "reference_answer": "Specifications provide type-safe dynamic query building using JPA Criteria API. Extend JpaSpecificationExecutor and compose predicates with Specification.where().and().or() methods.",
+          "context_length": 1761
+        },
+        {
+          "question": "How do you handle optimistic locking in JPA?",
+          "generated_answer": "The answer is: The answer is:",
+          "reference_answer": "Use @Version annotation on an integer or timestamp field. JPA checks the version on update; if another transaction modified it, OptimisticLockException is thrown.",
+          "context_length": 2613
+        },
+        {
+          "question": "What is @Query annotation and when should you use it?",
+          "generated_answer": "Based only on the context provided, the answer is:",
+          "reference_answer": "@Query defines custom JPQL or native SQL queries on repository methods. Use it when derived query method names become too complex or when you need specific join/aggregation logic.",
+          "context_length": 3148
+        },
+        {
+          "question": "How does Spring Cloud Gateway route requests?",
+          "generated_answer": "The answer is: The following is a true statement.",
+          "reference_answer": "Spring Cloud Gateway uses route definitions with predicates (path, header, method) to match requests and filters to modify them. Routes can be configured in YAML or programmatically via RouteLocator.",
+          "context_length": 2287
+        },
+        {
+          "question": "What are Gateway filters and how do they work?",
+          "generated_answer": "Gateway filters are scoped to a particular route.",
+          "reference_answer": "Filters modify requests/responses in the routing pipeline. Pre-filters run before proxying (add headers, rate limit), post-filters run after (modify response, add headers). Both global and route-specific filters exist.",
+          "context_length": 1468
+        },
+        {
+          "question": "How do you implement rate limiting in Spring Cloud Gateway?",
+          "generated_answer": "The response indicates that the `keyResolver` bean implements the KeyResolver interface, allowing plugins to derive the key for limiting requests. The keyResolver interface provides a way to pluggable strategies to derive the key for limiting requests. In the example, the keyResolver bean uses the PrincipalNameKeyResolver, which retrieves the Principal from the ServerWebExchange and calls Principal.getName().",
+          "reference_answer": "Use RequestRateLimiter filter with Redis. Configure replenishRate and burstCapacity. Implement KeyResolver to determine rate limit keys (by user, IP, or API key).",
+          "context_length": 5942
+        },
+        {
+          "question": "What is circuit breaker integration in Spring Cloud Gateway?",
+          "generated_answer": "Circuit breaker integration in Spring Cloud Gateway is the ability to integrate with Spring Cloud Gateway for circuit breaker routing.",
+          "reference_answer": "Gateway integrates with Resilience4j circuit breaker via SpringCloudCircuitBreakerFilterFactory. Configure fallback URIs, failure thresholds, and timeout settings per route.",
+          "context_length": 4680
+        },
+        {
+          "question": "How do you configure load balancing in Spring Cloud Gateway?",
+          "generated_answer": "By setting spring.cloud.gateway.discovery.locator.enabled=true and making sure a DiscoveryClient implementation (such as Netflix Eureka, Consul, Zookeeper or Kubernetes) is on the classpath and enabled.",
+          "reference_answer": "Use lb:// URI scheme in route configuration to enable client-side load balancing. Gateway integrates with service discovery (Eureka, Consul) to resolve service instances.",
+          "context_length": 1395
+        },
+        {
+          "question": "What are route predicates in Spring Cloud Gateway?",
+          "generated_answer": "Route predicates in Spring Cloud Gateway are predicates that are used to filter routes based on attributes of the HTTP request.",
+          "reference_answer": "Predicates determine if a route matches a request. Built-in predicates include Path, Host, Method, Header, Query, Cookie, After/Before/Between for time-based routing.",
+          "context_length": 1621
+        },
+        {
+          "question": "How do you implement custom filters in Spring Cloud Gateway?",
+          "generated_answer": "The provided context does not contain sufficient information to answer the question.",
+          "reference_answer": "Implement GatewayFilterFactory for route filters or GlobalFilter for all routes. Override apply() method to access ServerWebExchange and modify request/response in the reactive chain.",
+          "context_length": 1335
+        },
+        {
+          "question": "What is the difference between global and route-specific filters?",
+          "generated_answer": "The difference between global and route-specific filters is that global filters are scoped to a particular route, while route-specific filters are scoped to a specific route.",
+          "reference_answer": "Global filters apply to all routes automatically (e.g., logging, metrics). Route-specific filters are configured per route definition and only apply to matching requests.",
+          "context_length": 1213
+        },
+        {
+          "question": "How does Spring Cloud Gateway handle CORS?",
+          "generated_answer": "Spring Cloud Gateway Server MVC uses the Spring WebMvc.fn API (javadoc) as the basis for the API Gateway functionality.",
+          "reference_answer": "Configure CORS via spring.cloud.gateway.globalcors properties or per-route CorsConfiguration. Set allowed origins, methods, headers, and credentials support.",
+          "context_length": 2080
+        },
+        {
+          "question": "What is service discovery integration in Spring Cloud Gateway?",
+          "generated_answer": "The service discovery integration in Spring Cloud Gateway is enabled by setting spring.cloud.gateway.discovery.locator.enabled=true and ensuring a DiscoveryClient implementation is on the classpath.",
+          "reference_answer": "Gateway integrates with service registries (Eureka, Consul) for dynamic routing. Enable with spring.cloud.gateway.discovery.locator.enabled=true to auto-create routes from registered services.",
+          "context_length": 3514
+        },
+        {
+          "question": "How do you secure routes in Spring Cloud Gateway?",
+          "generated_answer": "The provided context does not contain enough information to determine the security measures implemented by the Spring Cloud Gateway server. It only mentions the features and the \"Getting Started with Spring Cloud Gateway Server WebFlux\" section.",
+          "reference_answer": "Integrate Spring Security with Gateway using SecurityWebFilterChain. Configure OAuth2 resource server, token relay for downstream services, and path-based authorization rules.",
+          "context_length": 3959
+        },
+        {
+          "question": "Why does LazyInitializationException occur in Spring Data JPA?",
+          "generated_answer": "The reason why LazyInitializationException occurs in Spring Data JPA is because the JVM's heap size can be significantly larger than the application's memory, especially when the application is being initialized lazily. This can lead to a large amount of memory being allocated, potentially causing the bean to be initialized during startup, and the JVM not being able to correctly manage the application's beans and the JPA EntityManager.",
+          "reference_answer": "LazyInitializationException occurs when accessing a lazily-loaded association outside an active Hibernate session/transaction. Solutions include using @Transactional, fetch joins, or DTO projections.",
+          "context_length": 3998
+        },
+        {
+          "question": "When should you use @Query over derived query methods?",
+          "generated_answer": "When you should use @Query over derived query methods.",
+          "reference_answer": "Use @Query when method names become unwieldy (multiple conditions), when you need joins, aggregations, subqueries, or native SQL, or when you want explicit control over the generated query.",
+          "context_length": 1535
+        },
+        {
+          "question": "Why might Spring Boot auto-configuration not apply?",
+          "generated_answer": "The reason why Spring Boot auto-configuration might not apply is because the dependency on the `AutoConfiguration.imports` file is not explicitly defined in the `Javadoc:org.springframework.boot.autoconfigure.AutoConfiguration.replacements` file.",
+          "reference_answer": "Auto-configuration may not apply if required classes are not on classpath, if you define your own bean of the same type, if conditions in @ConditionalOn* annotations are not met, or if explicitly excluded.",
+          "context_length": 3362
+        },
+        {
+          "question": "What is the difference between application.properties and application.yml?",
+          "generated_answer": "The difference between application.properties and application.yml is that application.properties is a YAML file, while application.yml is a Java Map<String, Object> (like a JSON object).",
+          "reference_answer": "Both serve the same purpose for configuration. YAML supports hierarchical structure naturally, lists, and multi-document files. Properties use flat key=value format. They cannot be combined in the same file.",
+          "context_length": 2502
+        },
+        {
+          "question": "How do you implement request/response logging in Gateway?",
+          "generated_answer": "The SetResponseHeader filter takes name and value parameters.\nThe following listing configures a SetResponseHeader Filter:\nThis GatewayFilter replaces (rather than adding) all headers with the given name.\nSo, if the downstream server responded with X-Response-Red:1234, it will be replaced with X-Response-Red:Blue, which is what the gateway client would receive.\nSetResponseHeader is aware of URI variables used to match a path or host.\nURI variables may be used in the value and will be expanded at runtime.\nThe following example configures an SetResponseHeader GatewayFilter that uses a variable:",
+          "reference_answer": "Create a GlobalFilter that logs request details (path, headers) in pre-filter phase and response status in post-filter phase. Use ServerWebExchange to access request and response objects.",
+          "context_length": 2125
+        },
+        {
+          "question": "What is Spring Data JPA's EntityManager and when to use it?",
+          "generated_answer": "Spring Data JPA's EntityManager is a dedicated database entity that allows you to interact with the underlying database. It provides a dedicated interface for interacting with the database, enabling you to perform operations on the database data.",
+          "reference_answer": "EntityManager is JPA's core interface for persistence operations. Use it directly in custom repository implementations when Spring Data abstractions are insufficient, such as for dynamic criteria queries or bulk operations.",
+          "context_length": 2488
+        },
+        {
+          "question": "How does Spring Boot handle database migration?",
+          "generated_answer": "Spring Boot handles database migration by using the `@Primary` javadoc:javax.sql.DataSource[] in the classpath.",
+          "reference_answer": "Spring Boot auto-detects Flyway or Liquibase on classpath and runs migrations on startup. Flyway uses versioned SQL scripts in db/migration folder. Liquibase uses XML/YAML changelogs.",
+          "context_length": 5638
+        },
+        {
+          "question": "What is the retry mechanism in Spring Cloud Gateway?",
+          "generated_answer": "The retry mechanism in Spring Cloud Gateway is based on the **forward** prefixed URL.",
+          "reference_answer": "The Retry filter retries failed requests based on configurable conditions: number of retries, HTTP status codes, HTTP methods, and backoff settings. Configure per-route with RetryGatewayFilterFactory.",
+          "context_length": 4576
+        },
+        {
+          "question": "How do you implement caching in Spring Boot?",
+          "generated_answer": "The answer is:",
+          "reference_answer": "Enable with @EnableCaching and annotate methods with @Cacheable, @CacheEvict, @CachePut. Spring Boot auto-configures cache providers (Redis, Caffeine, EhCache) based on classpath.",
+          "context_length": 3172
+        },
+        {
+          "question": "What is the difference between Spring Cloud Gateway and Zuul?",
+          "generated_answer": "The difference between Spring Cloud Gateway and Zuul lies in their approaches to OAuth and their specific functionalities. Spring Cloud Gateway is a full-featured API gateway that can be standalone or embedded in a Spring Boot application. It provides a simple, yet effective way to route to APIs and provide cross-cutting concerns to them such as: security, monitoring/metrics, and resiliency.\n\nZuul is a specifically designed WebFlux or Web MVC application that offers WebFlux and Web MVC compatibility. It provides a dedicated Proxy Exchange object as a parameter to a web handler method, allowing the use of a special ProxyExchange object as a parameter to a web handler method. This allows the use of a specialized ProxyExchange object to act as a parameter in a web handler method, enabling the integration of a WebFlux or Web MVC application with a specialized ProxyExchange.",
+          "reference_answer": "Spring Cloud Gateway is built on reactive stack (WebFlux, Netty) supporting non-blocking I/O. Zuul 1.x uses blocking servlet model. Gateway offers better performance for high-concurrency scenarios and is the recommended choice.",
+          "context_length": 3255
+        }
+      ]
+    },
+    "e3_raw_qa_gpt4": {
+      "collection": "e3_raw_qa_gpt4",
+      "metrics": {
+        "bert_score": {
+          "precision": 0.8677,
+          "recall": 0.8654,
+          "f1": 0.8664,
+          "n_scored": 50
+        },
+        "answer_rate": 1.0,
+        "avg_answer_length": 37.3
+      },
+      "num_queries": 50,
+      "results": [
+        {
+          "question": "What is the purpose of @SpringBootApplication annotation?",
+          "generated_answer": "The purpose of the `@SpringBootApplication annotation in a Spring Boot application is to enable auto-configuration, component scanning, and configuration properties by default, making it easier to bootstrap and launch the application.",
+          "reference_answer": "@SpringBootApplication is a convenience annotation that combines @Configuration, @EnableAutoConfiguration, and @ComponentScan. It enables auto-configuration and component scanning from the package where it is declared.",
+          "context_length": 1689
+        },
+        {
+          "question": "How do you configure a custom DataSource in Spring Boot?",
+          "generated_answer": "The answer is:",
+          "reference_answer": "You can configure a custom DataSource by defining spring.datasource properties in application.properties or by creating a @Bean method that returns a DataSource instance with custom connection pool settings.",
+          "context_length": 2329
+        },
+        {
+          "question": "What is Spring Boot Actuator and what endpoints does it provide?",
+          "generated_answer": "The Spring Boot Actuator is a module that provides production-ready features to help you monitor and manage your Spring Boot application, such as health checks, metrics, and environment information, through easily accessible endpoints.",
+          "reference_answer": "Spring Boot Actuator provides production-ready features like health checks, metrics, and monitoring. It exposes endpoints such as /health, /info, /metrics, /env, and /beans.",
+          "context_length": 1454
+        },
+        {
+          "question": "How does Spring Boot auto-configuration work?",
+          "generated_answer": "Auto-configuration in Spring Boot is a feature that automatically configures your application based on the libraries and settings you have, reducing the need for explicit configuration and simplifying setup.",
+          "reference_answer": "Auto-configuration automatically configures Spring beans based on classpath dependencies and existing bean definitions. It uses @Conditional annotations to apply configuration only when specific conditions are met.",
+          "context_length": 1459
+        },
+        {
+          "question": "What is the difference between @Component and @Service annotations?",
+          "generated_answer": "@Component is a generic stereotype annotation used to mark any Java class as a Spring-managed component, while @Service is a specialization of @Component intended for service-layer classes. Functionally, both are detected during component scanning, but @Service indicates that the class holds business logic and may be used for additional semantic clarity or AOP-related features in some cases.",
+          "reference_answer": "@Component is a generic stereotype for any Spring-managed component. @Service is a specialization indicating business logic layer, providing clearer semantics but functionally equivalent.",
+          "context_length": 2378
+        },
+        {
+          "question": "How do you externalize configuration in Spring Boot?",
+          "generated_answer": "To set up external configuration in a Spring Boot application, place your configuration properties in files such as application.properties or application.yml in the src/main/resources directory, or pass them as command-line arguments when starting your application. Spring Boot will automatically load and prioritize these configurations, allowing you to override default values without modifying the code.",
+          "reference_answer": "Spring Boot supports externalized configuration through application.properties/yaml files, environment variables, command-line arguments, and @ConfigurationProperties binding to structured objects.",
+          "context_length": 2246
+        },
+        {
+          "question": "What is the purpose of spring-boot-starter dependencies?",
+          "generated_answer": "A Spring Boot starter is a dependency descriptor that simplifies the process of adding commonly used libraries and configurations to a Spring Boot application. It allows developers to easily include a set of related dependencies with minimal configuration.",
+          "reference_answer": "Starters are dependency descriptors that aggregate common dependencies for specific functionality. For example, spring-boot-starter-web includes Spring MVC, embedded Tomcat, and JSON support.",
+          "context_length": 1774
+        },
+        {
+          "question": "How do you create a custom health indicator in Spring Boot?",
+          "generated_answer": "To create a custom health indicator group, add a configuration property like management.endpoint.health.group.<groupname>.include or .exclude in your application.yml or application.properties, specifying the health indicator IDs to include or exclude. Once configured, you can access the group's health status at the endpoint /actuator/health/<groupname>.",
+          "reference_answer": "Implement the HealthIndicator interface and override the health() method. Return Health.up() or Health.down() with details. Register it as a @Component.",
+          "context_length": 2465
+        },
+        {
+          "question": "What is Spring Boot DevTools and what features does it provide?",
+          "generated_answer": "Spring Boot is an open-source framework that simplifies the development of stand-alone, production-grade Spring-based applications by providing defaults and auto-configuration to reduce boilerplate code.",
+          "reference_answer": "DevTools provides development-time features including automatic restart on code changes, LiveReload support, relaxed property binding, and disabled caching for template engines.",
+          "context_length": 1977
+        },
+        {
+          "question": "How do you handle exceptions globally in Spring Boot REST APIs?",
+          "generated_answer": "To handle exceptions globally in Spring Boot REST APIs, you need to use the `Exception` class.",
+          "reference_answer": "Use @ControllerAdvice with @ExceptionHandler methods to handle exceptions globally. You can return ResponseEntity with appropriate HTTP status codes and error details.",
+          "context_length": 2169
+        },
+        {
+          "question": "What is the purpose of @Conditional annotations in Spring?",
+          "generated_answer": "The purpose of `@ConditionalOnClass` and `@ConditionalOnMissingClass` annotations in Spring Boot auto-configuration is to conditionally include configurations based on whether specific classes are present or absent on the application classpath, enabling flexible auto-configuration based on the runtime environment.",
+          "reference_answer": "@Conditional annotations control whether a bean or configuration is applied based on conditions like class presence (@ConditionalOnClass), property values (@ConditionalOnProperty), or missing beans (@ConditionalOnMissingBean).",
+          "context_length": 1516
+        },
+        {
+          "question": "How do you configure logging in Spring Boot?",
+          "generated_answer": "A: To apply custom logback configurations, add a logback.xml or logback-spring.xml file to the root of your classpath. In this file, you can define your own appenders, loggers, and include Spring Boot-provided configurations such as defaults.xml or console-appender.xml as needed.",
+          "reference_answer": "Spring Boot uses Logback by default. Configure via logging.level properties, logback-spring.xml for advanced settings, or switch to Log4j2 by excluding spring-boot-starter-logging and adding spring-boot-starter-log4j2.",
+          "context_length": 1756
+        },
+        {
+          "question": "What is Spring Boot's embedded server support?",
+          "generated_answer": "An embedded web server is a server (like Tomcat, Jetty, or Undertow) that runs within the Spring Boot application process, allowing the application to be run as a standalone executable without requiring a separate server installation.",
+          "reference_answer": "Spring Boot embeds servlet containers (Tomcat, Jetty, Undertow) directly in the application JAR, eliminating the need for external server deployment. Configure via server.* properties.",
+          "context_length": 2184
+        },
+        {
+          "question": "How do you write integration tests in Spring Boot?",
+          "generated_answer": "The provided answer is correct.",
+          "reference_answer": "Use @SpringBootTest to load the full application context. Combine with @AutoConfigureMockMvc for web layer testing, or use TestRestTemplate for full HTTP tests with random port.",
+          "context_length": 2398
+        },
+        {
+          "question": "What is the purpose of @Profile annotation?",
+          "generated_answer": "The purpose of the `@Profile` annotation in Spring Framework is to specify that a method produces a bean to be managed by the Spring container, allowing custom configuration or replacement of default auto-configured beans.",
+          "reference_answer": "@Profile associates beans with specific environment profiles (dev, test, prod). Beans are only created when their profile is active, enabled via spring.profiles.active property.",
+          "context_length": 2243
+        },
+        {
+          "question": "How does Spring Boot handle application properties precedence?",
+          "generated_answer": "The application.properties file uses a simple key-value pair format, which is straightforward and widely familiar, while application.yaml allows for hierarchical data representation and is more readable for complex configurations. YAML files can be more concise for nested properties, but are sensitive to indentation and may introduce parsing errors if not formatted properly. Your choice depends on personal preference and the complexity of your configuration needs.",
+          "reference_answer": "Properties follow a defined precedence order: command-line arguments > OS env variables > application-{profile}.properties > application.properties, with higher precedence overriding lower.",
+          "context_length": 2296
+        },
+        {
+          "question": "What is GraalVM native image support in Spring Boot?",
+          "generated_answer": "A: A GraalVM native image is a standalone executable compiled ahead-of-time from a Spring Boot application, which enables faster startup times and reduced memory usage compared to running on a traditional JVM.",
+          "reference_answer": "Spring Boot supports AOT compilation to GraalVM native images for faster startup and lower memory. It requires build-time processing and has limitations with reflection and dynamic proxies.",
+          "context_length": 2089
+        },
+        {
+          "question": "How do you create a JPA repository in Spring Data?",
+          "generated_answer": "To create a Spring Data repository for a JPA entity, define an interface that extends one of the Spring Data repository interfaces such as JpaRepository or CrudRepository, specifying your entity type and its primary key type as generic parameters. Spring will automatically provide the implementation at runtime, allowing you to perform CRUD operations without writing boilerplate code.",
+          "reference_answer": "Extend JpaRepository<Entity, ID> interface. Spring Data automatically provides CRUD operations, paging, and sorting. Custom queries can be defined using method naming conventions or @Query annotation.",
+          "context_length": 1967
+        },
+        {
+          "question": "What are derived query methods in Spring Data JPA?",
+          "generated_answer": "A derived query method is a repository method whose name follows a specific pattern, allowing Spring Data JPA to automatically generate the corresponding SQL or JPQL query based on the method name.",
+          "reference_answer": "Derived queries are automatically generated from method names. Spring parses keywords like findBy, countBy, and property expressions (e.g., findByNameAndAge) to create JPQL queries.",
+          "context_length": 2116
+        },
+        {
+          "question": "How does @Transactional work in Spring Data JPA?",
+          "generated_answer": "The @Transactional annotation in Spring Data JPA defines the transactional boundaries for repository methods, determining whether operations run within a transaction and specifying attributes such as read-only status or timeout.",
+          "reference_answer": "@Transactional manages database transactions declaratively. It creates a proxy that begins a transaction before method execution and commits on success or rolls back on RuntimeException.",
+          "context_length": 1595
+        },
+        {
+          "question": "What is the N+1 query problem and how to solve it in JPA?",
+          "generated_answer": "The N+1 query problem is a query problem that arises when a query is executed multiple times, and the query is executed once for each query, and then the query is executed twice. In this scenario, the query is executed once for each query. To solve this, you need to use a query that is executed twice, and then the query is executed once for each query.",
+          "reference_answer": "N+1 occurs when loading a collection triggers N additional queries. Solutions include @EntityGraph for fetch joins, JOIN FETCH in JPQL, or batch fetching via hibernate.default_batch_fetch_size.",
+          "context_length": 2194
+        },
+        {
+          "question": "How do you use projections in Spring Data JPA?",
+          "generated_answer": "A projection in Spring Data JPA is a way to select and return only a subset of entity attributes, typically using interfaces or DTOs, to optimize query performance and data transfer.",
+          "reference_answer": "Projections allow fetching partial entity data. Use interface-based projections (getter methods only), class-based DTOs, or dynamic projections with generics to reduce data transfer.",
+          "context_length": 1754
+        },
+        {
+          "question": "What is the difference between FetchType.LAZY and EAGER?",
+          "generated_answer": "A: FetchType.LAZY is a repository method that automatically generates the corresponding SQL or JPQL query based on the method name. Eager fetches a connection when requested, which can lead to higher connection usage and less efficient resource management if transactions or beans do not always require a connection. Lazy proxies are particularly useful for optimizing connection usage in transaction management scenarios.",
+          "reference_answer": "LAZY delays loading related entities until accessed, saving memory but risking LazyInitializationException outside transactions. EAGER loads relations immediately with the parent query.",
+          "context_length": 2420
+        },
+        {
+          "question": "How do you implement pagination in Spring Data JPA?",
+          "generated_answer": "To implement pagination in Spring Data JPA, annotate the method with `@QueryHints` and provide an array of `@QueryHint` annotations specifying the hint name and value. You can also set forCountingQuery=false if you want to omit these hints from being applied to the count query used during pagination.",
+          "reference_answer": "Use Pageable parameter in repository methods. Return Page<T> for count queries or Slice<T> for next-page detection. Create PageRequest with page number, size, and optional Sort.",
+          "context_length": 2352
+        },
+        {
+          "question": "What is Spring Data JPA Auditing?",
+          "generated_answer": "The Answer is: Spring Data JPA Auditing is a mechanism to enable auditing of changes made to the database using the `@Audited` annotation.",
+          "reference_answer": "Auditing automatically tracks entity creation/modification timestamps and users. Enable with @EnableJpaAuditing and use @CreatedDate, @LastModifiedDate, @CreatedBy annotations.",
+          "context_length": 2393
+        },
+        {
+          "question": "How do you write custom repository implementations?",
+          "generated_answer": "Spring Data JPA repositories provide a consistent and convenient programming model with automatic method query derivation and CRUD operations, reducing boilerplate code. In contrast, implementing custom JPA repositories manually offers greater flexibility and control over queries and transaction management but requires more effort and code maintenance. Choose Spring Data JPA repositories for standard use cases and rapid development, and opt for custom implementations when advanced or non-standard behaviors are needed.",
+          "reference_answer": "Create a custom interface, implement it in a class with Impl suffix, and extend both JpaRepository and the custom interface. Spring Data composes the implementations automatically.",
+          "context_length": 3078
+        },
+        {
+          "question": "What is the Specification pattern in Spring Data JPA?",
+          "generated_answer": "Specification is a general-purpose interface primarily used for constructing select queries and has been available longer, whereas UpdateSpecification is specifically designed for update queries. UpdateSpecification allows you to express update operations directly, while Specification is tied to the Criteria API's restrictions and focuses on select operations.",
+          "reference_answer": "Specifications provide type-safe dynamic query building using JPA Criteria API. Extend JpaSpecificationExecutor and compose predicates with Specification.where().and().or() methods.",
+          "context_length": 1805
+        },
+        {
+          "question": "How do you handle optimistic locking in JPA?",
+          "generated_answer": "To handle optimistic locking in JPA, you need to explicitly define the lock mode in your query method's definition. You can do this by defining the lock mode as `LockModeType.READ` in your query method's definition.",
+          "reference_answer": "Use @Version annotation on an integer or timestamp field. JPA checks the version on update; if another transaction modified it, OptimisticLockException is thrown.",
+          "context_length": 2537
+        },
+        {
+          "question": "What is @Query annotation and when should you use it?",
+          "generated_answer": "The @Query annotation is used to define custom queries directly in repository interfaces, enabling precise control over the executed JPQL or native SQL statements without relying solely on method naming conventions.",
+          "reference_answer": "@Query defines custom JPQL or native SQL queries on repository methods. Use it when derived query method names become too complex or when you need specific join/aggregation logic.",
+          "context_length": 1704
+        },
+        {
+          "question": "How does Spring Cloud Gateway route requests?",
+          "generated_answer": "You can retrieve the gateway route filters by accessing the actuator endpoint '/actuator/gateway/routes' provided by Spring Cloud Gateway. This endpoint returns details about each route, including the filters applied to them, when you make an HTTP GET request to it.",
+          "reference_answer": "Spring Cloud Gateway uses route definitions with predicates (path, header, method) to match requests and filters to modify them. Routes can be configured in YAML or programmatically via RouteLocator.",
+          "context_length": 1677
+        },
+        {
+          "question": "What are Gateway filters and how do they work?",
+          "generated_answer": "The Gateway filters automatically collect and exposes detailed metrics about HTTP requests passing through the gateway, such as route, status, and method, enabling monitoring, alerting, and visualization of gateway traffic and performance.",
+          "reference_answer": "Filters modify requests/responses in the routing pipeline. Pre-filters run before proxying (add headers, rate limit), post-filters run after (modify response, add headers). Both global and route-specific filters exist.",
+          "context_length": 1949
+        },
+        {
+          "question": "How do you implement rate limiting in Spring Cloud Gateway?",
+          "generated_answer": "To implement rate limiting in Spring Cloud Gateway, you can use a library like Bucket4j or Spring Cloud Gateway's built-in rate limiter. Define the rate limit policy (for example, 10 requests per second per user with a burst capacity of 20), apply the rate limiter as a filter in your request handling chain, and ensure the user is identified (such as by user ID or API key) in the filter logic.",
+          "reference_answer": "Use RequestRateLimiter filter with Redis. Configure replenishRate and burstCapacity. Implement KeyResolver to determine rate limit keys (by user, IP, or API key).",
+          "context_length": 2674
+        },
+        {
+          "question": "What is circuit breaker integration in Spring Cloud Gateway?",
+          "generated_answer": "The CircuitBreaker GatewayFilter is used to wrap gateway routes with a circuit breaker, allowing the system to gracefully handle failures by redirecting requests to fallback URIs or handlers when downstream services are unavailable or error-prone.",
+          "reference_answer": "Gateway integrates with Resilience4j circuit breaker via SpringCloudCircuitBreakerFilterFactory. Configure fallback URIs, failure thresholds, and timeout settings per route.",
+          "context_length": 1622
+        },
+        {
+          "question": "How do you configure load balancing in Spring Cloud Gateway?",
+          "generated_answer": "To configure load balancing in Spring Cloud Gateway, define a controller class that maps incoming requests to corresponding backend services using `@RequestMapping or similar annotations. Implement handler methods to process, forward, or proxy requests as needed, and configure any required beans (like RestTemplate) for outgoing service calls in your Spring configuration.",
+          "reference_answer": "Use lb:// URI scheme in route configuration to enable client-side load balancing. Gateway integrates with service discovery (Eureka, Consul) to resolve service instances.",
+          "context_length": 2484
+        },
+        {
+          "question": "What are route predicates in Spring Cloud Gateway?",
+          "generated_answer": "A predicate in Spring Cloud Gateway is a condition or rule that determines whether a specific route should be matched and applied to an incoming HTTP request. Predicates can be based on aspects like host, path, method, headers, cookies, and more.",
+          "reference_answer": "Predicates determine if a route matches a request. Built-in predicates include Path, Host, Method, Header, Query, Cookie, After/Before/Between for time-based routing.",
+          "context_length": 1814
+        },
+        {
+          "question": "How do you implement custom filters in Spring Cloud Gateway?",
+          "generated_answer": "To implement custom filters in Spring Cloud Gateway, extend the AbstractGatewayFilterFactory class and implement its apply method with your filter logic. Register your filter as a Spring bean so it can be picked up by the gateway. Finally, configure the filter in your application properties or Java configuration to apply it to specific routes.",
+          "reference_answer": "Implement GatewayFilterFactory for route filters or GlobalFilter for all routes. Override apply() method to access ServerWebExchange and modify request/response in the reactive chain.",
+          "context_length": 2183
+        },
+        {
+          "question": "What is the difference between global and route-specific filters?",
+          "generated_answer": "GlobalFilter applies to all routes within the gateway, making it suitable for cross-cutting concerns like authentication or logging. In contrast, GatewayFilter is specific to individual routes, allowing for route-level customization and control. Use GlobalFilter for common functionality and GatewayFilter when you need behavior tailored to particular routes.",
+          "reference_answer": "Global filters apply to all routes automatically (e.g., logging, metrics). Route-specific filters are configured per route definition and only apply to matching requests.",
+          "context_length": 2344
+        },
+        {
+          "question": "How does Spring Cloud Gateway handle CORS?",
+          "generated_answer": "To configure CORS behavior globally in Spring Cloud Gateway, add a bean of type CorsWebFilter to your configuration. Define your CORS rules (such as allowed origins, methods, and headers) within a CorsConfigurationSource and register it with the filter.",
+          "reference_answer": "Configure CORS via spring.cloud.gateway.globalcors properties or per-route CorsConfiguration. Set allowed origins, methods, headers, and credentials support.",
+          "context_length": 1563
+        },
+        {
+          "question": "What is service discovery integration in Spring Cloud Gateway?",
+          "generated_answer": "A: Enabling the Discovery Locator allows Spring Cloud Gateway to automatically create routes for services registered with a DiscoveryClient, making it easier to route and load-balance requests without manually defining each route.",
+          "reference_answer": "Gateway integrates with service registries (Eureka, Consul) for dynamic routing. Enable with spring.cloud.gateway.discovery.locator.enabled=true to auto-create routes from registered services.",
+          "context_length": 1593
+        },
+        {
+          "question": "How do you secure routes in Spring Cloud Gateway?",
+          "generated_answer": "To secure routes in Spring Cloud Gateway, you should use the 'predicates' section (such as Path predicate) in your route configuration instead of specifying it in the URI.",
+          "reference_answer": "Integrate Spring Security with Gateway using SecurityWebFilterChain. Configure OAuth2 resource server, token relay for downstream services, and path-based authorization rules.",
+          "context_length": 2161
+        },
+        {
+          "question": "Why does LazyInitializationException occur in Spring Data JPA?",
+          "generated_answer": "You can enable lazy initialization by setting the 'spring.main.lazy-initialization' property to 'true' in your application.properties or application.yml file. Alternatively, you can enable it programmatically by calling the lazyInitialization(true) method on SpringApplicationBuilder or setLazyInitialization(true) on SpringApplication.",
+          "reference_answer": "LazyInitializationException occurs when accessing a lazily-loaded association outside an active Hibernate session/transaction. Solutions include using @Transactional, fetch joins, or DTO projections.",
+          "context_length": 2273
+        },
+        {
+          "question": "When should you use @Query over derived query methods?",
+          "generated_answer": "Use @Query over derived query methods when your database query logic can be expressed clearly and concisely through method names, as this improves readability and reduces boilerplate code. Manually defining query strings is preferable when queries are complex, require advanced SQL features, or cannot be easily represented through method naming conventions.",
+          "reference_answer": "Use @Query when method names become unwieldy (multiple conditions), when you need joins, aggregations, subqueries, or native SQL, or when you want explicit control over the generated query.",
+          "context_length": 2436
+        },
+        {
+          "question": "Why might Spring Boot auto-configuration not apply?",
+          "generated_answer": "Because certain conditions required for the auto-configuration are not met.",
+          "reference_answer": "Auto-configuration may not apply if required classes are not on classpath, if you define your own bean of the same type, if conditions in @ConditionalOn* annotations are not met, or if explicitly excluded.",
+          "context_length": 1760
+        },
+        {
+          "question": "What is the difference between application.properties and application.yml?",
+          "generated_answer": "The answer is:\n*   **Application.properties:** A simple key-value pair format, designed for straightforward and widely familiar configuration.\n*   **Application.yml:** A more structured and readable format, suitable for complex configurations and multi-level settings.",
+          "reference_answer": "Both serve the same purpose for configuration. YAML supports hierarchical structure naturally, lists, and multi-document files. Properties use flat key=value format. They cannot be combined in the same file.",
+          "context_length": 2821
+        },
+        {
+          "question": "How do you implement request/response logging in Gateway?",
+          "generated_answer": "To implement request/response logging in Gateway, you need to define a controller class that maps incoming requests to corresponding backend services using `@RequestMapping` or similar annotations. Implement handler methods to process, forward, or proxy requests as needed, and configure any required beans (like RestTemplate) for outgoing service calls in your Spring configuration.",
+          "reference_answer": "Create a GlobalFilter that logs request details (path, headers) in pre-filter phase and response status in post-filter phase. Use ServerWebExchange to access request and response objects.",
+          "context_length": 1983
+        },
+        {
+          "question": "What is Spring Data JPA's EntityManager and when to use it?",
+          "generated_answer": "A projection in Spring Data JPA is a way to select and return only a subset of entity attributes, typically using interfaces or DTOs, to optimize query performance and data transfer.",
+          "reference_answer": "EntityManager is JPA's core interface for persistence operations. Use it directly in custom repository implementations when Spring Data abstractions are insufficient, such as for dynamic criteria queries or bulk operations.",
+          "context_length": 2464
+        },
+        {
+          "question": "How does Spring Boot handle database migration?",
+          "generated_answer": "The answer is: Spring Boot handles database migration through the Spring Data Migration Service (SDMS).",
+          "reference_answer": "Spring Boot auto-detects Flyway or Liquibase on classpath and runs migrations on startup. Flyway uses versioned SQL scripts in db/migration folder. Liquibase uses XML/YAML changelogs.",
+          "context_length": 1905
+        },
+        {
+          "question": "What is the retry mechanism in Spring Cloud Gateway?",
+          "generated_answer": "The retry mechanism in Spring Cloud Gateway is to retry requests only when an Exception is thrown.",
+          "reference_answer": "The Retry filter retries failed requests based on configurable conditions: number of retries, HTTP status codes, HTTP methods, and backoff settings. Configure per-route with RetryGatewayFilterFactory.",
+          "context_length": 2290
+        },
+        {
+          "question": "How do you implement caching in Spring Boot?",
+          "generated_answer": "The answer is:",
+          "reference_answer": "Enable with @EnableCaching and annotate methods with @Cacheable, @CacheEvict, @CachePut. Spring Boot auto-configures cache providers (Redis, Caffeine, EhCache) based on classpath.",
+          "context_length": 1743
+        },
+        {
+          "question": "What is the difference between Spring Cloud Gateway and Zuul?",
+          "generated_answer": "The difference between Spring Cloud Gateway and Zuul is that Zuul is a framework that provides a simple, effective way to route requests, apply filters, and manage cross-cutting concerns for microservices architectures by acting as an API gateway in a Spring-based cloud environment.",
+          "reference_answer": "Spring Cloud Gateway is built on reactive stack (WebFlux, Netty) supporting non-blocking I/O. Zuul 1.x uses blocking servlet model. Gateway offers better performance for high-concurrency scenarios and is the recommended choice.",
+          "context_length": 2664
+        }
+      ]
+    },
+    "e4_filtered_qa_gpt4": {
+      "collection": "e4_filtered_qa_gpt4",
+      "metrics": {
+        "bert_score": {
+          "precision": 0.87,
+          "recall": 0.8643,
+          "f1": 0.867,
+          "n_scored": 49
+        },
+        "answer_rate": 0.98,
+        "avg_answer_length": 33.9
+      },
+      "num_queries": 50,
+      "results": [
+        {
+          "question": "What is the purpose of @SpringBootApplication annotation?",
+          "generated_answer": "The @SpringBootApplication annotation is a convenience annotation that combines @Configuration, @EnableAutoConfiguration, and @ComponentScan, enabling auto-configuration and component scanning for Spring Boot applications.",
+          "reference_answer": "@SpringBootApplication is a convenience annotation that combines @Configuration, @EnableAutoConfiguration, and @ComponentScan. It enables auto-configuration and component scanning from the package where it is declared.",
+          "context_length": 1661
+        },
+        {
+          "question": "How do you configure a custom DataSource in Spring Boot?",
+          "generated_answer": "To configure a custom JDBC DataSource, add properties such as spring.datasource.url, spring.datasource.username, spring.datasource.password, and optionally spring.datasource.driver-class-name to your application.properties or application.yml file. If you want to customize specific connection pool settings, use the relevant prefix (e.g., spring.datasource.tomcat.* for Tomcat). Spring Boot will automatically use these settings to create and configure the DataSource.",
+          "reference_answer": "You can configure a custom DataSource by defining spring.datasource properties in application.properties or by creating a @Bean method that returns a DataSource instance with custom connection pool settings.",
+          "context_length": 2820
+        },
+        {
+          "question": "What is Spring Boot Actuator and what endpoints does it provide?",
+          "generated_answer": "Spring Boot Actuator is a Spring Framework component that provides production-ready features, such as application health checks, auditing, metrics, and monitoring, often exposed through REST or JMX endpoints.",
+          "reference_answer": "Spring Boot Actuator provides production-ready features like health checks, metrics, and monitoring. It exposes endpoints such as /health, /info, /metrics, /env, and /beans.",
+          "context_length": 1454
+        },
+        {
+          "question": "How does Spring Boot auto-configuration work?",
+          "generated_answer": "Auto-configuration is a feature in Spring Boot that automatically configures your application based on the dependencies present on the classpath, reducing the need for manual configuration and enabling rapid development.",
+          "reference_answer": "Auto-configuration automatically configures Spring beans based on classpath dependencies and existing bean definitions. It uses @Conditional annotations to apply configuration only when specific conditions are met.",
+          "context_length": 1598
+        },
+        {
+          "question": "What is the difference between @Component and @Service annotations?",
+          "generated_answer": "The difference between `@Component` and `@Service` annotations lies in their primary source of information. `@Component` provides the Spring Boot application context, while `@Service` provides the Spring Boot application context.",
+          "reference_answer": "@Component is a generic stereotype for any Spring-managed component. @Service is a specialization indicating business logic layer, providing clearer semantics but functionally equivalent.",
+          "context_length": 1667
+        },
+        {
+          "question": "How do you externalize configuration in Spring Boot?",
+          "generated_answer": "To externalize configuration in Spring Boot, place your properties file (e.g., application.properties) outside your packaged jar and specify its location using the --spring.config.location command-line argument when starting your application. Spring Boot will automatically load and use the external configuration during startup.",
+          "reference_answer": "Spring Boot supports externalized configuration through application.properties/yaml files, environment variables, command-line arguments, and @ConfigurationProperties binding to structured objects.",
+          "context_length": 2331
+        },
+        {
+          "question": "What is the purpose of spring-boot-starter dependencies?",
+          "generated_answer": "A Spring Boot starter is a dependency that bundles commonly used libraries and configurations, making it easier to set up and develop Spring applications with specific features such as web or data access.",
+          "reference_answer": "Starters are dependency descriptors that aggregate common dependencies for specific functionality. For example, spring-boot-starter-web includes Spring MVC, embedded Tomcat, and JSON support.",
+          "context_length": 1414
+        },
+        {
+          "question": "How do you create a custom health indicator in Spring Boot?",
+          "generated_answer": "[ERROR: LLM call failed]",
+          "reference_answer": "Implement the HealthIndicator interface and override the health() method. Return Health.up() or Health.down() with details. Register it as a @Component.",
+          "context_length": 2895
+        },
+        {
+          "question": "What is Spring Boot DevTools and what features does it provide?",
+          "generated_answer": "The Spring Boot DevTools RemoteSpringApplication component allows developers to remotely connect to and interact with a running Spring Boot application for tasks like live reload and debugging, using the same classpath as the remote project to ensure compatibility and secure communication.",
+          "reference_answer": "DevTools provides development-time features including automatic restart on code changes, LiveReload support, relaxed property binding, and disabled caching for template engines.",
+          "context_length": 1622
+        },
+        {
+          "question": "How do you handle exceptions globally in Spring Boot REST APIs?",
+          "generated_answer": "To handle exceptions globally in Spring Boot REST APIs, you can create a class annotated with `@ControllerAdvice` and define methods annotated with `@ExceptionHandler` for specific exception types. These methods will be invoked when exceptions are thrown during RSocket message handling, allowing you to return custom error responses.",
+          "reference_answer": "Use @ControllerAdvice with @ExceptionHandler methods to handle exceptions globally. You can return ResponseEntity with appropriate HTTP status codes and error details.",
+          "context_length": 2236
+        },
+        {
+          "question": "What is the purpose of @Conditional annotations in Spring?",
+          "generated_answer": "The purpose of @Conditional annotations in Spring Boot is to enable or disable specific auto-configuration features based on certain conditions, such as the presence of a bean, class, or property, ensuring that features are only activated when appropriate for the application's environment.",
+          "reference_answer": "@Conditional annotations control whether a bean or configuration is applied based on conditions like class presence (@ConditionalOnClass), property values (@ConditionalOnProperty), or missing beans (@ConditionalOnMissingBean).",
+          "context_length": 1652
+        },
+        {
+          "question": "How do you configure logging in Spring Boot?",
+          "generated_answer": "To configure logging in Spring Boot, add the property 'logging.file.name=yourfile.log' or 'logging.file.path=your/log/path' to your application.properties or application.yml file. This will enable file logging alongside the default console output.",
+          "reference_answer": "Spring Boot uses Logback by default. Configure via logging.level properties, logback-spring.xml for advanced settings, or switch to Log4j2 by excluding spring-boot-starter-logging and adding spring-boot-starter-log4j2.",
+          "context_length": 1863
+        },
+        {
+          "question": "What is Spring Boot's embedded server support?",
+          "generated_answer": "Spring Boot's embedded in-memory LDAP server allows developers to easily test LDAP-related functionality without requiring an external LDAP server, by auto-configuring a lightweight, temporary server during application tests.",
+          "reference_answer": "Spring Boot embeds servlet containers (Tomcat, Jetty, Undertow) directly in the application JAR, eliminating the need for external server deployment. Configure via server.* properties.",
+          "context_length": 2448
+        },
+        {
+          "question": "How do you write integration tests in Spring Boot?",
+          "generated_answer": "To write integration tests in Spring Boot, annotate your test class with @SpringBootTest or @ContextConfiguration and that configuration includes all necessary beans for the test to run.",
+          "reference_answer": "Use @SpringBootTest to load the full application context. Combine with @AutoConfigureMockMvc for web layer testing, or use TestRestTemplate for full HTTP tests with random port.",
+          "context_length": 2178
+        },
+        {
+          "question": "What is the purpose of @Profile annotation?",
+          "generated_answer": "The @Profile annotation is used to define a profile of the application, which is a snapshot of the application's state and behavior. It allows for easy access to application-specific configurations, such as API keys, database connections, and other configuration settings.",
+          "reference_answer": "@Profile associates beans with specific environment profiles (dev, test, prod). Beans are only created when their profile is active, enabled via spring.profiles.active property.",
+          "context_length": 1656
+        },
+        {
+          "question": "How does Spring Boot handle application properties precedence?",
+          "generated_answer": "A: Setting an environment property prefix in Spring Boot allows you to isolate configuration by ensuring that only system environment variables with the specified prefix are used, which is especially useful when multiple applications share the same environment.",
+          "reference_answer": "Properties follow a defined precedence order: command-line arguments > OS env variables > application-{profile}.properties > application.properties, with higher precedence overriding lower.",
+          "context_length": 2151
+        },
+        {
+          "question": "What is GraalVM native image support in Spring Boot?",
+          "generated_answer": "GraalVM native images allow Spring Boot applications to be compiled ahead-of-time into a standalone executable, resulting in faster startup times and lower memory usage compared to traditional JVM execution.",
+          "reference_answer": "Spring Boot supports AOT compilation to GraalVM native images for faster startup and lower memory. It requires build-time processing and has limitations with reflection and dynamic proxies.",
+          "context_length": 1956
+        },
+        {
+          "question": "How do you create a JPA repository in Spring Data?",
+          "generated_answer": "To set up JPA repositories using the repositories element in Spring Data JPA, you need to add the <repositories> element from the Spring Data JPA namespace to your XML configuration, specifying the base-package attribute to scan for repository interfaces. This activates the repository infrastructure and enables features such as persistence exception translation for all @Repository-annotated beans.",
+          "reference_answer": "Extend JpaRepository<Entity, ID> interface. Spring Data automatically provides CRUD operations, paging, and sorting. Custom queries can be defined using method naming conventions or @Query annotation.",
+          "context_length": 2161
+        },
+        {
+          "question": "What are derived query methods in Spring Data JPA?",
+          "generated_answer": "Derived query methods in Spring Data JPA are a way to select specific subsets of entity properties, either via interfaces or classes, allowing queries to return only the fields required instead of entire entities.",
+          "reference_answer": "Derived queries are automatically generated from method names. Spring parses keywords like findBy, countBy, and property expressions (e.g., findByNameAndAge) to create JPQL queries.",
+          "context_length": 2206
+        },
+        {
+          "question": "How does @Transactional work in Spring Data JPA?",
+          "generated_answer": "@Transactional",
+          "reference_answer": "@Transactional manages database transactions declaratively. It creates a proxy that begins a transaction before method execution and commits on success or rolls back on RuntimeException.",
+          "context_length": 2082
+        },
+        {
+          "question": "What is the N+1 query problem and how to solve it in JPA?",
+          "generated_answer": "Q: What is the N+1 query problem and how can you solve it in JPA?",
+          "reference_answer": "N+1 occurs when loading a collection triggers N additional queries. Solutions include @EntityGraph for fetch joins, JOIN FETCH in JPQL, or batch fetching via hibernate.default_batch_fetch_size.",
+          "context_length": 2173
+        },
+        {
+          "question": "How do you use projections in Spring Data JPA?",
+          "generated_answer": "To use projections in Spring Data JPA, define a DTO class with an all-args constructor matching the selected fields, then declare a repository method returning the DTO type. Spring Data JPA will automatically rewrite the JPQL query to use a constructor expression, unless you have already specified one in the @Query annotation.",
+          "reference_answer": "Projections allow fetching partial entity data. Use interface-based projections (getter methods only), class-based DTOs, or dynamic projections with generics to reduce data transfer.",
+          "context_length": 1922
+        },
+        {
+          "question": "What is the difference between FetchType.LAZY and EAGER?",
+          "generated_answer": "DEFERRED should be used when you want to ensure repositories are fully initialized and validated before the application signals readiness, making it suitable for production scenarios where correct startup is critical. LAZY is better for testing or local development, as it avoids unnecessary verification of all repositories, thus reducing startup time when only part of the application is being used.",
+          "reference_answer": "LAZY delays loading related entities until accessed, saving memory but risking LazyInitializationException outside transactions. EAGER loads relations immediately with the parent query.",
+          "context_length": 2296
+        },
+        {
+          "question": "How do you implement pagination in Spring Data JPA?",
+          "generated_answer": "You can implement pagination in Spring Data JPA by annotating your implementation class with @Component or by defining it as a bean in a @Configuration class using a @Bean method. Once registered, Spring Data JPA will automatically detect and use your QueryRewriter for rewriting queries before they are sent to the EntityManager.",
+          "reference_answer": "Use Pageable parameter in repository methods. Return Page<T> for count queries or Slice<T> for next-page detection. Create PageRequest with page number, size, and optional Sort.",
+          "context_length": 2202
+        },
+        {
+          "question": "What is Spring Data JPA Auditing?",
+          "generated_answer": "First, ensure that the AuditingEntityListener is registered in your orm.xml file and that spring-aspects.jar is present on your classpath. Then, annotate a configuration class with @EnableJpaAuditing, and if needed, provide an AuditorAware bean to determine the current auditor.",
+          "reference_answer": "Auditing automatically tracks entity creation/modification timestamps and users. Enable with @EnableJpaAuditing and use @CreatedDate, @LastModifiedDate, @CreatedBy annotations.",
+          "context_length": 1694
+        },
+        {
+          "question": "How do you write custom repository implementations?",
+          "generated_answer": "A: A Spring Data Repository interface is a component that defines data access operations for entities, allowing Spring Data to automatically generate implementations for standard CRUD operations and queries without requiring boilerplate code.",
+          "reference_answer": "Create a custom interface, implement it in a class with Impl suffix, and extend both JpaRepository and the custom interface. Spring Data composes the implementations automatically.",
+          "context_length": 2253
+        },
+        {
+          "question": "What is the Specification pattern in Spring Data JPA?",
+          "generated_answer": "The Specification pattern in Spring Data JPA is used to create reusable and type-safe predicates for querying entities based on the Criteria API, allowing developers to construct complex queries in a modular way.",
+          "reference_answer": "Specifications provide type-safe dynamic query building using JPA Criteria API. Extend JpaSpecificationExecutor and compose predicates with Specification.where().and().or() methods.",
+          "context_length": 2013
+        },
+        {
+          "question": "How do you handle optimistic locking in JPA?",
+          "generated_answer": "The answer is:",
+          "reference_answer": "Use @Version annotation on an integer or timestamp field. JPA checks the version on update; if another transaction modified it, OptimisticLockException is thrown.",
+          "context_length": 2800
+        },
+        {
+          "question": "What is @Query annotation and when should you use it?",
+          "generated_answer": "The @Query annotation allows you to define custom queries directly on repository methods when derived query methods are insufficient or too complex, providing more flexibility in how queries are written and executed.",
+          "reference_answer": "@Query defines custom JPQL or native SQL queries on repository methods. Use it when derived query method names become too complex or when you need specific join/aggregation logic.",
+          "context_length": 1980
+        },
+        {
+          "question": "How does Spring Cloud Gateway route requests?",
+          "generated_answer": "The answer is: Spring Cloud Gateway routes requests.",
+          "reference_answer": "Spring Cloud Gateway uses route definitions with predicates (path, header, method) to match requests and filters to modify them. Routes can be configured in YAML or programmatically via RouteLocator.",
+          "context_length": 1917
+        },
+        {
+          "question": "What are Gateway filters and how do they work?",
+          "generated_answer": "The GlobalFilter interface defines filters that are applied to all routes in a gateway, allowing for cross-cutting concerns such as logging or authentication to be handled globally. Its signature matches GatewayFilter, but GlobalFilters are not limited to specific routes and can conditionally apply logic across all requests.",
+          "reference_answer": "Filters modify requests/responses in the routing pipeline. Pre-filters run before proxying (add headers, rate limit), post-filters run after (modify response, add headers). Both global and route-specific filters exist.",
+          "context_length": 2187
+        },
+        {
+          "question": "How do you implement rate limiting in Spring Cloud Gateway?",
+          "generated_answer": "To implement rate limiting in Spring Cloud Gateway, you need to implement a custom keyResolver that extracts the desired key from each request, such as the Principal or another request attribute. Then, register this keyResolver in your Java configuration using the DSL when defining the RateLimiter Filter. This cannot be done via external properties and must be set programmatically.",
+          "reference_answer": "Use RequestRateLimiter filter with Redis. Configure replenishRate and burstCapacity. Implement KeyResolver to determine rate limit keys (by user, IP, or API key).",
+          "context_length": 2316
+        },
+        {
+          "question": "What is circuit breaker integration in Spring Cloud Gateway?",
+          "generated_answer": "The Throwable contains information about the exception that caused the circuit breaker to trigger, allowing the fallback handler to access and respond to the specific error when processing the request.",
+          "reference_answer": "Gateway integrates with Resilience4j circuit breaker via SpringCloudCircuitBreakerFilterFactory. Configure fallback URIs, failure thresholds, and timeout settings per route.",
+          "context_length": 1678
+        },
+        {
+          "question": "How do you configure load balancing in Spring Cloud Gateway?",
+          "generated_answer": "A: You can explicitly define your LoadBalancerClient service IDs by specifying them in the value or name attributes of the @LoadBalancerClient annotation on a configuration class. Alternatively, you can list the service IDs as values in the spring.cloud.loadbalancer.eager-load.clients property in your application's configuration file.",
+          "reference_answer": "Use lb:// URI scheme in route configuration to enable client-side load balancing. Gateway integrates with service discovery (Eureka, Consul) to resolve service instances.",
+          "context_length": 2490
+        },
+        {
+          "question": "What are route predicates in Spring Cloud Gateway?",
+          "generated_answer": "Route predicates in Spring Cloud Gateway are components that define conditions based on HTTP request attributes to determine if a request matches a particular route. They allow developers to customize routing logic by combining multiple predicates using logical 'and' statements.",
+          "reference_answer": "Predicates determine if a route matches a request. Built-in predicates include Path, Host, Method, Header, Query, Cookie, After/Before/Between for time-based routing.",
+          "context_length": 1819
+        },
+        {
+          "question": "How do you implement custom filters in Spring Cloud Gateway?",
+          "generated_answer": "To implement custom filters in Spring Cloud Gateway, define a class that implements the GatewayFilter interface and overrides the filter method to add your logic before the proxy request is made. Then, register the filter with a route using the filters property in your route configuration.",
+          "reference_answer": "Implement GatewayFilterFactory for route filters or GlobalFilter for all routes. Override apply() method to access ServerWebExchange and modify request/response in the reactive chain.",
+          "context_length": 2270
+        },
+        {
+          "question": "What is the difference between global and route-specific filters?",
+          "generated_answer": "The difference between global and route-specific filters is that global filters are applied to all routes in a gateway, while route-specific filters are applied only to routes that are automatically created via service discovery.",
+          "reference_answer": "Global filters apply to all routes automatically (e.g., logging, metrics). Route-specific filters are configured per route definition and only apply to matching requests.",
+          "context_length": 2416
+        },
+        {
+          "question": "How does Spring Cloud Gateway handle CORS?",
+          "generated_answer": "The Spring Cloud Gateway handles CORS by setting the property 'spring.cloud.gateway.server.webflux.globalcors.add-to-simple-url-handler-mapping' to true if the property is set to false, and to true otherwise.",
+          "reference_answer": "Configure CORS via spring.cloud.gateway.globalcors properties or per-route CorsConfiguration. Set allowed origins, methods, headers, and credentials support.",
+          "context_length": 2931
+        },
+        {
+          "question": "What is service discovery integration in Spring Cloud Gateway?",
+          "generated_answer": "Service discovery integration in Spring Cloud Gateway is used to discover and connect to relevant services within the application.",
+          "reference_answer": "Gateway integrates with service registries (Eureka, Consul) for dynamic routing. Enable with spring.cloud.gateway.discovery.locator.enabled=true to auto-create routes from registered services.",
+          "context_length": 1609
+        },
+        {
+          "question": "How do you secure routes in Spring Cloud Gateway?",
+          "generated_answer": "To secure routes in Spring Cloud Gateway, place your trusted certificates in a Java KeyStore (JKS) file and set the javax.net.ssl.trustStore and javax.net.ssl.trustStorePassword system properties to point to your trust store and its password. Then, start your gateway application with these system properties so it uses your custom trust store to validate downstream HTTPS connections.",
+          "reference_answer": "Integrate Spring Security with Gateway using SecurityWebFilterChain. Configure OAuth2 resource server, token relay for downstream services, and path-based authorization rules.",
+          "context_length": 2339
+        },
+        {
+          "question": "Why does LazyInitializationException occur in Spring Data JPA?",
+          "generated_answer": "The answer is: LazyInitializationException occurs in Spring Data JPA because the `bootstrapMode` attribute is set to 'LAZY'.",
+          "reference_answer": "LazyInitializationException occurs when accessing a lazily-loaded association outside an active Hibernate session/transaction. Solutions include using @Transactional, fetch joins, or DTO projections.",
+          "context_length": 2403
+        },
+        {
+          "question": "When should you use @Query over derived query methods?",
+          "generated_answer": "The answer is: When you need custom logic or query features not supported by method naming, and derived methods for straightforward queries where conventions suffice.",
+          "reference_answer": "Use @Query when method names become unwieldy (multiple conditions), when you need joins, aggregations, subqueries, or native SQL, or when you want explicit control over the generated query.",
+          "context_length": 2405
+        },
+        {
+          "question": "Why might Spring Boot auto-configuration not apply?",
+          "generated_answer": "Because the conditions required for specific auto-configuration classes are not met.",
+          "reference_answer": "Auto-configuration may not apply if required classes are not on classpath, if you define your own bean of the same type, if conditions in @ConditionalOn* annotations are not met, or if explicitly excluded.",
+          "context_length": 2251
+        },
+        {
+          "question": "What is the difference between application.properties and application.yml?",
+          "generated_answer": "application.properties uses a simple key-value format that is easy to read and widely supported, while application.yaml allows for hierarchical data representation, making it better suited for complex or nested properties. However, YAML files are more sensitive to indentation and formatting errors. Choose application.properties for simplicity and YAML for clarity in complex configurations.",
+          "reference_answer": "Both serve the same purpose for configuration. YAML supports hierarchical structure naturally, lists, and multi-document files. Properties use flat key=value format. They cannot be combined in the same file.",
+          "context_length": 2002
+        },
+        {
+          "question": "How do you implement request/response logging in Gateway?",
+          "generated_answer": "To implement request/response logging in Gateway, you need to use a logging library like Spring Cloud Logging.",
+          "reference_answer": "Create a GlobalFilter that logs request details (path, headers) in pre-filter phase and response status in post-filter phase. Use ServerWebExchange to access request and response objects.",
+          "context_length": 1908
+        },
+        {
+          "question": "What is Spring Data JPA's EntityManager and when to use it?",
+          "generated_answer": "The OpenEntityManagerInViewInterceptor keeps the JPA EntityManager open during the rendering of a web view, enabling lazy loading of entities in the view layer. This allows you to access related entities that haven't been fetched yet while generating the response.",
+          "reference_answer": "EntityManager is JPA's core interface for persistence operations. Use it directly in custom repository implementations when Spring Data abstractions are insufficient, such as for dynamic criteria queries or bulk operations.",
+          "context_length": 1713
+        },
+        {
+          "question": "How does Spring Boot handle database migration?",
+          "generated_answer": "The answer is: Spring Boot handles database migration through its auto-configuration feature.",
+          "reference_answer": "Spring Boot auto-detects Flyway or Liquibase on classpath and runs migrations on startup. Flyway uses versioned SQL scripts in db/migration folder. Liquibase uses XML/YAML changelogs.",
+          "context_length": 2198
+        },
+        {
+          "question": "What is the retry mechanism in Spring Cloud Gateway?",
+          "generated_answer": "The retry mechanism in Spring Cloud Gateway is to attempt to resend a request a specified number of times when certain errors or exceptions occur.",
+          "reference_answer": "The Retry filter retries failed requests based on configurable conditions: number of retries, HTTP status codes, HTTP methods, and backoff settings. Configure per-route with RetryGatewayFilterFactory.",
+          "context_length": 2221
+        },
+        {
+          "question": "How do you implement caching in Spring Boot?",
+          "generated_answer": "You should manually configure template caching in Spring Boot if you need explicit control over cache settings or are working in an environment where devtools is not available or suitable. Relying on spring-boot-devtools is convenient during development, as it automatically disables caching for supported templating engines, allowing immediate template changes, but it is typically not used in production environments.",
+          "reference_answer": "Enable with @EnableCaching and annotate methods with @Cacheable, @CacheEvict, @CachePut. Spring Boot auto-configures cache providers (Redis, Caffeine, EhCache) based on classpath.",
+          "context_length": 2217
+        },
+        {
+          "question": "What is the difference between Spring Cloud Gateway and Zuul?",
+          "generated_answer": "Spring Cloud Gateway acts as an API gateway, providing a single entry point for client requests and routing them to appropriate backend services, while also supporting features like routing, filtering, and monitoring.",
+          "reference_answer": "Spring Cloud Gateway is built on reactive stack (WebFlux, Netty) supporting non-blocking I/O. Zuul 1.x uses blocking servlet model. Gateway offers better performance for high-concurrency scenarios and is the recommended choice.",
+          "context_length": 1635
+        }
+      ]
+    },
+    "e5_raw_qa_llama": {
+      "collection": "e5_raw_qa_llama",
+      "metrics": {
+        "bert_score": {
+          "precision": 0.8632,
+          "recall": 0.8583,
+          "f1": 0.8606,
+          "n_scored": 50
+        },
+        "answer_rate": 1.0,
+        "avg_answer_length": 35.9
+      },
+      "num_queries": 50,
+      "results": [
+        {
+          "question": "What is the purpose of @SpringBootApplication annotation?",
+          "generated_answer": "The purpose of adding a custom @Bean annotation to auto-configured Spring Framework components is to allow developers to customize and override the default behavior of that component, enabling developers to tailor the application's configuration to their specific needs.",
+          "reference_answer": "@SpringBootApplication is a convenience annotation that combines @Configuration, @EnableAutoConfiguration, and @ComponentScan. It enables auto-configuration and component scanning from the package where it is declared.",
+          "context_length": 2010
+        },
+        {
+          "question": "How do you configure a custom DataSource in Spring Boot?",
+          "generated_answer": "To configure a data source in Spring Boot, you need to create a configuration class that extends DataSourceBuilder. Then, you can specify your database properties such as username, password and URL. Finally, you can add the configuration to your Spring Boot application.",
+          "reference_answer": "You can configure a custom DataSource by defining spring.datasource properties in application.properties or by creating a @Bean method that returns a DataSource instance with custom connection pool settings.",
+          "context_length": 1425
+        },
+        {
+          "question": "What is Spring Boot Actuator and what endpoints does it provide?",
+          "generated_answer": "The /actuator/sessions endpoint allows you to retrieve information about the current user's sessions in a Spring Boot application, which can be useful for monitoring and debugging purposes.",
+          "reference_answer": "Spring Boot Actuator provides production-ready features like health checks, metrics, and monitoring. It exposes endpoints such as /health, /info, /metrics, /env, and /beans.",
+          "context_length": 1404
+        },
+        {
+          "question": "How does Spring Boot auto-configuration work?",
+          "generated_answer": "To use auto-configuration, enable auto-configuration for your project by adding the following dependency to your build file: <dependency> <groupId>org.springframework.boot</groupId> <artifactId>spring-boot-starter</artifactId> </dependency>. This will automatically configure many of the dependencies and features in your application. Additionally, you can customize the auto-configuration process by using configuration classes or properties.",
+          "reference_answer": "Auto-configuration automatically configures Spring beans based on classpath dependencies and existing bean definitions. It uses @Conditional annotations to apply configuration only when specific conditions are met.",
+          "context_length": 1827
+        },
+        {
+          "question": "What is the difference between @Component and @Service annotations?",
+          "generated_answer": "The @Component annotation is used to define a source of beans, whereas @Service is used to define individual beans. Using @Component provides more flexibility and control over bean creation, but it can also lead to boilerplate code. On the other hand, using @Component can simplify configuration and reduce boilerplate code.",
+          "reference_answer": "@Component is a generic stereotype for any Spring-managed component. @Service is a specialization indicating business logic layer, providing clearer semantics but functionally equivalent.",
+          "context_length": 1977
+        },
+        {
+          "question": "How do you externalize configuration in Spring Boot?",
+          "generated_answer": "To externalize configuration in Spring Boot, you need to use the Spring Boot Configuration Manager. This allows you to manage and apply configuration changes across multiple environments.",
+          "reference_answer": "Spring Boot supports externalized configuration through application.properties/yaml files, environment variables, command-line arguments, and @ConfigurationProperties binding to structured objects.",
+          "context_length": 2584
+        },
+        {
+          "question": "What is the purpose of spring-boot-starter dependencies?",
+          "generated_answer": "A: Spring Framework component starter is an opinionated view of what dependencies are required to get started with a library, providing necessary dependencies while avoiding optional ones.",
+          "reference_answer": "Starters are dependency descriptors that aggregate common dependencies for specific functionality. For example, spring-boot-starter-web includes Spring MVC, embedded Tomcat, and JSON support.",
+          "context_length": 1344
+        },
+        {
+          "question": "How do you create a custom health indicator in Spring Boot?",
+          "generated_answer": "To create a custom health indicator in Spring Boot, create a class that implements org.springframework.boot.health.contributor.HealthContributor and provide an implementation for its contribute method. The contribute method should return the health status of the application. For example, you can use a simple implementation like this: public Status contribute() { // your implementation here }",
+          "reference_answer": "Implement the HealthIndicator interface and override the health() method. Return Health.up() or Health.down() with details. Register it as a @Component.",
+          "context_length": 2316
+        },
+        {
+          "question": "What is Spring Boot DevTools and what features does it provide?",
+          "generated_answer": "The purpose of Spring Boot DevTools is to provide a simplified way to create and manage Spring Boot projects, allowing for faster development and configuration of the project.",
+          "reference_answer": "DevTools provides development-time features including automatic restart on code changes, LiveReload support, relaxed property binding, and disabled caching for template engines.",
+          "context_length": 1366
+        },
+        {
+          "question": "How do you handle exceptions globally in Spring Boot REST APIs?",
+          "generated_answer": "The answer is: You need to set the resumeWithoutError property to true in your circuit breaker configuration, then you can catch and handle any other unhandled exceptions which will result in a successful response.",
+          "reference_answer": "Use @ControllerAdvice with @ExceptionHandler methods to handle exceptions globally. You can return ResponseEntity with appropriate HTTP status codes and error details.",
+          "context_length": 2249
+        },
+        {
+          "question": "What is the purpose of @Conditional annotations in Spring?",
+          "generated_answer": "The purpose of `@ConditionalOnProperty` in Spring is to allow configuration to be included or excluded based on the presence of specific properties in the Spring Environment, using the specified property name and value.",
+          "reference_answer": "@Conditional annotations control whether a bean or configuration is applied based on conditions like class presence (@ConditionalOnClass), property values (@ConditionalOnProperty), or missing beans (@ConditionalOnMissingBean).",
+          "context_length": 1877
+        },
+        {
+          "question": "How do you configure logging in Spring Boot?",
+          "generated_answer": "To configure logging in Spring Boot, you need to create a logging.properties or log4j.properties file. In this file, define the logger group and its corresponding level, for example: org.springframework=INFO. You can also use a hierarchical structure, such as org.springframework.web=DEBUG, org.springframework.context=TRACE.",
+          "reference_answer": "Spring Boot uses Logback by default. Configure via logging.level properties, logback-spring.xml for advanced settings, or switch to Log4j2 by excluding spring-boot-starter-logging and adding spring-boot-starter-log4j2.",
+          "context_length": 2058
+        },
+        {
+          "question": "What is Spring Boot's embedded server support?",
+          "generated_answer": "The provided answer is correct. Spring Boot's embedded server support is the starter dependency that enables the creation of an executable WAR file that can be run directly using java -jar on the command line, allowing for standalone execution without relying on a servlet container.",
+          "reference_answer": "Spring Boot embeds servlet containers (Tomcat, Jetty, Undertow) directly in the application JAR, eliminating the need for external server deployment. Configure via server.* properties.",
+          "context_length": 2118
+        },
+        {
+          "question": "How do you write integration tests in Spring Boot?",
+          "generated_answer": "To write integration tests in Spring Boot, you would typically include your test container configuration in your main application class using the @SpringBootTest annotation, then use the with(...) method to attach it to your test launcher, and finally launch your application as you normally would.",
+          "reference_answer": "Use @SpringBootTest to load the full application context. Combine with @AutoConfigureMockMvc for web layer testing, or use TestRestTemplate for full HTTP tests with random port.",
+          "context_length": 1979
+        },
+        {
+          "question": "What is the purpose of @Profile annotation?",
+          "generated_answer": "The `@Profile` annotation is used to define profiles that should be included in a slice, enabling customization and flexibility in application configuration.",
+          "reference_answer": "@Profile associates beans with specific environment profiles (dev, test, prod). Beans are only created when their profile is active, enabled via spring.profiles.active property.",
+          "context_length": 1558
+        },
+        {
+          "question": "How does Spring Boot handle application properties precedence?",
+          "generated_answer": "A: Spring Boot's default properties are used to set default values for certain configuration elements, such as logging and main application settings, which are read before the application context is refreshed. These defaults can be overridden by other property sources, such as configuration files or environment variables.",
+          "reference_answer": "Properties follow a defined precedence order: command-line arguments > OS env variables > application-{profile}.properties > application.properties, with higher precedence overriding lower.",
+          "context_length": 1848
+        },
+        {
+          "question": "What is GraalVM native image support in Spring Boot?",
+          "generated_answer": "To create a GraalVM Native Image, you need to configure the build process in your Spring Boot project to use GraalVM Native Image, then run the native-image tool with the --no-fall-back option to generate a native image.",
+          "reference_answer": "Spring Boot supports AOT compilation to GraalVM native images for faster startup and lower memory. It requires build-time processing and has limitations with reflection and dynamic proxies.",
+          "context_length": 2232
+        },
+        {
+          "question": "How do you create a JPA repository in Spring Data?",
+          "generated_answer": "To create a JPA repository, create an interface with the `@Repository annotation and define methods for CRUD operations using the Spring Data JPA repository method naming conventions.",
+          "reference_answer": "Extend JpaRepository<Entity, ID> interface. Spring Data automatically provides CRUD operations, paging, and sorting. Custom queries can be defined using method naming conventions or @Query annotation.",
+          "context_length": 1124
+        },
+        {
+          "question": "What are derived query methods in Spring Data JPA?",
+          "generated_answer": "A: Derived query methods in Spring Data JPA allow you to register a method in your repository while leaving the implementation completely up to you, giving you maximum control over your query while still utilizing resource management provided by Spring Data JPA.",
+          "reference_answer": "Derived queries are automatically generated from method names. Spring parses keywords like findBy, countBy, and property expressions (e.g., findByNameAndAge) to create JPQL queries.",
+          "context_length": 2182
+        },
+        {
+          "question": "How does @Transactional work in Spring Data JPA?",
+          "generated_answer": "To implement a Spring Data JPA repository, create an interface with the @Repository annotation and define methods for CRUD operations using the Spring Data JPA repository method naming conventions.",
+          "reference_answer": "@Transactional manages database transactions declaratively. It creates a proxy that begins a transaction before method execution and commits on success or rolls back on RuntimeException.",
+          "context_length": 2125
+        },
+        {
+          "question": "What is the N+1 query problem and how to solve it in JPA?",
+          "generated_answer": "The N+1 query problem arises when you need to perform multiple operations on a database table in a single query, and you need to specify the N+1 query to be executed. The N+1 query problem can be solved by using the N+1 query as part of your query.",
+          "reference_answer": "N+1 occurs when loading a collection triggers N additional queries. Solutions include @EntityGraph for fetch joins, JOIN FETCH in JPQL, or batch fetching via hibernate.default_batch_fetch_size.",
+          "context_length": 2497
+        },
+        {
+          "question": "How do you use projections in Spring Data JPA?",
+          "generated_answer": "To use projections in Spring Data JPA, create an interface with the @Repository annotation and define methods for CRUD operations using the Spring Data JPA repository method naming conventions.",
+          "reference_answer": "Projections allow fetching partial entity data. Use interface-based projections (getter methods only), class-based DTOs, or dynamic projections with generics to reduce data transfer.",
+          "context_length": 1407
+        },
+        {
+          "question": "What is the difference between FetchType.LAZY and EAGER?",
+          "generated_answer": "The main difference lies in how relevance scores are calculated, as the former uses vector similarity queries to determine relevance, while the latter relies on traditional scoring functions or indexes.",
+          "reference_answer": "LAZY delays loading related entities until accessed, saving memory but risking LazyInitializationException outside transactions. EAGER loads relations immediately with the parent query.",
+          "context_length": 1581
+        },
+        {
+          "question": "How do you implement pagination in Spring Data JPA?",
+          "generated_answer": "To implement pagination in Spring Data JPA, add the @QueryHints annotation to your repository method and specify an array of JPA @QueryHint annotations along with a boolean flag. Set the flag to true for default hint application.",
+          "reference_answer": "Use Pageable parameter in repository methods. Return Page<T> for count queries or Slice<T> for next-page detection. Create PageRequest with page number, size, and optional Sort.",
+          "context_length": 1585
+        },
+        {
+          "question": "What is Spring Data JPA Auditing?",
+          "generated_answer": "To enable auditing, add the @EnableJpaAuditing annotation to your configuration class and ensure that the auditing namespace element is added to your orm.xml file, while also having spring-aspects.jar on the classpath.",
+          "reference_answer": "Auditing automatically tracks entity creation/modification timestamps and users. Enable with @EnableJpaAuditing and use @CreatedDate, @LastModifiedDate, @CreatedBy annotations.",
+          "context_length": 2533
+        },
+        {
+          "question": "How do you write custom repository implementations?",
+          "generated_answer": "To implement a Spring Data JPA repository, create an interface with the @Repository annotation and define methods for CRUD operations using the Spring Data JPA repository method naming conventions.",
+          "reference_answer": "Create a custom interface, implement it in a class with Impl suffix, and extend both JpaRepository and the custom interface. Spring Data composes the implementations automatically.",
+          "context_length": 1112
+        },
+        {
+          "question": "What is the Specification pattern in Spring Data JPA?",
+          "generated_answer": "A specification defines a set of criteria or conditions for querying an entity, allowing for flexible and reusable queries.",
+          "reference_answer": "Specifications provide type-safe dynamic query building using JPA Criteria API. Extend JpaSpecificationExecutor and compose predicates with Specification.where().and().or() methods.",
+          "context_length": 1844
+        },
+        {
+          "question": "How do you handle optimistic locking in JPA?",
+          "generated_answer": "A: To implement the isNew flag, declare a method using JPA entity callbacks, switch the flag to indicate an existing entity after a repository call to save() or instance creation by the persistence provider, and return the flag in the implementation of Persistable.isNew().",
+          "reference_answer": "Use @Version annotation on an integer or timestamp field. JPA checks the version on update; if another transaction modified it, OptimisticLockException is thrown.",
+          "context_length": 2168
+        },
+        {
+          "question": "What is @Query annotation and when should you use it?",
+          "generated_answer": "@Query annotation in Spring Framework is used to define a query that can be executed using JPQL, allowing developers to decouple their queries from the underlying database implementation.",
+          "reference_answer": "@Query defines custom JPQL or native SQL queries on repository methods. Use it when derived query method names become too complex or when you need specific join/aggregation logic.",
+          "context_length": 1851
+        },
+        {
+          "question": "How does Spring Cloud Gateway route requests?",
+          "generated_answer": "A: A Spring Cloud Gateway route defines a set of rules for forwarding incoming requests to multiple backend services. It allows for centralized configuration and control over API routes.",
+          "reference_answer": "Spring Cloud Gateway uses route definitions with predicates (path, header, method) to match requests and filters to modify them. Routes can be configured in YAML or programmatically via RouteLocator.",
+          "context_length": 1208
+        },
+        {
+          "question": "What are Gateway filters and how do they work?",
+          "generated_answer": "A GatewayFilter factory is an object that defines how to create instances of GatewayFilters and their associated configuration, allowing for customization of routing behavior in a Spring Cloud Gateway application. It enables the creation of reusable filters with specific settings.",
+          "reference_answer": "Filters modify requests/responses in the routing pipeline. Pre-filters run before proxying (add headers, rate limit), post-filters run after (modify response, add headers). Both global and route-specific filters exist.",
+          "context_length": 1863
+        },
+        {
+          "question": "How do you implement rate limiting in Spring Cloud Gateway?",
+          "generated_answer": "To implement rate limiting in Spring Cloud Gateway, you need to create an AsyncProxyManager bean and configure the bucket4j-rate-limiter properties. First, add the necessary dependencies, then define the bucket's capacity, refill period, refill tokens, requested tokens, and refill style. Finally, use a cache like Caffeine to store the proxy manager instance.",
+          "reference_answer": "Use RequestRateLimiter filter with Redis. Configure replenishRate and burstCapacity. Implement KeyResolver to determine rate limit keys (by user, IP, or API key).",
+          "context_length": 2519
+        },
+        {
+          "question": "What is circuit breaker integration in Spring Cloud Gateway?",
+          "generated_answer": "A circuit breaker is used to prevent cascading failures by breaking the connection when a route experiences repeated failures. This allows the application to recover and retry connections after a certain period.",
+          "reference_answer": "Gateway integrates with Resilience4j circuit breaker via SpringCloudCircuitBreakerFilterFactory. Configure fallback URIs, failure thresholds, and timeout settings per route.",
+          "context_length": 2018
+        },
+        {
+          "question": "How do you configure load balancing in Spring Cloud Gateway?",
+          "generated_answer": "To configure load balancing in Spring Cloud Gateway, you need to create a `GatewayConfig` bean that defines the gateway's routing configuration. This is done by defining a `GatewayBuilder` instance and specifying the routes, predicates, and filters. You can then configure the gateway using a YAML configuration file, such as `application.yml` or `gateway.yml`, which contains the gateway's routing configuration.",
+          "reference_answer": "Use lb:// URI scheme in route configuration to enable client-side load balancing. Gateway integrates with service discovery (Eureka, Consul) to resolve service instances.",
+          "context_length": 1883
+        },
+        {
+          "question": "What are route predicates in Spring Cloud Gateway?",
+          "generated_answer": "A: Route predicates in Spring Cloud Gateway define a set of rules for forwarding incoming requests to multiple backend services.",
+          "reference_answer": "Predicates determine if a route matches a request. Built-in predicates include Path, Host, Method, Header, Query, Cookie, After/Before/Between for time-based routing.",
+          "context_length": 1618
+        },
+        {
+          "question": "How do you implement custom filters in Spring Cloud Gateway?",
+          "generated_answer": "To implement custom filters in Spring Cloud Gateway, you need to extend the GatewayFilter class and override its execute method. You should also register your filter as an entry point for GatewayFilterFactories. By doing so, you can apply your custom modifications to incoming requests or outgoing responses.",
+          "reference_answer": "Implement GatewayFilterFactory for route filters or GlobalFilter for all routes. Override apply() method to access ServerWebExchange and modify request/response in the reactive chain.",
+          "context_length": 2005
+        },
+        {
+          "question": "What is the difference between global and route-specific filters?",
+          "generated_answer": "A: Using ForwardRoutingFilter for all incoming requests provides a more comprehensive solution, but may introduce unnecessary overhead and complexity, whereas using it only for forward requests ensures specific handling of forwarded URLs while maintaining simplicity.",
+          "reference_answer": "Global filters apply to all routes automatically (e.g., logging, metrics). Route-specific filters are configured per route definition and only apply to matching requests.",
+          "context_length": 1924
+        },
+        {
+          "question": "How does Spring Cloud Gateway handle CORS?",
+          "generated_answer": "A: Spring Cloud Gateway Server Web MVC provides a gateway to manage incoming requests and route them to target web applications, while also offering features like circuit breakers and fallbacks. It acts as an entry point for incoming HTTP requests, allowing developers to control the flow of traffic to their backend services.",
+          "reference_answer": "Configure CORS via spring.cloud.gateway.globalcors properties or per-route CorsConfiguration. Set allowed origins, methods, headers, and credentials support.",
+          "context_length": 2030
+        },
+        {
+          "question": "What is service discovery integration in Spring Cloud Gateway?",
+          "generated_answer": "Service discovery integration in Spring Cloud Gateway is a mechanism for managing and enforcing service discovery rules.",
+          "reference_answer": "Gateway integrates with service registries (Eureka, Consul) for dynamic routing. Enable with spring.cloud.gateway.discovery.locator.enabled=true to auto-create routes from registered services.",
+          "context_length": 1324
+        },
+        {
+          "question": "How do you secure routes in Spring Cloud Gateway?",
+          "generated_answer": "To secure routes in Spring Cloud Gateway, you need to create an instance of XForwardedRemoteAddressResolver with the desired maxTrustedIndex value. This value should be set according to the number of trusted infrastructure running in front of Spring Cloud Gateway. By doing so, you ensure that only IP addresses from trusted infrastructure are accepted by the resolver.",
+          "reference_answer": "Integrate Spring Security with Gateway using SecurityWebFilterChain. Configure OAuth2 resource server, token relay for downstream services, and path-based authorization rules.",
+          "context_length": 1918
+        },
+        {
+          "question": "Why does LazyInitializationException occur in Spring Data JPA?",
+          "generated_answer": "The main downside of enabling lazy initialization is that it can delay the discovery of problems with the application, as misconfigured beans may not be detected until they are initialized, potentially causing issues later on.",
+          "reference_answer": "LazyInitializationException occurs when accessing a lazily-loaded association outside an active Hibernate session/transaction. Solutions include using @Transactional, fetch joins, or DTO projections.",
+          "context_length": 2076
+        },
+        {
+          "question": "When should you use @Query over derived query methods?",
+          "generated_answer": "Based solely on the context, it is not clear if `@Query` should be used over derived query methods in Spring Framework.",
+          "reference_answer": "Use @Query when method names become unwieldy (multiple conditions), when you need joins, aggregations, subqueries, or native SQL, or when you want explicit control over the generated query.",
+          "context_length": 2049
+        },
+        {
+          "question": "Why might Spring Boot auto-configuration not apply?",
+          "generated_answer": "The answer is that Spring Boot enables auto-configuration by default if it finds an @AutoConfiguration class present in the application. If no matching @AutoConfiguration is found, it will simply skip over it and look for other classes that match the requirements.",
+          "reference_answer": "Auto-configuration may not apply if required classes are not on classpath, if you define your own bean of the same type, if conditions in @ConditionalOn* annotations are not met, or if explicitly excluded.",
+          "context_length": 2916
+        },
+        {
+          "question": "What is the difference between application.properties and application.yml?",
+          "generated_answer": "The purpose of the application.properties file in a Spring Framework application is to provide a default configuration for the application, allowing for flexibility and customization in different environments.",
+          "reference_answer": "Both serve the same purpose for configuration. YAML supports hierarchical structure naturally, lists, and multi-document files. Properties use flat key=value format. They cannot be combined in the same file.",
+          "context_length": 1625
+        },
+        {
+          "question": "How do you implement request/response logging in Gateway?",
+          "generated_answer": "Make a GET request to /actuator/loggers and parse the response to extract logger information.",
+          "reference_answer": "Create a GlobalFilter that logs request details (path, headers) in pre-filter phase and response status in post-filter phase. Use ServerWebExchange to access request and response objects.",
+          "context_length": 1528
+        },
+        {
+          "question": "What is Spring Data JPA's EntityManager and when to use it?",
+          "generated_answer": "Spring Data JPA provides a set of standard APIs for data access, simplifying the implementation of data access objects and reducing boilerplate code. This allows developers to focus on business logic rather than tedious data access tasks.",
+          "reference_answer": "EntityManager is JPA's core interface for persistence operations. Use it directly in custom repository implementations when Spring Data abstractions are insufficient, such as for dynamic criteria queries or bulk operations.",
+          "context_length": 1728
+        },
+        {
+          "question": "How does Spring Boot handle database migration?",
+          "generated_answer": "A: Spring Boot handles database migration by automating the process of updating database schema to match changing business requirements.",
+          "reference_answer": "Spring Boot auto-detects Flyway or Liquibase on classpath and runs migrations on startup. Flyway uses versioned SQL scripts in db/migration folder. Liquibase uses XML/YAML changelogs.",
+          "context_length": 2437
+        },
+        {
+          "question": "What is the retry mechanism in Spring Cloud Gateway?",
+          "generated_answer": "To implement a retry filter in Spring Cloud Gateway, you can use the `@RetryFilter annotation on a Filter bean. You need to specify the number of retries and the delay between retries. Additionally, ensure that the filters following the retry filter are executed correctly by verifying their results after each execution.",
+          "reference_answer": "The Retry filter retries failed requests based on configurable conditions: number of retries, HTTP status codes, HTTP methods, and backoff settings. Configure per-route with RetryGatewayFilterFactory.",
+          "context_length": 2313
+        },
+        {
+          "question": "How do you implement caching in Spring Boot?",
+          "generated_answer": "To implement caching in a Spring Boot application, first you need to add the necessary dependencies in your pom.xml file, then configure a cache provider such as Ehcache or Redis in your application properties, and finally use a cache abstraction layer like @Cacheable or @CacheEvict in your service classes.",
+          "reference_answer": "Enable with @EnableCaching and annotate methods with @Cacheable, @CacheEvict, @CachePut. Spring Boot auto-configures cache providers (Redis, Caffeine, EhCache) based on classpath.",
+          "context_length": 1806
+        },
+        {
+          "question": "What is the difference between Spring Cloud Gateway and Zuul?",
+          "generated_answer": "A: Spring Cloud Gateway route defines a set of rules for forwarding incoming requests to multiple backend services. It allows for centralized configuration and control over API routes.",
+          "reference_answer": "Spring Cloud Gateway is built on reactive stack (WebFlux, Netty) supporting non-blocking I/O. Zuul 1.x uses blocking servlet model. Gateway offers better performance for high-concurrency scenarios and is the recommended choice.",
+          "context_length": 1765
+        }
+      ]
+    },
+    "e6_filtered_qa_llama": {
+      "collection": "e6_filtered_qa_llama",
+      "metrics": {
+        "bert_score": {
+          "precision": 0.8611,
+          "recall": 0.8593,
+          "f1": 0.8601,
+          "n_scored": 50
+        },
+        "answer_rate": 1.0,
+        "avg_answer_length": 38.9
+      },
+      "num_queries": 50,
+      "results": [
+        {
+          "question": "What is the purpose of @SpringBootApplication annotation?",
+          "generated_answer": "A: @SpringBootApplication annotates a class that handles REST requests, providing JSON responses by default if Jackson is on the classpath.",
+          "reference_answer": "@SpringBootApplication is a convenience annotation that combines @Configuration, @EnableAutoConfiguration, and @ComponentScan. It enables auto-configuration and component scanning from the package where it is declared.",
+          "context_length": 2332
+        },
+        {
+          "question": "How do you configure a custom DataSource in Spring Boot?",
+          "generated_answer": "To configure a custom DataSource in Spring Boot, you need to include the spring-data-rest-starter and add the required properties to your application.properties or application.yml file, such as spring.data.rest.base-path and spring.data.rest.index-path. You can also customize the configuration by using the properties in the spring.data.rest namespace. Make sure to exclude other data rest starters if already included.",
+          "reference_answer": "You can configure a custom DataSource by defining spring.datasource properties in application.properties or by creating a @Bean method that returns a DataSource instance with custom connection pool settings.",
+          "context_length": 2682
+        },
+        {
+          "question": "What is Spring Boot Actuator and what endpoints does it provide?",
+          "generated_answer": "The purpose of the Actuator is to monitor and manage an application's health, performance, and other metrics. It exposes endpoints that allow developers to inspect and configure their application's behavior.",
+          "reference_answer": "Spring Boot Actuator provides production-ready features like health checks, metrics, and monitoring. It exposes endpoints such as /health, /info, /metrics, /env, and /beans.",
+          "context_length": 1909
+        },
+        {
+          "question": "How does Spring Boot auto-configuration work?",
+          "generated_answer": "Auto-configuration allows a Spring Boot application to automatically configure itself based on the libraries it includes, without requiring explicit configuration files or XML settings.",
+          "reference_answer": "Auto-configuration automatically configures Spring beans based on classpath dependencies and existing bean definitions. It uses @Conditional annotations to apply configuration only when specific conditions are met.",
+          "context_length": 1329
+        },
+        {
+          "question": "What is the difference between @Component and @Service annotations?",
+          "generated_answer": "The answer is: @Component and @Service annotations are used to define the interfaces of components and services, respectively. They are used to define the interfaces of components and services, respectively.",
+          "reference_answer": "@Component is a generic stereotype for any Spring-managed component. @Service is a specialization indicating business logic layer, providing clearer semantics but functionally equivalent.",
+          "context_length": 2679
+        },
+        {
+          "question": "How do you externalize configuration in Spring Boot?",
+          "generated_answer": "To externalize configuration in Spring Boot, you need to annotate your configuration class with @Configuration and @AutoConfigureAfter, and then specify the beans you want to configure in your constructor or using the @Bean method.",
+          "reference_answer": "Spring Boot supports externalized configuration through application.properties/yaml files, environment variables, command-line arguments, and @ConfigurationProperties binding to structured objects.",
+          "context_length": 2276
+        },
+        {
+          "question": "What is the purpose of spring-boot-starter dependencies?",
+          "generated_answer": "The purpose of using spring-boot-starter dependencies for MongoDB is to simplify the process of connecting to and interacting with a MongoDB database.",
+          "reference_answer": "Starters are dependency descriptors that aggregate common dependencies for specific functionality. For example, spring-boot-starter-web includes Spring MVC, embedded Tomcat, and JSON support.",
+          "context_length": 1629
+        },
+        {
+          "question": "How do you create a custom health indicator in Spring Boot?",
+          "generated_answer": "To create a custom health indicator in Spring Boot, you can define a custom HealthIndicator class that checks your application's internal state, such as database connectivity or cache validity, and returns a healthy status if the checks pass. Use the @ConditionalOnHealth annotation to make this indicator only available when the application context has been refreshed, ensuring it reflects the current application state. This approach allows you to define a liveness check that doesn't rely on external health checks.",
+          "reference_answer": "Implement the HealthIndicator interface and override the health() method. Return Health.up() or Health.down() with details. Register it as a @Component.",
+          "context_length": 2317
+        },
+        {
+          "question": "What is Spring Boot DevTools and what features does it provide?",
+          "generated_answer": "The purpose of using Spring Boot DevTools is to provide additional development-time features such as fast application restarts and LiveReload, allowing developers to quickly test changes without having to manually rebuild their applications.",
+          "reference_answer": "DevTools provides development-time features including automatic restart on code changes, LiveReload support, relaxed property binding, and disabled caching for template engines.",
+          "context_length": 1460
+        },
+        {
+          "question": "How do you handle exceptions globally in Spring Boot REST APIs?",
+          "generated_answer": "To handle exceptions globally in Spring Boot REST APIs, you need to configure the circuit breaker to resume without propagating errors by setting resumeWithoutError to true, and then handle timeout exceptions and circuit open exceptions accordingly. When resumeWithoutError is true, unhandled exceptions will result in a successful response. This approach allows you to continue processing non-critical services even if the circuit breaker fails.",
+          "reference_answer": "Use @ControllerAdvice with @ExceptionHandler methods to handle exceptions globally. You can return ResponseEntity with appropriate HTTP status codes and error details.",
+          "context_length": 2391
+        },
+        {
+          "question": "What is the purpose of @Conditional annotations in Spring?",
+          "generated_answer": "The purpose of @Conditional annotations in Spring is to provide a more flexible and controlled way to define conditional logic within a Spring framework component. They allow you to define conditional logic based on the presence or absence of a specific field or parameter, offering a more user-friendly and maintainable approach to conditional logic.",
+          "reference_answer": "@Conditional annotations control whether a bean or configuration is applied based on conditions like class presence (@ConditionalOnClass), property values (@ConditionalOnProperty), or missing beans (@ConditionalOnMissingBean).",
+          "context_length": 1695
+        },
+        {
+          "question": "How do you configure logging in Spring Boot?",
+          "generated_answer": "The answer is:",
+          "reference_answer": "Spring Boot uses Logback by default. Configure via logging.level properties, logback-spring.xml for advanced settings, or switch to Log4j2 by excluding spring-boot-starter-logging and adding spring-boot-starter-log4j2.",
+          "context_length": 2195
+        },
+        {
+          "question": "What is Spring Boot's embedded server support?",
+          "generated_answer": "The purpose of a ServerEndpointExporter bean is to register annotated beans with a WebSocket container, ensuring they are properly mapped and managed by the container.",
+          "reference_answer": "Spring Boot embeds servlet containers (Tomcat, Jetty, Undertow) directly in the application JAR, eliminating the need for external server deployment. Configure via server.* properties.",
+          "context_length": 1381
+        },
+        {
+          "question": "How do you write integration tests in Spring Boot?",
+          "generated_answer": "To write integration tests in Spring Boot, create an ApplicationContext bean and inject your test objects into it. You can use the `@Autowired annotation on your test objects or specify a constructor argument to do so. Then, you can verify that your application behaves as expected by calling methods on the beans.",
+          "reference_answer": "Use @SpringBootTest to load the full application context. Combine with @AutoConfigureMockMvc for web layer testing, or use TestRestTemplate for full HTTP tests with random port.",
+          "context_length": 2372
+        },
+        {
+          "question": "What is the purpose of @Profile annotation?",
+          "generated_answer": "The purpose of @Profile annotation is to allow for further customization of the path predicate, enabling the capture of additional path elements and making the endpoint operation more flexible.",
+          "reference_answer": "@Profile associates beans with specific environment profiles (dev, test, prod). Beans are only created when their profile is active, enabled via spring.profiles.active property.",
+          "context_length": 1351
+        },
+        {
+          "question": "How does Spring Boot handle application properties precedence?",
+          "generated_answer": "A: Spring Boot handles application properties precedence by using the `precedence` property annotation.",
+          "reference_answer": "Properties follow a defined precedence order: command-line arguments > OS env variables > application-{profile}.properties > application.properties, with higher precedence overriding lower.",
+          "context_length": 2318
+        },
+        {
+          "question": "What is GraalVM native image support in Spring Boot?",
+          "generated_answer": "To generate native images for Spring Boot applications using GraalVM native images, follow these steps: 1) Check the Spring Boot with GraalVM page on the Spring Boot wiki for guidance. 2) Contribute issues to the spring-aot-smoke-tests project if you need help confirming common application types are working as expected.",
+          "reference_answer": "Spring Boot supports AOT compilation to GraalVM native images for faster startup and lower memory. It requires build-time processing and has limitations with reflection and dynamic proxies.",
+          "context_length": 2769
+        },
+        {
+          "question": "How do you create a JPA repository in Spring Data?",
+          "generated_answer": "A: To implement a custom Spring Data Repository, create an interface annotated with @Repository and extend the Spring Data JPA repository interfaces (e.g., JpaRepository). Define query methods using Spring Data's query annotation (@Query) or method parameters. Finally, make sure to add the necessary dependencies to your project's pom.xml file.",
+          "reference_answer": "Extend JpaRepository<Entity, ID> interface. Spring Data automatically provides CRUD operations, paging, and sorting. Custom queries can be defined using method naming conventions or @Query annotation.",
+          "context_length": 2641
+        },
+        {
+          "question": "What are derived query methods in Spring Data JPA?",
+          "generated_answer": "Derived query methods in Spring Data JPA are shortcuts for running a query and then calling CrudRepository.delete(Iterable<User> users) on the result, allowing lifecycle callbacks to be invoked while also synchronizing behavior with other delete methods.",
+          "reference_answer": "Derived queries are automatically generated from method names. Spring parses keywords like findBy, countBy, and property expressions (e.g., findByNameAndAge) to create JPQL queries.",
+          "context_length": 2239
+        },
+        {
+          "question": "How does @Transactional work in Spring Data JPA?",
+          "generated_answer": "To enable transactional behavior, declare the `@Transactional annotation on the repository interface, typically with the readOnly flag set to true for read-only queries. Additionally, you can specify a transaction configuration (e.g., isolation level) if needed. By doing so, you ensure consistency and desired transaction participation in your application.",
+          "reference_answer": "@Transactional manages database transactions declaratively. It creates a proxy that begins a transaction before method execution and commits on success or rolls back on RuntimeException.",
+          "context_length": 2180
+        },
+        {
+          "question": "What is the N+1 query problem and how to solve it in JPA?",
+          "generated_answer": "Q: What is the N+1 query problem and how to solve it in JPA?\nA: The N+1 query problem is the difficulty in writing a query that can be executed multiple times in the same query. This is due to the complexity of the queries that need to be executed multiple times.",
+          "reference_answer": "N+1 occurs when loading a collection triggers N additional queries. Solutions include @EntityGraph for fetch joins, JOIN FETCH in JPQL, or batch fetching via hibernate.default_batch_fetch_size.",
+          "context_length": 2436
+        },
+        {
+          "question": "How do you use projections in Spring Data JPA?",
+          "generated_answer": "To use projections in Spring Data JPA, start by defining your DTO class with fields corresponding to the properties you want to project, then use JPQL's SELECT new keyword followed by the FQDN of your DTO type. For example, SELECT new com.example.NamesOnly(u.firstname, u.lastname) from User u. You can also define this query as a named query in @Query annotations.",
+          "reference_answer": "Projections allow fetching partial entity data. Use interface-based projections (getter methods only), class-based DTOs, or dynamic projections with generics to reduce data transfer.",
+          "context_length": 2304
+        },
+        {
+          "question": "What is the difference between FetchType.LAZY and EAGER?",
+          "generated_answer": "FetchType.LAZY is used to fetch data from the pool, whereas EAGER is used to fetch data from the database.",
+          "reference_answer": "LAZY delays loading related entities until accessed, saving memory but risking LazyInitializationException outside transactions. EAGER loads relations immediately with the parent query.",
+          "context_length": 1614
+        },
+        {
+          "question": "How do you implement pagination in Spring Data JPA?",
+          "generated_answer": "You can use the ¸byMethod() method of JpaSpecificationExecutor, passing a Specification instance with sortBy and pageable parameters. Then, invoke terminal methods like first(), firstValue(), or all() to retrieve results, or use the stream() method to process results lazily.",
+          "reference_answer": "Use Pageable parameter in repository methods. Return Page<T> for count queries or Slice<T> for next-page detection. Create PageRequest with page number, size, and optional Sort.",
+          "context_length": 2334
+        },
+        {
+          "question": "What is Spring Data JPA Auditing?",
+          "generated_answer": "To enable auditing, add the @EnableJpaAuditing annotation to a configuration class and ensure that spring-aspects.jar is on the classpath, also modify the orm.xml file accordingly and register an AuditorAware bean if needed.",
+          "reference_answer": "Auditing automatically tracks entity creation/modification timestamps and users. Enable with @EnableJpaAuditing and use @CreatedDate, @LastModifiedDate, @CreatedBy annotations.",
+          "context_length": 2324
+        },
+        {
+          "question": "How do you write custom repository implementations?",
+          "generated_answer": "To write custom repository implementations, you need to annotate your Java class with `@Repository`, and then define methods that correspond to the JPA queries or database operations you want to perform. For example, if you have a Java entity called User, you can create a Repository interface like UserRepo.java with methods like findUserByUserName(). Spring Data will automatically generate the SQL queries for these methods. You can also use @Query annotation to specify custom SQL queries.",
+          "reference_answer": "Create a custom interface, implement it in a class with Impl suffix, and extend both JpaRepository and the custom interface. Spring Data composes the implementations automatically.",
+          "context_length": 2595
+        },
+        {
+          "question": "What is the Specification pattern in Spring Data JPA?",
+          "generated_answer": "The Specification pattern in Spring Data JPA is used to define the interface that extends or implements Repository and define the methods for your entities.",
+          "reference_answer": "Specifications provide type-safe dynamic query building using JPA Criteria API. Extend JpaSpecificationExecutor and compose predicates with Specification.where().and().or() methods.",
+          "context_length": 1934
+        },
+        {
+          "question": "How do you handle optimistic locking in JPA?",
+          "generated_answer": "Answer: The @Lock annotation specifies the lock mode to be used for the query, allowing for controlled concurrency and thread safety in Spring Framework applications.",
+          "reference_answer": "Use @Version annotation on an integer or timestamp field. JPA checks the version on update; if another transaction modified it, OptimisticLockException is thrown.",
+          "context_length": 2193
+        },
+        {
+          "question": "What is @Query annotation and when should you use it?",
+          "generated_answer": "The @Query annotation allows you to specify complex queries in a more readable and maintainable way, enabling you to define custom database queries outside of method names.",
+          "reference_answer": "@Query defines custom JPQL or native SQL queries on repository methods. Use it when derived query method names become too complex or when you need specific join/aggregation logic.",
+          "context_length": 1342
+        },
+        {
+          "question": "How does Spring Cloud Gateway route requests?",
+          "generated_answer": "A GatewayFilter allows you to modify requests and responses before or after sending a downstream request, enabling additional processing and filtering of incoming and outgoing traffic.",
+          "reference_answer": "Spring Cloud Gateway uses route definitions with predicates (path, header, method) to match requests and filters to modify them. Routes can be configured in YAML or programmatically via RouteLocator.",
+          "context_length": 1431
+        },
+        {
+          "question": "What are Gateway filters and how do they work?",
+          "generated_answer": "A GatewayFilter allows you to modify requests and responses before or after sending a downstream request, enabling additional processing and filtering of incoming and outgoing traffic.",
+          "reference_answer": "Filters modify requests/responses in the routing pipeline. Pre-filters run before proxying (add headers, rate limit), post-filters run after (modify response, add headers). Both global and route-specific filters exist.",
+          "context_length": 1393
+        },
+        {
+          "question": "How do you implement rate limiting in Spring Cloud Gateway?",
+          "generated_answer": "To implement rate limiting in Spring Cloud Gateway, set the spring.cloud.gateway.server.webflux.filter.request-rate-limiter.enabled property to true and configure the default rate limiter using the spring.cloud.gateway.server.webflux.filter.request-rate-limiter.default-rate-limiter property.",
+          "reference_answer": "Use RequestRateLimiter filter with Redis. Configure replenishRate and burstCapacity. Implement KeyResolver to determine rate limit keys (by user, IP, or API key).",
+          "context_length": 1525
+        },
+        {
+          "question": "What is circuit breaker integration in Spring Cloud Gateway?",
+          "generated_answer": "A: In a Spring Cloud Gateway filter, exceptions are added to the ServerRequest and can be used for fallback handling within the gateway application. In contrast, external controllers/handlers require additional header processing for exception details, which may incur performance overhead.",
+          "reference_answer": "Gateway integrates with Resilience4j circuit breaker via SpringCloudCircuitBreakerFilterFactory. Configure fallback URIs, failure thresholds, and timeout settings per route.",
+          "context_length": 2058
+        },
+        {
+          "question": "How do you configure load balancing in Spring Cloud Gateway?",
+          "generated_answer": "Setting spring.cloud.gateway.discovery.locator.enabled=true enables the use of a service registry for load-balanced routing, allowing the gateway to discover and route traffic to services dynamically.",
+          "reference_answer": "Use lb:// URI scheme in route configuration to enable client-side load balancing. Gateway integrates with service discovery (Eureka, Consul) to resolve service instances.",
+          "context_length": 1460
+        },
+        {
+          "question": "What are route predicates in Spring Cloud Gateway?",
+          "generated_answer": "To implement a custom request predicate, create a class that extends GatewayRequestPredicates and override its evaluate method. This method should take the HttpRequest and return a boolean value indicating whether the request matches the predicate's conditions. You can then add your custom predicate to the GatewayRequestPredicates enum values.",
+          "reference_answer": "Predicates determine if a route matches a request. Built-in predicates include Path, Host, Method, Header, Query, Cookie, After/Before/Between for time-based routing.",
+          "context_length": 2000
+        },
+        {
+          "question": "How do you implement custom filters in Spring Cloud Gateway?",
+          "generated_answer": "To implement custom filters in a Spring Cloud Gateway handler mapping, first define the filter chain using the  2Ffilter\" element. Then, specify the \"pre\"Ðfilter\" elements to run before the proxy request is sent, followed by \"post\" filter elements to run after the proxy request is made.",
+          "reference_answer": "Implement GatewayFilterFactory for route filters or GlobalFilter for all routes. Override apply() method to access ServerWebExchange and modify request/response in the reactive chain.",
+          "context_length": 2443
+        },
+        {
+          "question": "What is the difference between global and route-specific filters?",
+          "generated_answer": "The difference between global and route-specific filters is that global filters cache responses across all routes, reducing the overhead of configuring caching on a per-route basis.",
+          "reference_answer": "Global filters apply to all routes automatically (e.g., logging, metrics). Route-specific filters are configured per route definition and only apply to matching requests.",
+          "context_length": 1957
+        },
+        {
+          "question": "How does Spring Cloud Gateway handle CORS?",
+          "generated_answer": "CORS configuration issues can occur due to differences in CORS settings between backend servers or clients, leading to issues like 'No 'Access-Control-Allow-Origin' header is present on the requested resource'. Solution: Ensure consistent CORS settings across all involved servers and clients, and consider using a global CORS configuration bean as shown in the Spring MVC documentation.",
+          "reference_answer": "Configure CORS via spring.cloud.gateway.globalcors properties or per-route CorsConfiguration. Set allowed origins, methods, headers, and credentials support.",
+          "context_length": 1781
+        },
+        {
+          "question": "What is service discovery integration in Spring Cloud Gateway?",
+          "generated_answer": "Service discovery integration in Spring Cloud Gateway is used for load-balanced routing, allowing the gateway to discover and route traffic to services dynamically.",
+          "reference_answer": "Gateway integrates with service registries (Eureka, Consul) for dynamic routing. Enable with spring.cloud.gateway.discovery.locator.enabled=true to auto-create routes from registered services.",
+          "context_length": 1536
+        },
+        {
+          "question": "How do you secure routes in Spring Cloud Gateway?",
+          "generated_answer": "To secure routes in Spring Cloud Gateway, you need to set the spring.cloud.gateway.server.webflux.httpclient.ssl.use-insecure-trust-manager property to true. This will install the netty InsecureTrustManagerFactory, which is not suitable for production environments. Set this property to true and ensure that your certificates are properly configured.",
+          "reference_answer": "Integrate Spring Security with Gateway using SecurityWebFilterChain. Configure OAuth2 resource server, token relay for downstream services, and path-based authorization rules.",
+          "context_length": 1886
+        },
+        {
+          "question": "Why does LazyInitializationException occur in Spring Data JPA?",
+          "generated_answer": "A: Using LAZY for JPA bootstrap in local development can lead to errors if you access parts of the application that rely on properly initialized repositories. This is because LAZY does not guarantee that all repositories are validated before the application signals it's up. Switching to DEFERRED or synchronous JPA bootstrap would resolve this issue.",
+          "reference_answer": "LazyInitializationException occurs when accessing a lazily-loaded association outside an active Hibernate session/transaction. Solutions include using @Transactional, fetch joins, or DTO projections.",
+          "context_length": 1907
+        },
+        {
+          "question": "When should you use @Query over derived query methods?",
+          "generated_answer": "A: When you need to define reusable and maintainable queries that can be used in place of method name parsing, allowing for more control over the query syntax and better readability.",
+          "reference_answer": "Use @Query when method names become unwieldy (multiple conditions), when you need joins, aggregations, subqueries, or native SQL, or when you want explicit control over the generated query.",
+          "context_length": 1486
+        },
+        {
+          "question": "Why might Spring Boot auto-configuration not apply?",
+          "generated_answer": "The answer is that Spring Boot auto-configuration relies on detecting jar dependencies to guess how to configure Spring. Without any dependencies, Spring Boot cannot determine which configuration to apply, resulting in an error. To resolve this issue, add a dependency to the pom.xml file that matches your application's requirements, such as @SpringBootConfiguration or other Spring-related dependencies.",
+          "reference_answer": "Auto-configuration may not apply if required classes are not on classpath, if you define your own bean of the same type, if conditions in @ConditionalOn* annotations are not met, or if explicitly excluded.",
+          "context_length": 2019
+        },
+        {
+          "question": "What is the difference between application.properties and application.yml?",
+          "generated_answer": "Application.properties and application.yml are two ways to specify properties in a Spring Framework application. The main difference lies in the format and flexibility offered by each, with application.yml providing a more structured approach suitable for large-scale applications and application.properties supporting a simpler properties file that can be easily overridden via command line switches or other means.",
+          "reference_answer": "Both serve the same purpose for configuration. YAML supports hierarchical structure naturally, lists, and multi-document files. Properties use flat key=value format. They cannot be combined in the same file.",
+          "context_length": 2654
+        },
+        {
+          "question": "How do you implement request/response logging in Gateway?",
+          "generated_answer": "A GatewayFilter allows you to modify requests and responses before or after sending a downstream request, enabling additional processing and filtering of incoming and outgoing traffic.",
+          "reference_answer": "Create a GlobalFilter that logs request details (path, headers) in pre-filter phase and response status in post-filter phase. Use ServerWebExchange to access request and response objects.",
+          "context_length": 1501
+        },
+        {
+          "question": "What is Spring Data JPA's EntityManager and when to use it?",
+          "generated_answer": "Spring Data JPA's EntityManager is the persistent data storage mechanism that allows you to access data from your database using the same database connection as your application. It provides a higher-level abstraction for data access, reducing boilerplate code and making it easier to manage data relationships in your application. It is particularly useful for complex queries and data transformations.",
+          "reference_answer": "EntityManager is JPA's core interface for persistence operations. Use it directly in custom repository implementations when Spring Data abstractions are insufficient, such as for dynamic criteria queries or bulk operations.",
+          "context_length": 2001
+        },
+        {
+          "question": "How does Spring Boot handle database migration?",
+          "generated_answer": "To initialize Liquibase for database migrations, add the spring-boot-starter-liquibase starter to your classpath and set the required properties, such as spring.liquibase.enabled, spring.liquibase.change-log, and spring.liquibase.url or spring.liquibase.user. This will configure Liquibase to run database migrations during application startup and before test runs, using a specified data source.",
+          "reference_answer": "Spring Boot auto-detects Flyway or Liquibase on classpath and runs migrations on startup. Flyway uses versioned SQL scripts in db/migration folder. Liquibase uses XML/YAML changelogs.",
+          "context_length": 2018
+        },
+        {
+          "question": "What is the retry mechanism in Spring Cloud Gateway?",
+          "generated_answer": "The retry mechanism in Spring Cloud Gateway is a mechanism that allows methods to automatically retry failed requests under certain conditions, such as network failures or timeouts.",
+          "reference_answer": "The Retry filter retries failed requests based on configurable conditions: number of retries, HTTP status codes, HTTP methods, and backoff settings. Configure per-route with RetryGatewayFilterFactory.",
+          "context_length": 1650
+        },
+        {
+          "question": "How do you implement caching in Spring Boot?",
+          "generated_answer": "To implement caching in a Spring Boot application, you can use the @Cacheable annotation on your service methods or Spring's @EnableCaching feature for a more programmatic approach. This will allow you to cache frequently accessed data and reduce database queries. Additionally, you can also configure caching using properties files or a configuration class.",
+          "reference_answer": "Enable with @EnableCaching and annotate methods with @Cacheable, @CacheEvict, @CachePut. Spring Boot auto-configures cache providers (Redis, Caffeine, EhCache) based on classpath.",
+          "context_length": 2059
+        },
+        {
+          "question": "What is the difference between Spring Cloud Gateway and Zuul?",
+          "generated_answer": "The difference between Spring Cloud Gateway and Zuul is that Spring Cloud Gateway is a standalone API gateway that can be embedded in a Spring Boot application. Zuul is a WebFlux or Web MVC proxy, while Spring Cloud Gateway is a server-side web MVC component that handles incoming HTTP requests and routes them to appropriate handlers or services.",
+          "reference_answer": "Spring Cloud Gateway is built on reactive stack (WebFlux, Netty) supporting non-blocking I/O. Zuul 1.x uses blocking servlet model. Gateway offers better performance for high-concurrency scenarios and is the recommended choice.",
+          "context_length": 2575
+        }
+      ]
+    }
+  }
+}

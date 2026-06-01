@@ -1,0 +1,248 @@
+[
+  {
+    "question": "my spring boot app keeps crashing on startup with datasource error, what could be wrong?",
+    "source_project": "spring-boot",
+    "reference_answer": "The most common cause is missing or incorrect database configuration. Check that spring.datasource.url, username, and password are correctly set in application.properties. Also verify the database driver is on the classpath and the database server is running.",
+    "difficulty": "diagnostic-natural"
+  },
+  {
+    "question": "i want my API to return different errors for different exceptions, not just 500 for everything",
+    "source_project": "spring-boot",
+    "reference_answer": "Use @ControllerAdvice with @ExceptionHandler methods. Each handler can catch a specific exception type and return a ResponseEntity with the appropriate HTTP status code and custom error body.",
+    "difficulty": "procedural-natural"
+  },
+  {
+    "question": "is there a way to automatically restart my app when I change code without manually stopping and starting?",
+    "source_project": "spring-boot",
+    "reference_answer": "Yes, add spring-boot-devtools dependency. It provides automatic restart when classpath files change, LiveReload support, and other development conveniences.",
+    "difficulty": "conceptual-natural"
+  },
+  {
+    "question": "how do I know if my application is healthy and ready to receive traffic in kubernetes?",
+    "source_project": "spring-boot",
+    "reference_answer": "Spring Boot Actuator provides /health endpoint with liveness and readiness probes. Configure management.endpoint.health.probes.enabled=true for Kubernetes-specific health groups.",
+    "difficulty": "procedural-natural"
+  },
+  {
+    "question": "I have a REST endpoint that's slow because it queries the database every time, how can I cache results?",
+    "source_project": "spring-boot",
+    "reference_answer": "Enable caching with @EnableCaching and annotate the slow method with @Cacheable. Spring Boot auto-configures cache providers like Caffeine or Redis based on classpath dependencies.",
+    "difficulty": "procedural-natural"
+  },
+  {
+    "question": "what happens when two beans of the same type exist and spring doesn't know which one to inject?",
+    "source_project": "spring-boot",
+    "reference_answer": "Spring throws NoUniqueBeanDefinitionException. Resolve by using @Primary on the preferred bean, @Qualifier to specify which one to inject, or by name-matching the parameter to the bean name.",
+    "difficulty": "diagnostic-natural"
+  },
+  {
+    "question": "my colleague says I should use yml instead of properties file, does it actually matter?",
+    "source_project": "spring-boot",
+    "reference_answer": "Functionally they are equivalent. YAML supports hierarchical structure naturally and multi-document files which can be cleaner for complex configs. Properties uses flat key=value format. Choose based on team preference.",
+    "difficulty": "comparative-natural"
+  },
+  {
+    "question": "how do I make my app work with different database in development vs production?",
+    "source_project": "spring-boot",
+    "reference_answer": "Use Spring profiles. Create application-dev.properties with H2/embedded DB config and application-prod.properties with production DB config. Activate with spring.profiles.active=dev or prod.",
+    "difficulty": "procedural-natural"
+  },
+  {
+    "question": "can I build my spring boot app as a native binary for faster startup?",
+    "source_project": "spring-boot",
+    "reference_answer": "Yes, Spring Boot supports GraalVM native image compilation. Add the native build tools plugin and run the native build. Note that reflection, dynamic proxies, and some libraries require additional configuration hints.",
+    "difficulty": "conceptual-natural"
+  },
+  {
+    "question": "I need to run some code exactly once when the application starts, what's the best way?",
+    "source_project": "spring-boot",
+    "reference_answer": "Implement CommandLineRunner or ApplicationRunner interface as a @Component. The run method executes after the application context is fully loaded. For ordered execution, use @Order annotation.",
+    "difficulty": "procedural-natural"
+  },
+  {
+    "question": "my JPA entity has a list of child objects and loading the parent makes hundreds of extra queries",
+    "source_project": "spring-data-jpa",
+    "reference_answer": "This is the N+1 problem. The child collection is lazily loaded, triggering one query per parent. Fix with JOIN FETCH in @Query, @EntityGraph for eager loading specific associations, or set hibernate.default_batch_fetch_size.",
+    "difficulty": "diagnostic-natural"
+  },
+  {
+    "question": "is there a way to get only specific columns from a table without loading the entire entity?",
+    "source_project": "spring-data-jpa",
+    "reference_answer": "Use projections. Define an interface with only the getter methods you need and use it as the return type in your repository method. Spring Data will select only those columns.",
+    "difficulty": "procedural-natural"
+  },
+  {
+    "question": "I want to search users by name, email, or both optionally at runtime, how?",
+    "source_project": "spring-data-jpa",
+    "reference_answer": "Use Specifications (JPA Criteria API wrapper). Extend JpaSpecificationExecutor, build predicates dynamically based on which parameters are provided, and compose with and()/or().",
+    "difficulty": "procedural-natural"
+  },
+  {
+    "question": "two users edited the same record and one overwrote the other's changes, how to prevent this?",
+    "source_project": "spring-data-jpa",
+    "reference_answer": "Implement optimistic locking with @Version annotation on an integer or timestamp field. JPA will check the version on update and throw OptimisticLockException if another transaction modified the record.",
+    "difficulty": "diagnostic-natural"
+  },
+  {
+    "question": "I keep getting LazyInitializationException after my service method returns, why?",
+    "source_project": "spring-data-jpa",
+    "reference_answer": "The Hibernate session closes when @Transactional method ends. Accessing a lazy-loaded collection outside the transaction causes this. Solutions: use fetch join, @EntityGraph, DTO projection, or extend transaction boundary.",
+    "difficulty": "diagnostic-natural"
+  },
+  {
+    "question": "can spring data jpa automatically track who created or modified a record and when?",
+    "source_project": "spring-data-jpa",
+    "reference_answer": "Yes, enable JPA Auditing with @EnableJpaAuditing. Annotate entity fields with @CreatedDate, @LastModifiedDate, @CreatedBy, @LastModifiedBy. Implement AuditorAware for user tracking.",
+    "difficulty": "conceptual-natural"
+  },
+  {
+    "question": "what's the difference between findBy and getBy in repository method names?",
+    "source_project": "spring-data-jpa",
+    "reference_answer": "They are functionally identical. Spring Data treats find...By, get...By, query...By, read...By, and search...By as equivalent prefixes for derived queries. Choose for readability.",
+    "difficulty": "comparative-natural"
+  },
+  {
+    "question": "my repository has too many findBy methods with long names, is there a cleaner way?",
+    "source_project": "spring-data-jpa",
+    "reference_answer": "Use @Query annotation with JPQL or native SQL for complex queries. Alternatively, use Specifications for dynamic queries, or create a custom repository implementation for complex logic.",
+    "difficulty": "procedural-natural"
+  },
+  {
+    "question": "I need to do a bulk delete of thousands of records, deleteAll is too slow",
+    "source_project": "spring-data-jpa",
+    "reference_answer": "deleteAll loads entities first then deletes one by one. Use @Modifying @Query with a JPQL DELETE statement for bulk operations, or use EntityManager directly with a criteria delete for better performance.",
+    "difficulty": "procedural-natural"
+  },
+  {
+    "question": "how do I paginate results and return total count in my REST API?",
+    "source_project": "spring-data-jpa",
+    "reference_answer": "Add Pageable parameter to your repository method, return Page<T>. Pass PageRequest.of(page, size, sort) from controller. Page contains content, totalElements, totalPages for your API response.",
+    "difficulty": "procedural-natural"
+  },
+  {
+    "question": "I want to route requests to different microservices based on the URL path",
+    "source_project": "spring-cloud-gateway",
+    "reference_answer": "Define routes in Spring Cloud Gateway with Path predicates. Each route maps a path pattern to a target URI. Configure in application.yml under spring.cloud.gateway.routes with id, uri, and predicates.",
+    "difficulty": "procedural-natural"
+  },
+  {
+    "question": "some users are hitting my API too many times, how do I limit requests per second?",
+    "source_project": "spring-cloud-gateway",
+    "reference_answer": "Use the RequestRateLimiter filter with Redis backend. Configure replenishRate and burstCapacity per route. Implement KeyResolver to identify users by IP, API key, or authenticated user.",
+    "difficulty": "procedural-natural"
+  },
+  {
+    "question": "if one of my backend services is down, I don't want gateway to keep sending requests to it",
+    "source_project": "spring-cloud-gateway",
+    "reference_answer": "Integrate circuit breaker (Resilience4j) with Gateway. Configure CircuitBreaker filter per route with fallback URI. When failures exceed threshold, circuit opens and requests go to fallback instead.",
+    "difficulty": "procedural-natural"
+  },
+  {
+    "question": "I need to add an authentication token to every request going through the gateway to backends",
+    "source_project": "spring-cloud-gateway",
+    "reference_answer": "Create a custom GlobalFilter or use AddRequestHeader filter. For OAuth2 token relay, configure spring-cloud-starter-oauth2-client with TokenRelay filter to forward the user's access token downstream.",
+    "difficulty": "procedural-natural"
+  },
+  {
+    "question": "my frontend gets CORS errors when calling APIs through the gateway",
+    "source_project": "spring-cloud-gateway",
+    "reference_answer": "Configure CORS in gateway via spring.cloud.gateway.globalcors.cors-configurations. Set allowed-origins, allowed-methods, allowed-headers. Or use per-route CORS configuration for fine-grained control.",
+    "difficulty": "diagnostic-natural"
+  },
+  {
+    "question": "can the gateway automatically discover which services are running instead of hardcoding URLs?",
+    "source_project": "spring-cloud-gateway",
+    "reference_answer": "Yes, enable service discovery integration with spring.cloud.gateway.discovery.locator.enabled=true. Gateway auto-creates routes from registered services (Eureka, Consul). Use lb:// URI scheme for load balancing.",
+    "difficulty": "conceptual-natural"
+  },
+  {
+    "question": "I want to modify response headers before they go back to the client",
+    "source_project": "spring-cloud-gateway",
+    "reference_answer": "Use post-filters like AddResponseHeader, RemoveResponseHeader, or SetResponseHeader. For custom logic, implement a GatewayFilter with chain.filter(exchange).then(Mono.fromRunnable(...)) pattern.",
+    "difficulty": "procedural-natural"
+  },
+  {
+    "question": "how do I log all incoming requests and outgoing responses in the gateway for debugging?",
+    "source_project": "spring-cloud-gateway",
+    "reference_answer": "Create a GlobalFilter that logs request details in pre-filter phase and response status in post-filter phase. Access ServerWebExchange for request/response. Set logging.level.org.springframework.cloud.gateway=DEBUG for built-in logging.",
+    "difficulty": "procedural-natural"
+  },
+  {
+    "question": "spring cloud gateway vs nginx as api gateway, when should I use which?",
+    "source_project": "spring-cloud-gateway",
+    "reference_answer": "Spring Cloud Gateway is better when you need tight JVM/Spring integration, programmatic routing logic, and Java-based filters. Nginx is better for static routing, raw throughput, and non-Java environments. Gateway is reactive (Netty-based) and suits microservice architectures with service discovery.",
+    "difficulty": "comparative-natural"
+  },
+  {
+    "question": "I want to retry failed requests to my backend service automatically",
+    "source_project": "spring-cloud-gateway",
+    "reference_answer": "Add the Retry filter to your route configuration. Configure retries count, which HTTP methods to retry, which status codes trigger retry, and backoff settings (firstBackoff, maxBackoff, factor).",
+    "difficulty": "procedural-natural"
+  },
+  {
+    "question": "why is my auto-configuration not being applied even though I have the dependency?",
+    "source_project": "spring-boot",
+    "reference_answer": "Check if you've defined your own bean of the same type (disables auto-config), if required conditions aren't met (@ConditionalOnClass, @ConditionalOnProperty), or if it's explicitly excluded in @SpringBootApplication(exclude=...).",
+    "difficulty": "diagnostic-natural"
+  },
+  {
+    "question": "how do I test my REST controller without starting the full application?",
+    "source_project": "spring-boot",
+    "reference_answer": "Use @WebMvcTest(YourController.class) which loads only the web layer. Mock dependencies with @MockBean. Use MockMvc to send requests and verify responses without starting the server or loading the full context.",
+    "difficulty": "procedural-natural"
+  },
+  {
+    "question": "I have sensitive config values like database passwords, how do I keep them out of source code?",
+    "source_project": "spring-boot",
+    "reference_answer": "Use environment variables (SPRING_DATASOURCE_PASSWORD), external application.properties not in repo, Spring Cloud Config Server for centralized secrets, or integrate with vault solutions. Never commit secrets to version control.",
+    "difficulty": "procedural-natural"
+  },
+  {
+    "question": "my application.properties is getting huge, can I split it into multiple files?",
+    "source_project": "spring-boot",
+    "reference_answer": "Use spring.config.import to include additional property files. Or use profile-specific files (application-db.properties). With YAML, use multi-document format (---) to separate concerns in one file.",
+    "difficulty": "procedural-natural"
+  },
+  {
+    "question": "what's the simplest way to add a custom metric that counts how many orders are processed?",
+    "source_project": "spring-boot",
+    "reference_answer": "Inject MeterRegistry and create a Counter: meterRegistry.counter(\"orders.processed\").increment(). The metric is automatically exposed via Actuator /metrics endpoint and can be scraped by Prometheus.",
+    "difficulty": "procedural-natural"
+  },
+  {
+    "question": "my app takes 30 seconds to start, how can I figure out what's slow?",
+    "source_project": "spring-boot",
+    "reference_answer": "Enable startup actuator with spring.application.startup=buffering, then check /actuator/startup endpoint for step timings. Also try lazy initialization (spring.main.lazy-initialization=true) or GraalVM native image for faster startup.",
+    "difficulty": "diagnostic-natural"
+  },
+  {
+    "question": "I want to validate request body fields like email format and required fields before processing",
+    "source_project": "spring-boot",
+    "reference_answer": "Add jakarta.validation dependency. Annotate DTO fields with @NotNull, @Email, @Size etc. Use @Valid on the @RequestBody parameter. Spring automatically returns 400 with field-level error details.",
+    "difficulty": "procedural-natural"
+  },
+  {
+    "question": "can I have spring boot connect to two different databases in the same application?",
+    "source_project": "spring-boot",
+    "reference_answer": "Yes, define two DataSource beans with different configurations using @ConfigurationProperties. Create separate EntityManagerFactory and TransactionManager for each. Use @EnableJpaRepositories with entityManagerFactoryRef to assign repositories to specific datasources.",
+    "difficulty": "procedural-natural"
+  },
+  {
+    "question": "how does spring boot decide which embedded server to use, tomcat or jetty or netty?",
+    "source_project": "spring-boot",
+    "reference_answer": "Spring Boot auto-detects based on classpath. spring-boot-starter-web includes Tomcat by default. Exclude it and add spring-boot-starter-jetty for Jetty. For reactive (WebFlux), Netty is default. Configure via server.* properties.",
+    "difficulty": "conceptual-natural"
+  },
+  {
+    "question": "I made a JPA query with @Query but it doesn't update the database, what am I missing?",
+    "source_project": "spring-data-jpa",
+    "reference_answer": "For UPDATE/DELETE queries, you must add @Modifying annotation alongside @Query. Also ensure the method is called within a @Transactional context. Add clearAutomatically=true if you need the persistence context cleared after execution.",
+    "difficulty": "diagnostic-natural"
+  },
+  {
+    "question": "should I use spring data jpa or plain jdbc for simple CRUD operations?",
+    "source_project": "spring-data-jpa",
+    "reference_answer": "Spring Data JPA is better for simple CRUD - you get repositories with zero implementation code, built-in pagination, derived queries, and auditing. Use plain JDBC (or Spring Data JDBC) when you need full SQL control, simpler mapping, or want to avoid JPA complexity.",
+    "difficulty": "comparative-natural"
+  }
+]
