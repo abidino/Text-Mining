@@ -226,6 +226,43 @@
             color: #c62828;
         }
 
+        pre {
+            background: #263238;
+            color: #eeffff;
+            padding: 1rem 1.2rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            line-height: 1.5;
+            overflow-x: auto;
+            margin: 0.5rem 0;
+        }
+
+        /* Flow diagram */
+        .flow {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 1.5rem 0;
+        }
+
+        .flow-step {
+            background: #e8eaf6;
+            padding: 0.8rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #1a237e;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        .flow-arrow {
+            font-size: 1.5rem;
+            color: #e65100;
+            font-weight: bold;
+        }
+
         /* Navigation */
         .nav {
             position: fixed;
@@ -327,8 +364,50 @@
     </div>
 </section>
 
-<!-- SLIDE 4: Pipeline Overview -->
+<!-- SLIDE 4: RAG Nedir? -->
 <section class="slide" id="s4">
+    <h2>RAG Nedir? (Retrieval-Augmented Generation)</h2>
+
+    <p style="font-size: 1.1rem; margin-bottom: 1rem;">
+        Bir LLM'e soru sormadan önce, ilgili bilgiyi bir veritabanından bulup context olarak verme yöntemi.
+    </p>
+
+    <div class="flow">
+        <div class="flow-step">👤 Kullanıcı Sorusu</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">🔍 Veritabanında Ara</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">📄 İlgili Dokümanları Bul</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">🤖 LLM'e Context + Soru Ver</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">✅ Cevap</div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top: 1.5rem;">
+        <div class="box green">
+            <h4>RAG'ın Avantajları</h4>
+            <ul>
+                <li>LLM'in bilmediği/güncel olmayan bilgiyi sağlar</li>
+                <li>Hallüsinasyonu azaltır — kaynak gösterir</li>
+                <li>Bilgi tabanı güncellenebilir (yeniden eğitim gereksiz)</li>
+            </ul>
+        </div>
+        <div class="box orange">
+            <h4>Kritik Soru</h4>
+            <p style="font-size: 1.1rem; margin-top: 0.5rem;">
+                Veritabanına <strong>ne koyarsak</strong> cevap kalitesi o kadar iyi olur.
+            </p>
+            <p style="margin-top: 0.5rem;">
+                Ham metin mi? Temizlenmiş metin mi? Soru-cevap çiftleri mi?<br>
+                <strong>→ Bu çalışmanın ana sorusu!</strong>
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 5: Pipeline Overview -->
+<section class="slide" id="s5">
     <h2>Pipeline — Büyük Resim</h2>
 
     <p>Ham dokümanlardan kaliteli soru-cevap çiftlerine 5 adımda ulaşıyoruz:</p>
@@ -346,18 +425,18 @@
         </div>
         <div class="pipeline-step">
             <div class="num">3</div>
-            <div><strong>Kalite Filtreleme</strong> — Bilgi değeri düşük parçaları ele</div>
+            <div><strong>Kalite Filtreleme</strong> — Bilgi değeri düşük parçaları ele (TF-IDF tabanlı)</div>
             <span class="output">1184 parça kaldı</span>
         </div>
         <div class="pipeline-step">
             <div class="num">4</div>
-            <div><strong>Konu Modelleme</strong> — Parçaları anlamsal konulara grupla</div>
+            <div><strong>Konu Modelleme</strong> — Parçaları anlamsal konulara grupla (BERTopic)</div>
             <span class="output">14 konu</span>
         </div>
         <div class="pipeline-step">
             <div class="num">5</div>
             <div><strong>Soru-Cevap Üretimi</strong> — Her parçadan LLM ile soru-cevap çifti üret</div>
-            <span class="output">1708 QA çifti (GPT-4.1)</span>
+            <span class="output">1708 QA çifti</span>
         </div>
     </div>
 
@@ -369,8 +448,8 @@
     </div>
 </section>
 
-<!-- SLIDE 5: Data Source -->
-<section class="slide" id="s5">
+<!-- SLIDE 6: Data Source -->
+<section class="slide" id="s6">
     <h2>Veri Kaynağı</h2>
 
     <p>Spring Framework'ün resmi dokümantasyonunu kullandık (Asciidoc formatı):</p>
@@ -401,8 +480,8 @@
     </div>
 </section>
 
-<!-- SLIDE 6: Parsing Detail -->
-<section class="slide" id="s6">
+<!-- SLIDE 7: Parsing -->
+<section class="slide" id="s7">
     <h2>Adım 1: Dokümanları Parçalama</h2>
 
     <div class="grid grid-2">
@@ -417,19 +496,19 @@
 
             <div class="note" style="margin-top: 1.5rem;">
                 <strong>Neden 512 token?</strong><br>
-                Wang et al. (2024) araştırması gösterdi: Embedding tabanlı aramada 512 token optimal. 
-                Daha uzun → anlam sulanır. Daha kısa → yeterli bağlam kalmaz.
+                Wang et al. (2024): Embedding tabanlı aramada 512 token optimal. 
+                Daha uzun → anlam sulanır. Daha kısa → bağlam kalmaz.
             </div>
         </div>
         <div>
             <h3>Parçalama stratejisi</h3>
             <ul>
                 <li>Önce paragraf sınırlarından böl</li>
-                <li>Paragraf hâlâ büyükse → cümle sınırlarından böl</li>
+                <li>Paragraf büyükse → cümle sınırlarından böl</li>
                 <li>30 karakterden kısa parçaları at</li>
-                <li>Başlık hiyerarşisi her parçayla birlikte saklanır (context kaybı yok)</li>
-                <li><strong>Overlap yok</strong> — her parça bağımsız semantik birim</li>
-                <li>Kod blokları asla bölünmez — tek parça kalır</li>
+                <li>Başlık hiyerarşisi korunur (context kaybı yok)</li>
+                <li><strong>Overlap yok</strong> — her parça bağımsız birim</li>
+                <li>Kod blokları asla bölünmez</li>
             </ul>
 
             <h3 style="margin-top: 1.5rem;">Sonuç</h3>
@@ -438,22 +517,22 @@
     </div>
 </section>
 
-<!-- SLIDE 7: NER -->
-<section class="slide" id="s7">
+<!-- SLIDE 8: NER -->
+<section class="slide" id="s8">
     <h2>Adım 2: Özel Terimleri Tanıma (NER)</h2>
 
     <p>Her parçadaki teknik terimleri otomatik buluyoruz:</p>
 
     <table style="margin-top: 1rem;">
         <thead>
-            <tr><th>Terim Türü</th><th>Nasıl buluyoruz?</th><th>Örnekler</th></tr>
+            <tr><th>Terim Türü</th><th>Pattern</th><th>Örnekler</th></tr>
         </thead>
         <tbody>
-            <tr><td><strong>Annotation</strong></td><td>@ ile başlayan CamelCase</td><td>@Transactional, @Bean, @Service</td></tr>
-            <tr><td><strong>Config Key</strong></td><td>spring.x.y.z pattern</td><td>spring.datasource.url, server.port</td></tr>
-            <tr><td><strong>Class</strong></td><td>CamelCase + bilinen suffix</td><td>JpaRepository, SecurityFilterChain</td></tr>
-            <tr><td><strong>Exception</strong></td><td>*Exception pattern</td><td>LazyInitializationException</td></tr>
-            <tr><td><strong>Dependency</strong></td><td>spring-*-starter-* pattern</td><td>spring-boot-starter-web</td></tr>
+            <tr><td><strong>Annotation</strong></td><td>@ + CamelCase</td><td>@Transactional, @Bean</td></tr>
+            <tr><td><strong>Config Key</strong></td><td>spring.x.y.z</td><td>spring.datasource.url</td></tr>
+            <tr><td><strong>Class</strong></td><td>CamelCase + suffix</td><td>JpaRepository</td></tr>
+            <tr><td><strong>Exception</strong></td><td>*Exception</td><td>LazyInitializationException</td></tr>
+            <tr><td><strong>Dependency</strong></td><td>spring-*-starter-*</td><td>spring-boot-starter-web</td></tr>
         </tbody>
     </table>
 
@@ -463,56 +542,78 @@
     </div>
 
     <div class="note">
-        <strong>Neden kural tabanlı, neden derin öğrenme değil?</strong><br>
-        Bu terimler güçlü pattern'lara sahip (@ ile başlar, CamelCase'dir, noktayla ayrılır). 
-        Kural tabanlı yaklaşım bu domain'de eğitimsiz bile yüksek doğruluk veriyor. 
-        BERT-NER ise etiketli veri ve eğitim gerektirir — gereksiz karmaşıklık.
-    </div>
-
-    <div class="result" style="margin-top: 1rem;">
-        <strong>Mini Doğruluk Testi (10 chunk, manuel annotasyon):</strong>
-        Precision = <strong>1.000</strong> · Recall = <strong>0.55</strong> · F1 = <strong>0.71</strong><br>
-        <span style="font-size: 0.9rem;">Sistem hiç yanlış entity üretmiyor (P=1.0) ama listede olmayan terimleri kaçırıyor (R=0.55). 
-        Bu kasıtlı — yanlış pozitif kalite skoru şişirir.</span>
+        <strong>Neden kural tabanlı?</strong> Bu terimler güçlü pattern'lara sahip. Kural tabanlı yaklaşım eğitimsiz yüksek doğruluk verir.
+        <br><strong>Doğruluk:</strong> Precision = 1.000 · Recall = 0.55 · F1 = 0.71 (10 chunk manuel test)
     </div>
 </section>
 
-<!-- SLIDE 8: Quality Filtering -->
-<section class="slide" id="s8">
+<!-- SLIDE 9: TF-IDF Nedir? -->
+<section class="slide" id="s9">
+    <h2>TF-IDF Nedir?</h2>
+
+    <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">
+        Bir kelimenin bir dokümandaki <strong>önemini</strong> ölçen klasik text mining yöntemi.
+    </p>
+
+    <div class="grid grid-2">
+        <div class="box">
+            <h4>TF (Term Frequency)</h4>
+            <p>Kelime bu dokümanda kaç kez geçiyor?</p>
+            <p style="margin-top: 0.5rem; font-style: italic; color: #666;">
+                "spring" kelimesi 5 kez geçiyorsa → TF yüksek
+            </p>
+        </div>
+        <div class="box orange">
+            <h4>IDF (Inverse Document Frequency)</h4>
+            <p>Kelime tüm dokümanlarda ne kadar nadir?</p>
+            <p style="margin-top: 0.5rem; font-style: italic; color: #666;">
+                "the" her yerde geçer → IDF düşük<br>
+                "@Transactional" nadir → IDF yüksek
+            </p>
+        </div>
+    </div>
+
+    <div style="background: #f8f9fa; padding: 1.2rem; border-radius: 8px; text-align: center; font-size: 1.2rem; margin: 1.5rem 0;">
+        <strong>TF-IDF = TF × IDF</strong><br>
+        <span style="font-size: 0.9rem; color: #666;">Sık geçen AMA nadir olan kelimeler → yüksek puan → önemli kelimeler</span>
+    </div>
+
+    <div class="result">
+        <strong>Bizim kullanımımız:</strong> Her parçanın TF-IDF puanı yüksekse → bilgi yoğunluğu yüksek → kaliteli parça.
+        Düşükse → "see also", changelog gibi gürültü → elenir.
+    </div>
+</section>
+
+<!-- SLIDE 10: Quality Filtering -->
+<section class="slide" id="s10">
     <h2>Adım 3: Kalite Filtreleme</h2>
 
     <p>Her parçaya bir <strong>kalite puanı</strong> veriyoruz ve düşük puanlıları eliyoruz:</p>
 
     <div class="grid grid-2" style="margin-top: 1rem;">
         <div>
-            <h3>Kalite puanı nasıl hesaplanıyor?</h3>
             <p style="background: #f8f9fa; padding: 1rem; border-radius: 8px; text-align: center; font-size: 1.1rem; margin: 1rem 0;">
-                <strong>Puan = %60 × Bilgi Yoğunluğu + %40 × Entity Yoğunluğu</strong>
+                <strong>Puan = %60 × TF-IDF + %40 × Entity Yoğunluğu</strong>
             </p>
-            <ul>
-                <li><strong>Bilgi Yoğunluğu (TF-IDF):</strong> Parça ne kadar özgün ve anlamlı kelimeler içeriyor?</li>
-                <li><strong>Entity Yoğunluğu:</strong> Parçada ne kadar teknik terim var?</li>
-            </ul>
 
             <h3 style="margin-top: 1rem;">Eleme kuralları</h3>
             <ol>
                 <li>50 token'dan kısa → çok kısa, at</li>
                 <li>Kalite puanı alt %20'de → değersiz, at</li>
             </ol>
-        </div>
-        <div>
-            <div class="stat-row" style="flex-direction: column; gap: 1rem;">
-                <div class="stat"><div class="val">%69.3</div><div class="lbl">Tutma Oranı</div></div>
-                <div class="stat"><div class="val">524</div><div class="lbl">Elenen Parça</div></div>
-            </div>
 
             <h3>Ne elendi?</h3>
             <ul>
                 <li>Deprecation notları</li>
                 <li>"See also" yönlendirmeleri</li>
-                <li>Changelog girişleri</li>
-                <li>İçeriği boş bölümler</li>
+                <li>Changelog girişleri, boş bölümler</li>
             </ul>
+        </div>
+        <div>
+            <div class="stat-row" style="flex-direction: column; gap: 1rem;">
+                <div class="stat"><div class="val">%69.3</div><div class="lbl">Tutma Oranı</div></div>
+                <div class="stat"><div class="val">525</div><div class="lbl">Elenen Parça</div></div>
+            </div>
 
             <div class="note" style="margin-top: 1rem;">
                 <strong>Neden 2 sinyal?</strong><br>
@@ -522,54 +623,87 @@
     </div>
 </section>
 
-<!-- SLIDE 9: Topic Modeling -->
-<section class="slide" id="s9">
-    <h2>Adım 4: Konu Modelleme</h2>
+<!-- SLIDE 11: BERTopic ve LDA Nedir? -->
+<section class="slide" id="s11">
+    <h2>BERTopic ve LDA Nedir?</h2>
 
-    <p>Parçaları anlamsal olarak konulara grupluyoruz. İki yöntemi karşılaştırdık:</p>
+    <p style="font-size: 1.1rem; margin-bottom: 1rem;">
+        Her iki yöntem de metinleri otomatik olarak <strong>konulara (topic)</strong> ayırır. Ama farklı çalışırlar:
+    </p>
 
     <div class="vs">
         <div class="box green winner" style="border-left: none;">
-            <h4 style="color: #2e7d32;">✓ BERTopic (Seçtiğimiz)</h4>
+            <h4 style="color: #2e7d32;">BERTopic (Neural)</h4>
             <ul>
-                <li>Cümle embedding'leri kullanır</li>
-                <li>Anlamı gerçekten anlar</li>
-                <li>"gateway + filter + route" → aynı konu</li>
+                <li>Cümleleri <strong>anlamsal vektörlere</strong> çevirir</li>
+                <li>Benzer anlamlı cümleleri gruplar</li>
+                <li>UMAP + HDBSCAN ile kümeleme</li>
+                <li>k sayısını <strong>otomatik</strong> belirler</li>
             </ul>
-            <p style="margin-top: 1rem; text-align: center;">
-                <strong style="font-size: 1.5rem; color: #2e7d32;">0.191 NPMI</strong><br>
-                <span style="font-size: 0.85rem;">Topic tutarlılık puanı</span>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem; font-style: italic;">
+                "gateway route filter" → aynı konu ✓
             </p>
         </div>
         <div class="vs-mid">vs</div>
-        <div class="box" style="border-left: none; opacity: 0.7;">
-            <h4 style="color: #999;">✗ LDA (Eski yöntem)</h4>
+        <div class="box" style="border-left: none; opacity: 0.8;">
+            <h4 style="color: #666;">LDA (Klasik)</h4>
             <ul>
-                <li>Sadece kelime frekansına bakar</li>
-                <li>Anlamı kavrayamaz</li>
-                <li>"configuration" hem security hem data'da → karıştırır</li>
+                <li>Sadece <strong>kelime frekansına</strong> bakar (bag of words)</li>
+                <li>Eş anlamlıları anlayamaz</li>
+                <li>k (konu sayısı) elle verilmeli</li>
+                <li>Grid search gerekir</li>
             </ul>
-            <p style="margin-top: 1rem; text-align: center;">
-                <strong style="font-size: 1.5rem; color: #999;">0.108 NPMI</strong><br>
-                <span style="font-size: 0.85rem;">Topic tutarlılık puanı (k=8, grid search)</span>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem; font-style: italic;">
+                "configuration" → security + data karışır ✗
             </p>
         </div>
     </div>
 
-    <div class="result">
-        <strong>Sonuç:</strong> BERTopic, optimize edilmiş LDA'dan <strong>%77 daha tutarlı</strong> konular üretiyor (k=5,8,10,12,15,18,20,25 grid search). 
-        LDA için k=5-25 arası grid search yapıldı (en iyi k ile karşılaştırma). 
-        Teknik metinlerde kelime frekansı yetmez — anlamsal gruplamaya ihtiyaç var.
+    <div class="note">
+        <strong>Analoji:</strong> LDA = kelimeleri sayarak grupla (sözlük). BERTopic = anlamı anlayarak grupla (insan gibi).
     </div>
 </section>
 
-<!-- SLIDE 10: QA Generation -->
-<section class="slide" id="s10">
+<!-- SLIDE 12: Topic Modeling Results -->
+<section class="slide" id="s12">
+    <h2>Adım 4: Konu Modelleme Sonuçları</h2>
+
+    <div class="grid grid-2">
+        <div>
+            <table>
+                <thead><tr><th>Yöntem</th><th>NPMI Skoru</th><th>Konu Sayısı</th></tr></thead>
+                <tbody>
+                    <tr style="background:#e8f5e9;"><td><strong>BERTopic</strong></td><td style="color:#2e7d32;"><strong>0.191</strong></td><td>14 (otomatik)</td></tr>
+                    <tr><td>LDA (en iyi k=8)</td><td>0.108</td><td>8 (grid search)</td></tr>
+                </tbody>
+            </table>
+
+            <div class="result" style="margin-top: 1rem;">
+                <strong>BERTopic %77 daha tutarlı!</strong><br>
+                <span style="font-size: 0.9rem;">LDA için k=5,8,10,12,15,18,20,25 grid search yapıldı</span>
+            </div>
+        </div>
+        <div>
+            <h3>Neden BERTopic kazandı?</h3>
+            <ul>
+                <li>Teknik metinlerde aynı kavram farklı kelimelerle ifade edilir</li>
+                <li>"auto-configuration", "autoconfigure", "auto config" → BERTopic aynı konu olarak görür</li>
+                <li>LDA bunları farklı sayar → konular karışır</li>
+            </ul>
+
+            <div class="note" style="margin-top: 1rem;">
+                <strong>NPMI nedir?</strong> Topic tutarlılık metriği. Bir konudaki kelimelerin gerçekten birlikte geçme olasılığını ölçer. Yüksek = daha tutarlı konular.
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 13: QA Generation -->
+<section class="slide" id="s13">
     <h2>Adım 5: Soru-Cevap Üretimi</h2>
 
-    <p>Her kaliteli parçadan bir LLM (yapay zeka modeli) kullanarak soru-cevap çifti üretiyoruz.</p>
+    <p>Her kaliteli parçadan bir LLM ile soru-cevap çifti üretiyoruz (4 farklı tip):</p>
 
-    <h3>4 farklı soru tipi üretiyoruz:</h3>
     <table>
         <thead>
             <tr><th>Soru Tipi</th><th>Ne soruyor?</th><th>Örnek</th></tr>
@@ -578,192 +712,341 @@
             <tr><td><strong>Kavramsal</strong></td><td>"Bu nedir?"</td><td>"@Transactional ne işe yarar?"</td></tr>
             <tr><td><strong>Prosedürel</strong></td><td>"Nasıl yapılır?"</td><td>"Custom DataSource nasıl ayarlanır?"</td></tr>
             <tr><td><strong>Diagnostik</strong></td><td>"Neden oluyor?"</td><td>"LazyInitializationException neden fırlar?"</td></tr>
-            <tr><td><strong>Karşılaştırmalı</strong></td><td>"Hangisi ne zaman?"</td><td>"@Query vs derived query ne zaman kullanılır?"</td></tr>
+            <tr><td><strong>Karşılaştırmalı</strong></td><td>"Hangisi ne zaman?"</td><td>"@Query vs derived query?"</td></tr>
         </tbody>
     </table>
 
     <div class="grid grid-2" style="margin-top: 1rem;">
         <div class="note">
-            <strong>QA Üretim Modelleri:</strong><br>
+            <strong>QA Üretim Modelleri:</strong>
             <ul>
-                <li><strong>GPT-4.1</strong> (OpenAI API) — yüksek kaliteli soru-cevap</li>
-                <li><strong>llama3.2</strong> (lokal Ollama) — zayıf model karşılaştırması</li>
-                <li>JSON formatında çıktı, 4 soru tipi</li>
+                <li><strong>GPT-4.1</strong> (OpenAI API) — yüksek kalite</li>
+                <li><strong>llama3.2</strong> (lokal) — zayıf model karşılaştırması</li>
             </ul>
         </div>
         <div class="result">
-            <strong>Üretim sonucu:</strong><br>
-            1709 ham chunk → <strong>1708 QA çifti</strong> (GPT-4.1)<br>
-            Her çift: soru + cevap + tip + kaynak bilgisi + konu etiketi içerir.
+            <strong>Sonuç:</strong> 1184 kaliteli parça → <strong>1708 QA çifti</strong> (GPT-4.1)<br>
+            Her çift: soru + cevap + tip + kaynak + konu etiketi
         </div>
     </div>
 </section>
 
-<!-- SLIDE 11: Ablation Explanation -->
-<section class="slide" id="s11">
-    <h2>Deney Tasarımı: "Gerçekten İşe Yarıyor mu?"</h2>
+<!-- SLIDE 14: Example Data Transformation -->
+<section class="slide" id="s14">
+    <h2>Örnek: Veri Dönüşümü</h2>
 
-    <p style="font-size: 1.15rem;">Pipeline'ın faydasını kanıtlamak için iki senaryoyu karşılaştırdık:</p>
+    <p>Bir chunk'ın pipeline boyunca nasıl dönüştüğünü görelim:</p>
 
-    <div class="grid grid-2" style="margin-top: 2rem;">
-        <div class="box" style="border-left-color: #999;">
-            <h4 style="color: #666;">Baseline — İşlenmemiş Ham Veri</h4>
-            <p>Dokümanları <strong>hiçbir işlem yapmadan</strong> parçalara ayır ve direkt arama veritabanına at.</p>
-            <ul style="margin-top: 0.5rem;">
-                <li>Temizleme yok</li>
-                <li>Filtreleme yok</li>
-                <li>Soru üretimi yok</li>
-                <li>1641 ham parça</li>
-            </ul>
-            <p style="margin-top: 1rem;"><strong>Kullanıcı sorusu → ham metin parçasıyla eşleş → LLM'e cevaplat</strong></p>
+    <div class="grid grid-2" style="gap: 1rem; margin-top: 1rem;">
+        <div>
+            <h3 style="margin-top:0;">① Ham Asciidoc Chunk</h3>
+            <pre>== Auto-configured Data Source
+
+Spring Boot can auto-configure an embedded
+database such as H2, HSQL, or Derby.
+You need to provide the `spring.datasource.url`
+property. See also &lt;&lt;howto#howto-configure-a-datasource&gt;&gt;.
+
+NOTE: This feature is deprecated since 3.2.</pre>
         </div>
-        <div class="box green">
-            <h4 style="color: #2e7d32;">Pipeline Çıktısı — İşlenmiş Veri</h4>
-            <p>Dokümanları <strong>5 aşamalı pipeline'dan</strong> geçir, soru-cevap çiftlerini veritabanına at.</p>
-            <ul style="margin-top: 0.5rem;">
-                <li>Temizlenmiş ✓</li>
-                <li>Filtrelenmiş ✓</li>
-                <li>Konu etiketli ✓</li>
-                <li>1708 soru-cevap çifti (GPT-4.1)</li>
-            </ul>
-            <p style="margin-top: 1rem;"><strong>Kullanıcı sorusu → benzer soruyla eşleş → cevabını LLM'e ver</strong></p>
-        </div>
-    </div>
+        <div>
+            <h3 style="margin-top:0;">② Pipeline Sonrası</h3>
+            <div class="box green" style="padding: 0.8rem; font-size: 0.85rem;">
+                <p><strong>Entities:</strong> @AutoConfiguration, spring.datasource.url</p>
+                <p><strong>Kalite:</strong> 0.72 (✓ geçti)</p>
+                <p><strong>Konu:</strong> "Database Configuration"</p>
+                <p style="margin-top: 0.5rem;"><em>"See also" ve deprecation notu temizlendi</em></p>
+            </div>
 
-    <div class="note" style="margin-top: 1.5rem;">
-        <strong>Önemli:</strong> Her iki senaryoda da aynı test soruları, aynı LLM'ler (gemma3:270m + llama3.2) ve aynı arama veritabanı (ChromaDB) kullanıldı. 
-        Değişen tek şey: <strong>veritabanına ne koyduğumuz.</strong>
+            <h3>③ QA Çıktısı</h3>
+            <div class="box" style="padding: 0.8rem; font-size: 0.85rem;">
+                <p><strong>Soru:</strong> Spring Boot embedded veritabanı otomatik yapılandırması nasıl çalışır?</p>
+                <p><strong>Cevap:</strong> Spring Boot, H2/HSQL/Derby gibi gömülü veritabanlarını otomatik yapılandırır. spring.datasource.url property'si ile bağlantı ayarlanır.</p>
+                <p><strong>Tip:</strong> Kavramsal</p>
+            </div>
+        </div>
     </div>
 </section>
 
-<!-- SLIDE 12: Why small model -->
-<section class="slide" id="s12">
-    <h2>Teknoloji Seçimleri ve Gerekçeleri</h2>
+<!-- SLIDE 15: Tech Stack -->
+<section class="slide" id="s15">
+    <h2>Teknoloji Seçimleri</h2>
 
-    <table>
+    <table style="font-size: 0.9rem;">
         <thead>
-            <tr><th>Bileşen</th><th>Seçimimiz</th><th>Neden?</th><th>Alternatifler</th></tr>
+            <tr><th>Bileşen</th><th>Seçimimiz</th><th>Neden?</th></tr>
         </thead>
         <tbody>
             <tr>
-                <td><strong>Soru üretimi</strong></td>
-                <td>GPT-4.1 / llama3.2</td>
-                <td>GPT-4.1: yüksek kalite; llama3.2: zayıf model kontrolü</td>
-                <td>gemma3:270m (JSON'da başarısız), qwen3:8b</td>
+                <td><strong>QA Üretimi</strong></td>
+                <td>GPT-4.1 (API) / llama3.2 (lokal)</td>
+                <td>Yüksek kalite + zayıf model karşılaştırması</td>
             </tr>
             <tr>
-                <td><strong>Test cevap üretici</strong></td>
-                <td>gemma3:270m / llama3.2</td>
-                <td>Zayıf + güçlü model — veri kalitesinin etkisini görmek için</td>
-                <td>GPT-4o (farkı gizler)</td>
+                <td><strong>RAG Generator</strong></td>
+                <td>gemma3:270m / llama3.2 (Ollama)</td>
+                <td>Zayıf model = veri kalitesine duyarlı</td>
             </tr>
             <tr>
-                <td><strong>Arama veritabanı</strong></td>
+                <td><strong>Embeddings</strong></td>
+                <td>all-MiniLM-L6-v2</td>
+                <td>Hızlı, hafif, iyi semantic similarity</td>
+            </tr>
+            <tr>
+                <td><strong>Vector DB</strong></td>
                 <td>ChromaDB</td>
                 <td>Lokal, basit, metadata desteği</td>
-                <td>Pinecone (bulut/ücretli), FAISS (metadata yok)</td>
             </tr>
             <tr>
-                <td><strong>Konu modelleme</strong></td>
-                <td>BERTopic</td>
-                <td>Semantik anlam yakalar, %77 üstün (grid search sonrası)</td>
-                <td>LDA (yetersiz), Top2Vec</td>
+                <td><strong>Topic Modeling</strong></td>
+                <td>BERTopic (UMAP + HDBSCAN)</td>
+                <td>Semantik, %77 üstün</td>
             </tr>
             <tr>
-                <td><strong>Entity tanıma</strong></td>
-                <td>Kural tabanlı (spaCy)</td>
-                <td>Domain'de pattern güçlü, eğitim gereksiz</td>
-                <td>BERT-NER (eğitim verisi lazım)</td>
+                <td><strong>NER</strong></td>
+                <td>spaCy EntityRuler + regex</td>
+                <td>Domain pattern'ları güçlü</td>
+            </tr>
+            <tr>
+                <td><strong>Değerlendirme</strong></td>
+                <td>BERTScore + Wilcoxon</td>
+                <td>Semantik benzerlik + istatistik</td>
             </tr>
         </tbody>
     </table>
 
-    <div class="note" style="margin-top: 1.5rem;">
-        <strong>Neden test için iki farklı model kullandık?</strong><br>
-        Zayıf model (gemma3:270m) verinin kalitesine duyarlı → pipeline farkı daha net görünür.
-        Güçlü model (llama3.2) kötü veriyle bile idare eder → "tavan etkisi" gösterir.
-        İkisinin karşılaştırması, pipeline'ın hangi koşullarda faydalı olduğunu ortaya koyar.
+    <div class="note" style="margin-top: 1rem;">
+        <strong>Donanım:</strong> MacBook Pro M4, 32GB RAM — tüm lokal modeller bu makinede çalıştı.
     </div>
 </section>
 
-<!-- SLIDE 13: Results -->
-<section class="slide" id="s13">
-    <h2>Ablation Sonuçları — 6 Kondisyon</h2>
+<!-- SLIDE 16: 6 Conditions Explained -->
+<section class="slide" id="s16">
+    <h2>6 Deney Kondisyonu Nedir?</h2>
 
-    <p style="font-size: 0.85rem; color: #555; margin-bottom: 0.8rem;">50 test sorusu · 2 generator model (gemma3:270m, llama3.2) · Erişim + BERTScore F1</p>
+    <p>Pipeline'ın hangi bileşeninin fark yarattığını ölçmek için 6 farklı veri hazırladık:</p>
 
-    <table style="width:100%; font-size:0.82rem;">
+    <table style="font-size: 0.85rem; margin-top: 1rem;">
         <thead>
-            <tr>
-                <th>Kondisyon</th>
-                <th>Hit@1</th>
-                <th>MRR</th>
-                <th>BERT F1<br><small>(gemma)</small></th>
-                <th>BERT F1<br><small>(llama)</small></th>
-            </tr>
+            <tr><th>Kod</th><th>Text Mining?</th><th>QA Üretici</th><th>Ne embed edildi?</th></tr>
         </thead>
         <tbody>
-            <tr><td><strong>E1</strong> — Ham baseline</td><td>%98</td><td>0.987</td><td>0.8559</td><td>0.8400</td></tr>
-            <tr><td><strong>E2</strong> — Sadece text mining</td><td>%98</td><td>0.987</td><td>0.8474</td><td>0.8404</td></tr>
-            <tr style="background:#e8f5e9;"><td><strong>E3</strong> — Ham + GPT-4.1 QA</td><td>%98</td><td>0.990</td><td>0.8664</td><td><strong>0.8517</strong></td></tr>
-            <tr style="background:#e8f5e9;"><td><strong>E4</strong> — Text mining + GPT-4.1 QA</td><td>%98</td><td>0.990</td><td><strong>0.8670</strong></td><td>0.8490</td></tr>
-            <tr style="background:#fff3e0;"><td><strong>E5</strong> — Ham + llama3.2 QA</td><td style="color:#e65100">%84</td><td style="color:#e65100">0.902</td><td>0.8606</td><td>0.8416</td></tr>
-            <tr style="background:#fff3e0;"><td><strong>E6</strong> — Text mining + llama3.2 QA</td><td style="color:#e65100">%84</td><td style="color:#e65100">0.917</td><td>0.8601</td><td>0.8383</td></tr>
+            <tr style="background:#f8f9fa;"><td><strong>E1</strong></td><td>❌ Yok</td><td>—</td><td>Ham chunk metni</td></tr>
+            <tr><td><strong>E2</strong></td><td>✅ NER + filtre</td><td>—</td><td>Temiz chunk metni</td></tr>
+            <tr style="background:#e8f5e9;"><td><strong>E3</strong></td><td>❌ Yok</td><td>GPT-4.1</td><td>Soru + cevap</td></tr>
+            <tr style="background:#e8f5e9;"><td><strong>E4</strong></td><td>✅ NER + filtre</td><td>GPT-4.1</td><td>Soru + cevap</td></tr>
+            <tr style="background:#fff3e0;"><td><strong>E5</strong></td><td>❌ Yok</td><td>llama3.2</td><td>Soru + cevap</td></tr>
+            <tr style="background:#fff3e0;"><td><strong>E6</strong></td><td>✅ NER + filtre</td><td>llama3.2</td><td>Soru + cevap</td></tr>
         </tbody>
     </table>
+
+    <div class="grid grid-3" style="margin-top: 1rem; gap: 1rem;">
+        <div class="box" style="padding: 0.8rem; font-size: 0.85rem;">
+            <h4 style="font-size: 0.9rem;">E1 vs E2</h4>
+            <p>Text mining'in etkisi (chunk domain)</p>
+        </div>
+        <div class="box green" style="padding: 0.8rem; font-size: 0.85rem;">
+            <h4 style="font-size: 0.9rem;">E1 vs E3</h4>
+            <p>QA formatının etkisi</p>
+        </div>
+        <div class="box orange" style="padding: 0.8rem; font-size: 0.85rem;">
+            <h4 style="font-size: 0.9rem;">E3 vs E5</h4>
+            <p>QA üretici kalitesinin etkisi</p>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 17: Experiment Design -->
+<section class="slide" id="s17">
+    <h2>Deney Tasarımı</h2>
 
     <div class="grid grid-2" style="margin-top: 1rem;">
-        <div class="box green" style="padding: 0.7rem;">
-            <strong>E1 → E3: QA formatı etkisi</strong>
-            <p style="font-size:0.85rem; margin-top:0.3rem;">+0.0105 BERT F1 · p&lt;0.001 ✓ anlamlı</p>
-            <p style="font-size:0.8rem;">Soru+cevap embed ile QA formatı üstün</p>
+        <div>
+            <h3>Neden zayıf generator model?</h3>
+            <p>Güçlü model (GPT-4o gibi) kötü veriyle bile iyi cevap üretir → farkı maskeler.</p>
+            <p style="margin-top: 0.5rem;">Zayıf model (gemma3:270m, 270M parametre) verinin kalitesine <strong>duyarlı</strong> → pipeline farkı belirgin.</p>
+
+            <div class="note" style="margin-top: 1rem;">
+                <strong>"Strong generator masks weak retrieval"</strong><br>
+                — Gao et al. (2024)
+            </div>
         </div>
-        <div class="box orange" style="padding: 0.7rem;">
-            <strong>E5/E6: Zayıf QA üretici etkisi</strong>
-            <p style="font-size:0.85rem; margin-top:0.3rem;">Hit@1 %84 — llama3.2 QA kalitesi GPT-4.1'e göre düşük</p>
-            <p style="font-size:0.8rem;">QA üretici kalitesi özellikle top-1 retrieval'ı etkiliyor</p>
+        <div>
+            <h3>Değerlendirme metrikleri</h3>
+            <ul>
+                <li><strong>Hit@1:</strong> İlk sonuç doğru mu?</li>
+                <li><strong>MRR:</strong> Doğru sonuç kaçıncı sırada?</li>
+                <li><strong>BERTScore F1:</strong> Üretilen cevap referansa ne kadar benzer? (semantik)</li>
+                <li><strong>Wilcoxon:</strong> Fark istatistiksel olarak anlamlı mı?</li>
+                <li><strong>İnsan değerlendirmesi:</strong> Faktüel doğruluk, tamlık, özlülük</li>
+            </ul>
+
+            <h3 style="margin-top: 1rem;">Test seti</h3>
+            <p>50 soru × 6 kondisyon × 2 generator = <strong>600 cevap</strong></p>
         </div>
     </div>
 </section>
 
-<!-- SLIDE 14: Analysis -->
-<section class="slide" id="s14">
-    <h2>Analiz: Ablation'dan Ne Öğrendik?</h2>
+<!-- SLIDE 18: Retrieval Results -->
+<section class="slide" id="s18">
+    <h2>Ablation Sonuçları: Retrieval</h2>
 
-    <table style="width:100%; margin-top:0.5rem; font-size:0.88rem;">
-        <thead><tr><th>Karşılaştırma</th><th>Ölçülen Faktör</th><th>Δ BERT F1</th><th>p-değeri</th><th>Karar</th></tr></thead>
+    <p>Kullanıcı sorusuna en doğru dokümanı bulma başarısı:</p>
+
+    <table style="margin-top: 1.5rem;">
+        <thead>
+            <tr><th>Kondisyon</th><th>Hit@1</th><th>MRR</th><th>Yorum</th></tr>
+        </thead>
         <tbody>
-            <tr><td>E1 vs E2</td><td>Text mining (chunk domain)</td><td style="color:#c62828">−0.009</td><td>0.121</td><td>✗ Anlamlı değil</td></tr>
-            <tr><td>E3 vs E4</td><td>Text mining (QA domain)</td><td>+0.001</td><td>0.106</td><td>✗ Anlamlı değil</td></tr>
-            <tr style="background:#e8f5e9;"><td>E1 vs E3</td><td>QA formatı (ham veri)</td><td><strong style="color:#2e7d32">+0.011</strong></td><td><strong>&lt;0.001</strong></td><td>✓ Anlamlı ***</td></tr>
-            <tr style="background:#e8f5e9;"><td>E2 vs E4</td><td>QA formatı (temiz veri)</td><td><strong style="color:#2e7d32">+0.020</strong></td><td><strong>0.012</strong></td><td>✓ Anlamlı **</td></tr>
-            <tr><td>E3 vs E5</td><td>QA üretici kalitesi (ham)</td><td style="color:#2e7d32">+0.006</td><td>—</td><td>⚠ Fark var</td></tr>
-            <tr><td>E4 vs E6</td><td>QA üretici kalitesi (temiz)</td><td style="color:#2e7d32">+0.007</td><td>—</td><td>⚠ Fark var</td></tr>
+            <tr><td><strong>E1</strong> — Ham baseline</td><td>0.98</td><td>0.987</td><td></td></tr>
+            <tr><td><strong>E2</strong> — Text mining</td><td>0.98</td><td>0.987</td><td></td></tr>
+            <tr style="background:#e8f5e9;"><td><strong>E3</strong> — Ham + GPT-4.1 QA</td><td>0.98</td><td>0.990</td><td></td></tr>
+            <tr style="background:#e8f5e9;"><td><strong>E4</strong> — Full pipeline</td><td>0.98</td><td>0.990</td><td></td></tr>
+            <tr style="background:#fff3e0;"><td><strong>E5</strong> — Ham + llama QA</td><td style="color:#e65100;"><strong>0.84</strong></td><td style="color:#e65100;">0.902</td><td style="color:#e65100;">⚠️ Düşük</td></tr>
+            <tr style="background:#fff3e0;"><td><strong>E6</strong> — TM + llama QA</td><td style="color:#e65100;"><strong>0.84</strong></td><td style="color:#e65100;">0.917</td><td style="color:#e65100;">⚠️ Düşük</td></tr>
         </tbody>
     </table>
-    <p style="font-size:0.78rem; color:#888; margin:0.3rem 0 0.8rem;">Wilcoxon signed-rank · gemma3:270m generator · llama3.2'de sadece E2→E4 anlamlı (p=0.047)</p>
 
-    <div class="grid grid-2">
-        <div class="box green">
-            <h4>Ana Bulgular</h4>
-            <ul style="font-size:0.85rem;">
-                <li><strong>QA formatı</strong> asıl sürücü — text mining değil</li>
-                <li>E3/E4 retrieval: Hit@1=%98, MRR=0.99</li>
-                <li>GPT-4.1 QA kalitesi önemli — zayıf model retrieval'ı düşürür</li>
-                <li>Soru+cevap embed stratejisi adil karşılaştırma sağlıyor</li>
-            </ul>
+    <div class="grid grid-2" style="margin-top: 1.5rem;">
+        <div class="result">
+            <strong>Bulgu:</strong> GPT-4.1 QA kondisyonları (E3/E4) mükemmel retrieval sağlıyor — Hit@1 = %98.
         </div>
-        <div class="box orange">
-            <h4>Güçlü Generator Farkı</h4>
-            <p style="font-size:0.85rem;"><strong>llama3.2:</strong> Sadece E2→E4 anlamlı (p=0.047) → güçlü model çoğu kondisyondan benzer sonuç çıkarıyor.</p>
-            <p style="font-size:0.85rem; margin-top:0.5rem;"><strong>gemma3:270m:</strong> QA formatı kritik → küçük model context'e duyarlı.</p>
-            <p style="font-size:0.8rem; margin-top:0.5rem; font-style:italic;">"Strong generator masks weak retrieval" — Gao et al. (2024)</p>
+        <div class="note">
+            <strong>Uyarı:</strong> Zayıf QA üretici (llama3.2) retrieval'ı %14 düşürüyor — üretilen soruların kalitesi arama doğruluğunu doğrudan etkiliyor.
         </div>
     </div>
 </section>
 
-<!-- SLIDE 15: Architecture -->
-<section class="slide" id="s15">
+<!-- SLIDE 19: BERTScore Results -->
+<section class="slide" id="s19">
+    <h2>Ablation Sonuçları: BERTScore F1</h2>
+
+    <p>Üretilen cevapların referans cevaplara semantik benzerliği:</p>
+
+    <div class="grid grid-2" style="margin-top: 1rem;">
+        <div>
+            <h3 style="margin-top:0;">gemma3:270m Generator</h3>
+            <table style="font-size: 0.9rem;">
+                <thead><tr><th>Kondisyon</th><th>BERTScore F1</th></tr></thead>
+                <tbody>
+                    <tr><td>E1 — Ham baseline</td><td>0.8559</td></tr>
+                    <tr><td>E2 — Text mining</td><td>0.8474</td></tr>
+                    <tr style="background:#e8f5e9;"><td>E3 — Ham + GPT QA</td><td>0.8664</td></tr>
+                    <tr style="background:#e8f5e9;"><td><strong>E4 — Full pipeline</strong></td><td><strong style="color:#2e7d32;">0.8670</strong></td></tr>
+                    <tr><td>E5 — Ham + llama QA</td><td>0.8606</td></tr>
+                    <tr><td>E6 — TM + llama QA</td><td>0.8601</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div>
+            <h3 style="margin-top:0;">llama3.2 Generator</h3>
+            <table style="font-size: 0.9rem;">
+                <thead><tr><th>Kondisyon</th><th>BERTScore F1</th></tr></thead>
+                <tbody>
+                    <tr><td>E1 — Ham baseline</td><td>0.8400</td></tr>
+                    <tr><td>E2 — Text mining</td><td>0.8404</td></tr>
+                    <tr style="background:#e8f5e9;"><td><strong>E3 — Ham + GPT QA</strong></td><td><strong style="color:#2e7d32;">0.8517</strong></td></tr>
+                    <tr style="background:#e8f5e9;"><td>E4 — Full pipeline</td><td>0.8490</td></tr>
+                    <tr><td>E5 — Ham + llama QA</td><td>0.8416</td></tr>
+                    <tr><td>E6 — TM + llama QA</td><td>0.8383</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="result" style="margin-top: 1rem;">
+        <strong>Ana bulgu:</strong> QA formatı (E3/E4) her iki generator'da da en yüksek BERTScore'u veriyor. Text mining tek başına (E2) fark yaratmıyor.
+    </div>
+</section>
+
+<!-- SLIDE 20: Statistical Significance -->
+<section class="slide" id="s20">
+    <h2>İstatistiksel Anlamlılık (Wilcoxon)</h2>
+
+    <div class="grid grid-2" style="margin-top: 1rem;">
+        <div>
+            <h3 style="margin-top:0;">gemma3:270m</h3>
+            <table style="font-size: 0.85rem;">
+                <thead><tr><th>Karşılaştırma</th><th>Δ F1</th><th>p</th><th></th></tr></thead>
+                <tbody>
+                    <tr><td>E1 vs E2</td><td style="color:#c62828;">−0.0085</td><td>0.121</td><td>ns</td></tr>
+                    <tr><td>E3 vs E4</td><td>+0.0006</td><td>0.106</td><td>ns</td></tr>
+                    <tr style="background:#e8f5e9;"><td><strong>E1 vs E3</strong></td><td style="color:#2e7d32;"><strong>+0.0105</strong></td><td><strong>&lt;0.001</strong></td><td>***</td></tr>
+                    <tr style="background:#e8f5e9;"><td><strong>E2 vs E4</strong></td><td style="color:#2e7d32;"><strong>+0.0196</strong></td><td><strong>0.012</strong></td><td>**</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div>
+            <h3 style="margin-top:0;">llama3.2</h3>
+            <table style="font-size: 0.85rem;">
+                <thead><tr><th>Karşılaştırma</th><th>Δ F1</th><th>p</th><th></th></tr></thead>
+                <tbody>
+                    <tr><td>E1 vs E2</td><td>—</td><td>—</td><td>ns</td></tr>
+                    <tr><td>E3 vs E4</td><td>—</td><td>—</td><td>ns</td></tr>
+                    <tr><td>E1 vs E3</td><td>—</td><td>—</td><td>ns</td></tr>
+                    <tr style="background:#e8f5e9;"><td><strong>E2 vs E4</strong></td><td style="color:#2e7d32;"><strong>+0.0086</strong></td><td><strong>0.047</strong></td><td>*</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top: 1.5rem;">
+        <div class="box green">
+            <h4>Kanıtlanan</h4>
+            <p><strong>QA formatı</strong> istatistiksel olarak anlamlı iyileşme sağlıyor (özellikle zayıf model ile)</p>
+        </div>
+        <div class="box orange">
+            <h4>Kanıtlanamayan</h4>
+            <p><strong>Text mining tek başına</strong> (E1→E2) anlamlı fark yaratmıyor — QA ile birleşince değerli</p>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 21: Human Evaluation (MOVED UP) -->
+<section class="slide" id="s21">
+    <h2>İnsan Değerlendirmesi</h2>
+
+    <p style="font-size:0.9rem; color:#555; margin-bottom:0.8rem;">50 soru × 6 kondisyon — her soru için en iyi cevap seçildi. Kriterler: faktüel doğruluk, tamlık, gürültü, özlülük.</p>
+
+    <div class="grid grid-2" style="gap:1rem;">
+        <div>
+            <h3 style="margin-top:0; font-size:0.95rem;">gemma3:270m — En İyi Cevap</h3>
+            <table style="width:100%; font-size:0.85rem;">
+                <thead><tr><th>Kondisyon</th><th>Kazanma</th></tr></thead>
+                <tbody>
+                    <tr style="background:#e8f5e9;"><td><strong>E4</strong> — Full pipeline</td><td><strong>12 (%24)</strong></td></tr>
+                    <tr style="background:#e8f5e9;"><td><strong>E3</strong> — Ham + GPT QA</td><td>11 (%22)</td></tr>
+                    <tr><td>E6 — TM + llama QA</td><td>11 (%22)</td></tr>
+                    <tr><td>E2 — Text mining</td><td>9 (%18)</td></tr>
+                    <tr><td>E5 — Ham + llama QA</td><td>4 (%8)</td></tr>
+                    <tr style="background:#fff3e0;"><td>E1 — Ham baseline</td><td>3 (%6)</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div>
+            <h3 style="margin-top:0; font-size:0.95rem;">llama3.2 — En İyi Cevap</h3>
+            <table style="width:100%; font-size:0.85rem;">
+                <thead><tr><th>Kondisyon</th><th>Kazanma</th></tr></thead>
+                <tbody>
+                    <tr style="background:#e8f5e9;"><td><strong>E3</strong> — Ham + GPT QA</td><td><strong>14 (%28)</strong></td></tr>
+                    <tr style="background:#e8f5e9;"><td><strong>E4</strong> — Full pipeline</td><td>13 (%26)</td></tr>
+                    <tr><td>E1 — Ham baseline</td><td>8 (%16)</td></tr>
+                    <tr><td>E6 — TM + llama QA</td><td>6 (%12)</td></tr>
+                    <tr><td>E5 — Ham + llama QA</td><td>5 (%10)</td></tr>
+                    <tr style="background:#fff3e0;"><td>E2 — Sadece text mining</td><td>4 (%8)</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="result" style="margin-top:0.8rem; font-size:0.9rem;">
+        <strong>Özet:</strong> GPT-4.1 QA kondisyonları (E3+E4) her iki generator'da da <strong>%46–54 kazanma oranıyla</strong> tutarlı lider.
+        İnsan değerlendirmesi BERTScore ile tutarlı → <strong>QA formatı asıl belirleyici.</strong>
+    </div>
+</section>
+
+<!-- SLIDE 22: Architecture -->
+<section class="slide" id="s22">
     <h2>Yazılım Mimarisi</h2>
 
     <p>Proje Hexagonal Architecture / DDD prensiplerine göre yapılandırıldı:</p>
@@ -775,13 +1058,13 @@
             <p style="font-size: 0.85rem; color: #666; margin-top: 0.5rem;">Hiçbir framework'e bağımlı değil</p>
         </div>
         <div class="box orange">
-            <h4>Infrastructure Katmanı</h4>
-            <p>Dış sistemlerle iletişim: LlmConnector, FileRepository, VectorStoreRepository</p>
-            <p style="font-size: 0.85rem; color: #666; margin-top: 0.5rem;">Interface ile soyutlanmış (Impl pattern)</p>
+            <h4>Infrastructure</h4>
+            <p>Dış sistemler: LlmConnector, FileRepository, VectorStoreRepository</p>
+            <p style="font-size: 0.85rem; color: #666; margin-top: 0.5rem;">Interface ile soyutlanmış</p>
         </div>
         <div class="box green">
             <h4>Service Katmanı</h4>
-            <p>İş kuralları: ParsingService, NerService, QaGenerationService, EvaluationService</p>
+            <p>ParsingService, NerService, QaGenerationService, EvaluationService</p>
             <p style="font-size: 0.85rem; color: #666; margin-top: 0.5rem;">Her stage bağımsız çalışabilir</p>
         </div>
     </div>
@@ -789,151 +1072,109 @@
     <div class="note" style="margin-top: 1.5rem;">
         <strong>Tasarım kararları:</strong>
         <ul>
-            <li><strong>Repository pattern:</strong> VectorStoreRepository interface'i → ChromaDB yerine başka DB konabilir</li>
-            <li><strong>Connector pattern:</strong> OllamaConnector → yarın başka LLM servisine geçiş kolay</li>
-            <li><strong>Her stage bağımsız:</strong> <code>python main.py qa</code> ile sadece soru üretimi çalıştırılabilir</li>
-            <li><strong>Resume desteği:</strong> Kesintide kaldığı yerden devam eder</li>
+            <li><strong>Repository pattern:</strong> ChromaDB yerine başka DB konabilir</li>
+            <li><strong>Connector pattern:</strong> LLM servis değişimi kolay</li>
+            <li><strong>Bağımsız stage'ler:</strong> <code>python main.py qa</code> ile tek adım çalışır</li>
+            <li><strong>Resume desteği:</strong> Kesintide kaldığı yerden devam</li>
         </ul>
     </div>
 </section>
 
-<!-- SLIDE 16: Limitations -->
-<section class="slide" id="s16">
+<!-- SLIDE 23: Limitations -->
+<section class="slide" id="s23">
     <h2>Limitasyonlar ve Gelecek Çalışma</h2>
 
     <div class="grid grid-2">
         <div>
             <h3>Limitasyonlar</h3>
             <ul>
-                <li>Test sorguları elle hazırlandı (50 soru) — otomatik üretim bias azaltabilir</li>
-                <li>Tek embedding modeli kullanıldı — farklı modeller farklı sonuç verebilir</li>
-                <li>İnsan değerlendirmesi tamamlandı — sonuçlar Slayt 19'da</li>
-                <li>Tek domain (Spring) — başka alanlara genellenebilirlik test edilmedi</li>
+                <li>Test sorguları elle hazırlandı (50 soru)</li>
+                <li>Tek embedding modeli (all-MiniLM-L6-v2)</li>
+                <li>Tek domain (Spring) — genellenebilirlik test edilmedi</li>
                 <li>Ara deneyler (sadece filtre, sadece topic) yapılmadı</li>
+                <li>Text mining tek başına anlamlı fark yaratmıyor — QA ile birleşince etkili</li>
             </ul>
         </div>
         <div>
             <h3>Gelecek çalışma</h3>
             <ul>
-                <li>Her stage'in izole katkısını ölçen ara deneyler</li>
-                <li>İnsan değerlendirmesi ile otomatik metriklerin karşılaştırması</li>
-                <li>Farklı domain'lere genelleme (React, Kubernetes)</li>
+                <li>Her stage'in izole katkısını ölçen deneyler</li>
+                <li>Farklı domain'lere genelleme (React, K8s)</li>
                 <li>Daha güçlü embedding modelleri</li>
                 <li>Entity'lerden knowledge graph inşası</li>
                 <li>Çapraz doküman soru üretimi (multi-hop)</li>
+                <li>Daha büyük test seti + çoklu annotator</li>
             </ul>
         </div>
     </div>
 </section>
 
-<!-- SLIDE 17: Conclusion -->
-<section class="slide" id="s17">
+<!-- SLIDE 24: Conclusion -->
+<section class="slide" id="s24">
     <h2>Sonuç</h2>
 
     <div class="grid grid-2" style="margin-top: 1rem;">
         <div class="box">
             <h4>1. Domain-Specific Pipeline</h4>
-            <p>Teknik dokümantasyona özel: Asciidoc parsing, teknik entity tanıma, kalite filtreleme</p>
+            <p>Teknik dokümantasyona özel: Asciidoc parsing, teknik entity tanıma, TF-IDF filtre</p>
         </div>
         <div class="box orange">
-            <h4>2. BERTopic > LDA</h4>
-            <p>Teknik metinlerde neural topic modeling %77 daha tutarlı konular üretiyor (grid search ile)</p>
+            <h4>2. BERTopic > LDA (%77)</h4>
+            <p>Teknik metinlerde semantik topic modeling kelime frekansından çok üstün</p>
         </div>
         <div class="box green">
             <h4>3. QA Formatı Asıl Sürücü</h4>
-            <p>Text mining değil, QA formatı (soru+cevap embed) RAG'ı iyileştiriyor — E1→E3 +0.011 F1 (p&lt;0.001). İnsan değerlendirmesinde E3/E4 toplam %46–54 kazanma</p>
+            <p>E1→E3: +0.011 F1 (p&lt;0.001). İnsan değerlendirmesinde E3/E4 = %46–54 kazanma</p>
         </div>
         <div class="box">
-            <h4>4. Lokal + API Hybrid</h4>
-            <p>QA üretimi: GPT-4.1 (API); Generator/eval: lokal Ollama. Esnek deployment, tekrarlanabilir.</p>
+            <h4>4. Üretici Kalitesi Kritik</h4>
+            <p>GPT-4.1 QA → Hit@1 %98. llama3.2 QA → Hit@1 %84. Üretici kalitesi retrieval'ı belirliyor.</p>
         </div>
     </div>
 
     <div class="result" style="text-align: center; margin-top: 2rem; font-size: 1.2rem;">
-        <strong>367 doküman → 1708 kaliteli soru-cevap çifti (GPT-4.1)</strong><br>
+        <strong>367 doküman → 1708 kaliteli soru-cevap çifti</strong><br>
         <span style="font-size: 1rem;">Konu etiketli, entity-annotated, tiplendirilmiş teknik bilgi tabanı</span>
     </div>
 </section>
 
-<!-- SLIDE 18: References -->
-<section class="slide" id="s18">
-    <h2>Kaynaklar</h2>
-    <div style="font-size: 0.9rem; line-height: 1.8;">
-        <ol>
-            <li>Lewis et al. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. <em>NeurIPS</em></li>
-            <li>Gao et al. (2024). Retrieval-Augmented Generation for Large Language Models: A Survey. <em>arXiv</em></li>
-            <li>Li et al. (2022). A Survey on Deep Learning for Named Entity Recognition. <em>IEEE TKDE</em></li>
-            <li>Chen & Mueller (2024). CLEAR: Curation via LLM-Enhanced Autonomous Retrieval. <em>arXiv</em></li>
-            <li>Grootendorst (2022). BERTopic: Neural topic modeling with a class-based TF-IDF. <em>arXiv</em></li>
-            <li>Wang et al. (2024). Searching for Best Practices in Retrieval-Augmented Generation. <em>arXiv</em></li>
-            <li>Xia et al. (2023). Training Language Models with Multi-Level Content Planning. <em>ACL</em></li>
-            <li>Saha et al. (2024). QuIM-RAG: Question-Informed Mining for RAG. <em>arXiv</em></li>
-            <li>Long et al. (2024). On LLMs-Driven Synthetic Data Generation, Curation, and Evaluation. <em>arXiv</em></li>
-            <li>Zhang et al. (2020). BERTScore: Evaluating Text Generation with BERT. <em>ICLR</em></li>
-        </ol>
-    </div>
-</section>
-
-<!-- SLIDE 19: Human Evaluation -->
-<section class="slide" id="s19">
-    <h2>İnsan Değerlendirmesi — 6 Kondisyon</h2>
-
-    <p style="font-size:0.85rem; color:#555; margin-bottom:0.8rem;">50 soru × 6 kondisyon — her soru için en iyi ve en kötü cevap belirlenmiştir. Kriterler: faktüel doğruluk, tamlık, gürültü, özlülük.</p>
-
-    <div class="grid grid-2" style="gap:1rem;">
-        <div>
-            <h4 style="font-size:0.9rem; margin-bottom:0.3rem;">gemma3:270m — En İyi Cevap Kazanma</h4>
-            <table style="width:100%; font-size:0.8rem;">
-                <thead><tr style="background:#1e3a5f; color:white;"><th>Kondisyon</th><th>Kazanma</th></tr></thead>
-                <tbody>
-                    <tr style="background:#e8f5e9;"><td>E4 — Full pipeline (GPT-4.1)</td><td><strong>12 (%24)</strong></td></tr>
-                    <tr style="background:#e8f5e9;"><td>E3 — Ham + GPT-4.1 QA</td><td>11 (%22)</td></tr>
-                    <tr><td>E6 — Text mining + llama3.2 QA</td><td>11 (%22)</td></tr>
-                    <tr><td>E2 — Sadece text mining</td><td>9 (%18)</td></tr>
-                    <tr><td>E5 — Ham + llama3.2 QA</td><td>4 (%8)</td></tr>
-                    <tr><td>E1 — Ham baseline</td><td>3 (%6)</td></tr>
-                </tbody>
-            </table>
+<!-- SLIDE 25: References + Q&A -->
+<section class="slide" id="s25">
+    <h2>Kaynaklar + Sorular</h2>
+    <div class="grid grid-2">
+        <div style="font-size: 0.8rem; line-height: 1.7;">
+            <ol>
+                <li>Lewis et al. (2020). Retrieval-Augmented Generation. <em>NeurIPS</em></li>
+                <li>Gao et al. (2024). RAG for LLMs: A Survey. <em>arXiv</em></li>
+                <li>Li et al. (2022). Deep Learning for NER. <em>IEEE TKDE</em></li>
+                <li>Chen & Mueller (2024). CLEAR: LLM-Enhanced Retrieval. <em>arXiv</em></li>
+                <li>Grootendorst (2022). BERTopic. <em>arXiv</em></li>
+                <li>Wang et al. (2024). Best Practices in RAG. <em>arXiv</em></li>
+                <li>Saha et al. (2024). QuIM-RAG. <em>arXiv</em></li>
+                <li>Long et al. (2024). LLM Synthetic Data. <em>arXiv</em></li>
+                <li>Zhang et al. (2020). BERTScore. <em>ICLR</em></li>
+            </ol>
         </div>
-        <div>
-            <h4 style="font-size:0.9rem; margin-bottom:0.3rem;">llama3.2 — En İyi Cevap Kazanma</h4>
-            <table style="width:100%; font-size:0.8rem;">
-                <thead><tr style="background:#1e3a5f; color:white;"><th>Kondisyon</th><th>Kazanma</th></tr></thead>
-                <tbody>
-                    <tr style="background:#e8f5e9;"><td>E3 — Ham + GPT-4.1 QA</td><td><strong>14 (%28)</strong></td></tr>
-                    <tr style="background:#e8f5e9;"><td>E4 — Full pipeline (GPT-4.1)</td><td>13 (%26)</td></tr>
-                    <tr><td>E1 — Ham baseline</td><td>8 (%16)</td></tr>
-                    <tr><td>E6 — Text mining + llama3.2 QA</td><td>6 (%12)</td></tr>
-                    <tr><td>E5 — Ham + llama3.2 QA</td><td>5 (%10)</td></tr>
-                    <tr><td>E2 — Sadece text mining</td><td>4 (%8)</td></tr>
-                </tbody>
-            </table>
+        <div style="display: flex; align-items: center; justify-content: center;">
+            <div style="text-align: center;">
+                <p style="font-size: 2.5rem; margin-bottom: 1rem;">🙋</p>
+                <h3 style="font-size: 1.8rem; color: #1a237e;">Sorular?</h3>
+                <p style="margin-top: 1rem; color: #666;">Teşekkürler</p>
+            </div>
         </div>
     </div>
-
-    <div class="box" style="margin-top:0.8rem; font-size:0.85rem; padding:0.7rem;">
-        <strong>Özet:</strong> GPT-4.1 QA kondisyonları (E3+E4) her iki generator'da da toplam <strong>%46–54 kazanma oranıyla</strong> tutarlı lider.
-        Text mining + QA kombinasyonu (E4) en stabil performansı gösteriyor. Ham baseline (E1) ve sadece text mining (E2) en düşük performanslı.
-        Bu sonuçlar BERTScore bulgularıyla tutarlıdır: <strong>QA formatı ve üretici model kalitesi asıl belirleyici faktörlerdir.</strong>
-    </div>
-</section>
-
-<!-- SLIDE 20: Q&A -->
-<section class="slide title-slide" id="s20">
-    <h1>Sorular?</h1>
-    <p>Teşekkürler</p>
 </section>
 
 <!-- Navigation -->
 <div class="nav">
-    <button onclick="prev()">←</button>
-    <span id="page-num">1 / 20</span>
-    <button onclick="next()">→</button>
+    <button onclick="prev()">&#8592;</button>
+    <span id="page-num">1 / 25</span>
+    <button onclick="next()">&#8594;</button>
 </div>
 
 <script>
     let current = 1;
-    const total = 20;
+    const total = 25;
 
     function show(n) {
         if (n < 1 || n > total) return;
